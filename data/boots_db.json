@@ -1,0 +1,3602 @@
+[
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 110",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 120",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 130",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 140",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 120",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 70",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 110",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 120",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 130",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 130,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 80",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 70",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 80",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 90",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 100",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 140",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 140",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 110",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 120",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 130",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 140",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 95",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 105",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 115",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 125",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 125,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 120",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 70",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 80",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 90",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 100",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 140",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 75",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 85",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 95",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 105",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 90",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 100",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 110",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 120",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 80",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 90",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 110",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 70",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 100",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 110",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 120",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 130",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 140",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 75",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 75,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 90",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 100",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 110",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 120",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 115",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 60",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 115",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 105",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 65",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 65,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 90",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 100",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 110",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 120",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 65",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 60",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 70",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 80",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 90",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 90",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 100",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 110",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 120",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 60",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 70",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 80",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 90",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 65",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 75",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 85",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 95",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 75",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 85",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 95",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 105",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 65",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 85",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 95",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 105",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 115",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 70",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 70,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 80",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 90",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 100",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 85",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 95",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 105",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 115",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  }
+]

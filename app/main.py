@@ -1,0 +1,61 @@
+from pathlib import Path
+from typing import Optional
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
+from app.matching.recommender import recommend_boots
+
+app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
+
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+class RecommendRequest(BaseModel):
+    gender: str = Field(..., description="성별 (male / female)")
+    foot_length_mm: float = Field(..., ge=180.0, le=330.0, description="실측 발 길이 (필수)")
+    forefoot_width_mm: Optional[float] = Field(None, ge=70.0, le=130.0, description="실측 발볼 너비 (선택)")
+    instep_height_mm: Optional[float] = Field(None, ge=40.0, le=95.0, description="실측 발등 높이 (선택)")
+    preferred_flex: Optional[int] = Field(None, ge=60, le=140, description="희망 플렉스 강도 (선택)")
+    skill_level: str = Field(..., description="5단계 스키 실력")
+    weight_kg: float = Field(..., ge=30.0, le=180.0, description="체중 (kg)")
+
+@app.get("/")
+def serve_index():
+    return FileResponse(str(STATIC_DIR / "index.html"))
+
+
+@app.post("/api/v1/recommend")
+def api_recommend(req: RecommendRequest):
+    if req.gender not in ("male", "female"):
+        raise HTTPException(status_code=400, detail="성별을 선택해 주세요.")
+    if req.forefoot_width_mm is not None and not (70.0 <= req.forefoot_width_mm <= 130.0):
+        raise HTTPException(status_code=400, detail="발볼 너비는 70mm ~ 130mm 사이로 입력해 주세요.")
+    if req.instep_height_mm is not None and not (40.0 <= req.instep_height_mm <= 95.0):
+        raise HTTPException(status_code=400, detail="발등 높이는 40mm ~ 95mm 사이로 입력해 주세요.")
+    if req.preferred_flex is not None and not (60 <= req.preferred_flex <= 140):
+        raise HTTPException(status_code=400, detail="플렉스 강도는 60 ~ 140 사이로 선택해 주세요.")
+
+    anatomy_summary = analyze_foot_anatomy(
+        foot_length_mm=req.foot_length_mm,
+        gender=req.gender,
+        forefoot_width_mm=req.forefoot_width_mm,
+        instep_height_mm=req.instep_height_mm,
+        skill_level=req.skill_level,
+    )
+
+    recommendations = recommend_boots(
+        anatomy=anatomy_summary,
+        skill_level=req.skill_level,
+        weight_kg=req.weight_kg,
+        preferred_flex=req.preferred_flex,
+    )
+
+    return {
+        "anatomy_summary": anatomy_summary,
+        "top_recommendations": recommendations,
+    }
