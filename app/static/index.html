@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>실패 없는 첫 스키 부츠 10초 찾기 | 쿠팡 최저가 추천</title>
+  <title>FIND_YOUR_SKIBOOTS | 실패 없는 내 스키 부츠 10초 찾기</title>
   <style>
     :root {
-      --primary: #0052cc;
-      --primary-dark: #003d99;
-      --accent: #ff5722;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --navy-bg: #0b132b;
+      --navy-card: #1c2541;
+      --navy-light: #3a506b;
+      --ice-blue: #5bc0be;
+      --accent: #ff6b35;
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --border: #2e3b5e;
     }
     * {
       box-sizing: border-box;
@@ -22,24 +22,45 @@
       font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
     }
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--navy-bg);
+      color: var(--text-main);
       line-height: 1.5;
-      padding: 20px 16px 60px;
+      padding: 24px 16px 60px;
     }
     .container { max-width: 680px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 24px; }
+    header { text-align: center; margin-bottom: 28px; }
+    .brand-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid var(--ice-blue);
+      box-shadow: 0 4px 14px rgba(91, 192, 190, 0.25);
+    }
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--ice-blue);
+    }
     header h1 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 800;
-      color: #111827;
+      color: #ffffff;
       margin-bottom: 8px;
     }
-    header p { font-size: 0.95rem; color: var(--muted); }
+    header p { font-size: 0.92rem; color: var(--text-sub); }
     .level-grid { display: grid; gap: 14px; margin-top: 20px; }
     .level-btn {
-      background: var(--card);
-      border: 2px solid var(--border);
+      background: var(--navy-card);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 20px;
       text-align: left;
@@ -48,12 +69,11 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
     .level-btn:hover {
-      border-color: var(--primary);
+      border-color: var(--ice-blue);
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 82, 204, 0.1);
+      background: #232e52;
     }
     .level-badge {
       display: inline-block;
@@ -62,16 +82,16 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
-      background: #e0ebff;
-      color: var(--primary);
+      background: rgba(91, 192, 190, 0.18);
+      color: var(--ice-blue);
     }
-    .level-title { font-size: 1.2rem; font-weight: 800; color: #111827; }
-    .level-desc { font-size: 0.9rem; color: var(--muted); }
+    .level-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; }
+    .level-desc { font-size: 0.88rem; color: var(--text-sub); }
     .card {
-      background: var(--card);
+      background: var(--navy-card);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       margin-bottom: 20px;
     }
     .hidden { display: none !important; }
@@ -86,26 +106,26 @@
     .back-btn {
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 0.9rem;
+      color: var(--text-sub);
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .back-btn:hover { color: var(--primary); }
+    .back-btn:hover { color: var(--ice-blue); }
     .form-group { margin-bottom: 16px; }
     label {
       display: block;
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #374151;
+      color: #f1f5f9;
     }
-    .req { color: #ef4444; margin-left: 2px; }
+    .req { color: #ff6b6b; margin-left: 2px; }
     .opt-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--primary);
-      background: #eff6ff;
+      color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.15);
       padding: 2px 6px;
       border-radius: 4px;
       margin-left: 6px;
@@ -120,12 +140,13 @@
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
+      background: var(--navy-bg);
+      color: var(--text-sub);
     }
     .radio-box input:checked + span {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
+      border-color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.2);
+      color: #ffffff;
     }
     input[type="number"], select {
       width: 100%;
@@ -133,23 +154,23 @@
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 1rem;
-      background: #fff;
-      color: var(--text);
+      background: var(--navy-bg);
+      color: #ffffff;
     }
     input[type="number"]:focus, select:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--ice-blue);
     }
-    .helper-text { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .helper-text { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
     .auto-summary {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       margin: 18px 0;
       font-size: 0.88rem;
     }
-    .auto-summary strong { color: var(--primary); }
+    .auto-summary strong { color: var(--ice-blue); }
     .auto-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -157,7 +178,7 @@
       margin-top: 8px;
     }
     .auto-item {
-      background: #fff;
+      background: var(--navy-card);
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -165,30 +186,30 @@
     .submit-btn {
       width: 100%;
       padding: 16px;
-      background: var(--primary);
-      color: #fff;
+      background: var(--ice-blue);
+      color: #0b132b;
       border: none;
       border-radius: 12px;
       font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .submit-btn:hover { background: var(--primary-dark); }
+    .submit-btn:hover { opacity: 0.92; }
     .result-banner {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary);
+      background: rgba(91, 192, 190, 0.14);
+      border-left: 4px solid var(--ice-blue);
       padding: 14px 16px;
       border-radius: 8px;
       margin-bottom: 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      color: #e2e8f0;
     }
     .boot-card {
       border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      background: #fff;
+      background: var(--navy-card);
     }
     .boot-badges {
       display: flex;
@@ -202,17 +223,16 @@
       padding: 3px 8px;
       border-radius: 6px;
     }
-    .badge-rocket { background: #e0f2fe; color: #0369a1; }
-    .badge-spec { background: #f3f4f6; color: #374151; }
+    .badge-rocket { background: rgba(91, 192, 190, 0.2); color: var(--ice-blue); }
+    .badge-spec { background: var(--navy-bg); color: var(--text-sub); }
     .boot-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .boot-tip {
-      font-size: 0.85rem;
-      color: #059669;
-      background: #ecfdf5;
+      font-size: 0.84rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
       padding: 8px 10px;
       border-radius: 8px;
       margin: 10px 0;
-      font-weight: 600;
     }
     .coupang-btn {
       display: block;
@@ -227,48 +247,45 @@
       font-size: 0.98rem;
       margin-top: 10px;
     }
-    .coupang-btn:hover { opacity: 0.92; }
     .bundle-box {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
+      background: var(--navy-card);
+      border: 1.5px solid #f59e0b;
       border-radius: 14px;
       padding: 18px;
       margin-top: 24px;
     }
     .bundle-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: #92400e;
+      color: #fbbf24;
       margin-bottom: 12px;
     }
     .bundle-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #fff;
+      background: var(--navy-bg);
       padding: 12px;
       border-radius: 10px;
       margin-bottom: 8px;
-      border: 1px solid #fef3c7;
       gap: 10px;
     }
-    .bundle-item:last-child { margin-bottom: 0; }
-    .bundle-info h4 { font-size: 0.92rem; font-weight: 700; }
-    .bundle-info p { font-size: 0.8rem; color: var(--muted); }
+    .bundle-info h4 { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .bundle-info p { font-size: 0.8rem; color: var(--text-sub); }
     .bundle-link {
       white-space: nowrap;
-      background: #111827;
-      color: #fff;
+      background: var(--ice-blue);
+      color: #0b132b;
       text-decoration: none;
       padding: 8px 12px;
       border-radius: 8px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
     }
     footer {
       text-align: center;
       font-size: 0.78rem;
-      color: #9ca3af;
+      color: #64748b;
       margin-top: 32px;
     }
   </style>
@@ -276,10 +293,14 @@
 <body>
   <div class="container">
     <header>
+      <div class="brand-box">
+        <img src="logo.jpg" alt="FIND_YOUR_SKIBOOTS 로고" class="brand-logo" />
+        <div class="brand-name">FIND_YOUR_SKIBOOTS</div>
+      </div>
       <h1>실패 없는 내 스키 부츠 10초 찾기</h1>
       <p>
-        발 치수 재느라 고민하지 마세요. 현재 상황만 고르면
-        쿠팡 최저가·로켓배송 모델을 딱 정해드립니다.
+        현재 상황만 고르면 발 치수 자동 계산부터
+        쿠팡 최저가·로켓배송 모델까지 딱 정해드립니다.
       </p>
     </header>
 
@@ -316,10 +337,7 @@
 
     <section id="step-form" class="card hidden">
       <div class="top-bar">
-        <span
-          id="form-mode-label"
-          style="font-weight: 800; color: var(--primary)"
-        ></span>
+        <span id="form-mode-label" style="font-weight: 800; color: var(--ice-blue)"></span>
         <button class="back-btn" onclick="goBack()">← 유형 다시 선택</button>
       </div>
 
@@ -328,22 +346,11 @@
           <label>성별 <span class="req">*</span></label>
           <div class="radio-row">
             <label class="radio-box">
-              <input
-                type="radio"
-                name="gender"
-                value="male"
-                checked
-                onchange="recalculateSpecs()"
-              />
+              <input type="radio" name="gender" value="male" checked onchange="recalculateSpecs()" />
               <span>남성</span>
             </label>
             <label class="radio-box">
-              <input
-                type="radio"
-                name="gender"
-                value="female"
-                onchange="recalculateSpecs()"
-              />
+              <input type="radio" name="gender" value="female" onchange="recalculateSpecs()" />
               <span>여성</span>
             </label>
           </div>
@@ -351,24 +358,12 @@
 
         <div class="form-group">
           <label for="weight">체중 (kg) <span class="req">*</span></label>
-          <input
-            type="number"
-            id="weight"
-            min="35"
-            max="150"
-            placeholder="예: 72"
-            required
-            oninput="recalculateSpecs()"
-          />
-          <p class="helper-text">
-            체중에 따라 부츠가 버텨주는 단단함(플렉스)이 자동 계산됩니다.
-          </p>
+          <input type="number" id="weight" min="35" max="150" placeholder="예: 72" required oninput="recalculateSpecs()" />
+          <p class="helper-text">체중에 따라 부츠 강도(플렉스)가 자동 계산됩니다.</p>
         </div>
+
         <div class="form-group">
-          <label for="shoeSize">
-            평소 신는 운동화 사이즈 (mm)
-            <span id="shoe-req" class="req">*</span>
-          </label>
+          <label for="shoeSize">평소 신는 운동화 사이즈 (mm) <span id="shoe-req" class="req">*</span></label>
           <select id="shoeSize" onchange="recalculateSpecs()">
             <option value="225">225 mm</option>
             <option value="230">230 mm</option>
@@ -385,17 +380,11 @@
             <option value="285">285 mm</option>
             <option value="290">290 mm</option>
           </select>
-          <p class="helper-text">
-            운동화 사이즈만 고르면 부츠 치수(몬도포인트)가 자동 환산됩니다.
-          </p>
         </div>
 
         <div id="custom-fields" class="hidden">
           <div class="form-group" id="field-mondo">
-            <label for="mondo">
-              몬도포인트 (부츠 정사이즈 mm)
-              <span class="opt-tag">자동계산 · 직접수정 가능</span>
-            </label>
+            <label for="mondo">몬도포인트 (부츠 정사이즈) <span class="opt-tag">직접수정 가능</span></label>
             <select id="mondo" onchange="syncSummaryText()">
               <option value="225">225</option>
               <option value="230">230</option>
@@ -414,108 +403,82 @@
           </div>
 
           <div class="form-group" id="field-last">
-            <label for="last">
-              발볼 너비 (Last)
-              <span class="opt-tag">자동계산 · 직접선택 가능</span>
-            </label>
+            <label for="last">발볼 너비 (Last) <span class="opt-tag">직접선택 가능</span></label>
             <select id="last" onchange="syncSummaryText()">
               <option value="98">98mm 이하 (칼발 / 타이트한 핏)</option>
               <option value="100">100mm (표준 / 미디엄 핏)</option>
-              <option value="102" selected>
-                102mm 이상 (발볼 넓음 / 편한 한국인 표준 핏)
-              </option>
+              <option value="102" selected>102mm 이상 (발볼 넓음 / 편한 핏)</option>
             </select>
           </div>
 
           <div class="form-group" id="field-instep">
-            <label for="instep">
-              발등 높이 <span class="opt-tag">고급 전용 선택</span>
-            </label>
+            <label for="instep">발등 높이 <span class="opt-tag">고급 전용 선택</span></label>
             <select id="instep" onchange="syncSummaryText()">
               <option value="low">낮음</option>
-              <option value="normal" selected>보통 (자동 기본값)</option>
-              <option value="high">높음 (발등 압박 최소화)</option>
+              <option value="normal" selected>보통</option>
+              <option value="high">높음</option>
             </select>
           </div>
 
           <div class="form-group" id="field-flex">
-            <label for="flex">
-              부츠 강도 (Flex) <span class="opt-tag">고급 전용 선택</span>
-            </label>
+            <label for="flex">부츠 강도 (Flex) <span class="opt-tag">고급 전용 선택</span></label>
             <select id="flex" onchange="syncSummaryText()">
-              <option value="80">80 ~ 85 (입문 · 편안함 위주)</option>
-              <option value="90">90 ~ 95 (초중급 · 올라운드)</option>
-              <option value="100" selected>100 ~ 105 (중급 · 안정적 카빙)</option>
-              <option value="110">110 ~ 115 (중상급 · 강한 힘전달)</option>
-              <option value="120">120 이상 (상급 · 정밀 컨트롤)</option>
+              <option value="80">80 ~ 85 (입문)</option>
+              <option value="90">90 ~ 95 (초중급)</option>
+              <option value="100" selected>100 ~ 105 (중급)</option>
+              <option value="110">110 ~ 115 (중상급)</option>
+              <option value="120">120 이상 (상급)</option>
             </select>
           </div>
         </div>
 
         <div class="auto-summary">
-          <div>
-            🤖 <strong>자동 분석된 내 부츠 스펙</strong>
-            (입력값에 따라 실시간 반영)
-          </div>
+          <div>🤖 <strong>자동 분석된 내 부츠 스펙</strong></div>
           <div class="auto-grid">
-            <div class="auto-item">
-              추천 몬도: <strong id="disp-mondo">255 mm</strong>
-            </div>
-            <div class="auto-item">
-              추천 발볼: <strong id="disp-last">102 mm (편한 핏)</strong>
-            </div>
-            <div class="auto-item">
-              발등 높이: <strong id="disp-instep">보통</strong>
-            </div>
-            <div class="auto-item">
-              추천 플렉스: <strong id="disp-flex">85 ~ 90</strong>
-            </div>
+            <div class="auto-item">추천 몬도: <strong id="disp-mondo">255 mm</strong></div>
+            <div class="auto-item">추천 발볼: <strong id="disp-last">102 mm</strong></div>
+            <div class="auto-item">발등 높이: <strong id="disp-instep">보통</strong></div>
+            <div class="auto-item">추천 플렉스: <strong id="disp-flex">85 ~ 90</strong></div>
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">
-          내 발에 맞는 쿠팡 추천 부츠 보기 👉
-        </button>
+        <button type="submit" class="submit-btn">내 발에 맞는 쿠팡 추천 부츠 보기 👉</button>
       </form>
     </section>
 
     <section id="step-result" class="hidden">
       <div class="top-bar">
-        <span style="font-weight: 800">🎯 맞춤 스키 부츠 추천 결과</span>
-        <button class="back-btn" onclick="editInputs()">
-          ← 치수 다시 입력
-        </button>
+        <span style="font-weight: 800; color: var(--ice-blue)">🎯 맞춤 스키 부츠 추천 결과</span>
+        <button class="back-btn" onclick="editInputs()">← 치수 다시 입력</button>
       </div>
 
       <div id="result-banner" class="result-banner"></div>
       <div id="boot-list"></div>
 
       <div class="bundle-box">
-        <div class="bundle-title">
-          💡 첫 마이부츠 구매 시 90%가 함께 사는 발 통증 방지 필수템
-        </div>
+        <div class="bundle-title">💡 첫 마이부츠 구매 시 90%가 함께 사는 필수템</div>
         <div id="bundle-list"></div>
       </div>
     </section>
 
     <footer>
-      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의
-      수수료를 제공받습니다.
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </footer>
   </div>
   <script>
     const COUPANG_PARTNER_ID = "AF5086507";
     let currentLevel = "beginner";
 
+    // 쿠팡에서 실제 상품이 잘 검색되는 핵심 키워드(searchKey) 포함
     let bootsDB = [
-      { brand: "살로몬", model: "S/PRO HV 90", flex: 90, last: 102, gender: "unisex", tag: "발볼 넉넉 · 입문 베스트" },
-      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "한국인 발볼 최적화 · 로켓인기" },
-      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 1위 · 가볍고 따뜻함" },
-      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "렌탈 졸업 가성비 · 신고 벗기 편함" },
-      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 · 발 통증 최소화" },
-      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 · 탄탄한 홀딩력" },
-      { brand: "살로몬", model: "S/PRO ALPHA 110", flex: 110, last: 98, gender: "male", tag: "상급 정밀 컨트롤 · 칼발 추천" },
-      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 베스트" }
+      { brand: "살로몬", model: "S/PRO HV 90", searchKey: "살로몬 스키부츠", flex: 90, last: 102, gender: "unisex", tag: "발볼 넉넉 · 입문 베스트" },
+      { brand: "아토믹", model: "호크스 마그나 90", searchKey: "아토믹 스키부츠", flex: 90, last: 102, gender: "male", tag: "한국인 발볼 최적화 · 인기" },
+      { brand: "아토믹", model: "호크스 마그나 85 W", searchKey: "아토믹 여성 스키부츠", flex: 85, last: 102, gender: "female", tag: "여성 입문 1위 · 가볍고 따뜻함" },
+      { brand: "헤드", model: "엣지 LYT 80", searchKey: "헤드 스키부츠", flex: 80, last: 102, gender: "unisex", tag: "렌탈 졸업 가성비 · 착화감 우수" },
+      { brand: "노르디카", model: "크루즈 80", searchKey: "노르디카 스키부츠", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 · 발 통증 최소화" },
+      { brand: "랑게", model: "LX 100 HV", searchKey: "랑게 스키부츠", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 · 탄탄한 홀딩" },
+      { brand: "살로몬", model: "S/PRO ALPHA 110", searchKey: "살로몬 S PRO 스키부츠", flex: 110, last: 98, gender: "male", tag: "상급 정밀 컨트롤 · 칼발 추천" },
+      { brand: "아토믹", model: "호크스 프라임 95 W", searchKey: "아토믹 호크스 스키부츠", flex: 95, last: 100, gender: "female", tag: "여성 중상급 베스트" }
     ];
 
     fetch("boots.json")
@@ -531,9 +494,9 @@
       document.getElementById("step-form").classList.remove("hidden");
 
       const labelMap = {
-        beginner: "⚡ 초급: 이번 주 스키장 출발! (간편 자동 계산)",
-        intermediate: "🏂 중급: 렌탈 부츠 졸업! (자동 + 선택 수정)",
-        advanced: "⛷️ 고급: 실력 업그레이드! (정밀 커스텀)"
+        beginner: "⚡ 초급: 이번 주 스키장 출발!",
+        intermediate: "🏂 중급: 렌탈 부츠 졸업!",
+        advanced: "⛷️ 고급: 실력 업그레이드!"
       };
       document.getElementById("form-mode-label").textContent = labelMap[level];
 
@@ -589,7 +552,6 @@
 
       const flexSelect = document.getElementById("flex");
       flexSelect.value = autoFlex >= 110 ? "110" : autoFlex >= 100 ? "100" : autoFlex >= 90 ? "90" : "80";
-
       syncSummaryText();
     }
 
@@ -600,16 +562,16 @@
       const flex = document.getElementById("flex").value;
 
       const instepMap = { low: "낮음", normal: "보통", high: "높음" };
-      const lastMap = { "98": "98mm (칼발 핏)", "100": "100mm (표준 핏)", "102": "102mm (편한 핏)" };
-
       document.getElementById("disp-mondo").textContent = `${mondo} mm`;
-      document.getElementById("disp-last").textContent = lastMap[last] || `${last} mm`;
+      document.getElementById("disp-last").textContent = `${last} mm`;
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `${flex} 전후`;
     }
 
+    // 쿠팡 PC/모바일 겸용 검색 URL 생성 (상품 미노출 현상 해결)
     function buildCoupangUrl(keyword) {
-      return `https://coupang.com{encodeURIComponent(keyword)}&lptag=${COUPANG_PARTNER_ID}`;
+      const q = encodeURIComponent(keyword.replace(/\//g, " "));
+      return `https://coupang.com{q}&lptag=${COUPANG_PARTNER_ID}`;
     }
 
     function handleRecommend(e) {
@@ -637,7 +599,8 @@
 
       document.getElementById("boot-list").innerHTML = matched
         .map((boot, idx) => {
-          const link = buildCoupangUrl(`${boot.brand} ${boot.model} 스키부츠`);
+          const query = boot.searchKey || `${boot.brand} 스키부츠`;
+          const link = buildCoupangUrl(query);
           return `
             <div class="boot-card">
               <div class="boot-badges">
@@ -646,9 +609,9 @@
                 <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
-              <div class="boot-tip">✔ 쿠팡 검색 시 '${mondo}' 사이즈 재고 및 로켓배송/최저가 옵션을 바로 확인하세요.</div>
+              <div class="boot-tip">✔ 쿠팡에서 '${boot.brand}' 브랜드 재고 및 '${mondo}' 사이즈 옵션을 확인하세요.</div>
               <a href="${link}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
-                쿠팡 최저가 · 내일 도착 재고 확인하기 👉
+                쿠팡 최저가 · 재고 확인하기 👉
               </a>
             </div>
           `;
@@ -657,7 +620,7 @@
 
       const bundles = [
         { title: "스키 전용 압박 양말", desc: "일반 두꺼운 양말을 신으면 발이 시리고 물집이 잡힙니다.", keyword: "스키 양말" },
-        { title: "스키 부츠 전용 인솔 (깔창)", desc: "발바닥 통증과 부츠 안 헛도는 느낌을 잡아주는 핵심템", keyword: "시다스 윈터 인솔" },
+        { title: "스키 부츠 전용 인솔 (깔창)", desc: "발바닥 통증과 부츠 안 헛도는 느낌을 잡아주는 핵심템", keyword: "스키 부츠 깔창" },
         { title: "스키 부츠 백팩 (가방)", desc: "개인 부츠 보관 및 이동 시 반드시 필요한 전용 가방", keyword: "스키 부츠 가방" }
       ];
       document.getElementById("bundle-list").innerHTML = bundles
