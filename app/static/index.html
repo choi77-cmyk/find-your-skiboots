@@ -362,43 +362,24 @@
           <p class="helper-text">체중에 따라 부츠 강도(플렉스)가 자동 계산됩니다.</p>
         </div>
 
-        <div class="form-group">
-          <label for="shoeSize">평소 신는 운동화 사이즈 (mm) <span id="shoe-req" class="req">*</span></label>
-          <select id="shoeSize" onchange="recalculateSpecs()">
-            <option value="225">225 mm</option>
-            <option value="230">230 mm</option>
-            <option value="235">235 mm</option>
-            <option value="240">240 mm</option>
-            <option value="245">245 mm</option>
-            <option value="250">250 mm</option>
-            <option value="255">255 mm</option>
-            <option value="260" selected>260 mm</option>
-            <option value="265">265 mm</option>
-            <option value="270">270 mm</option>
-            <option value="275">275 mm</option>
-            <option value="280">280 mm</option>
-            <option value="285">285 mm</option>
-            <option value="290">290 mm</option>
-          </select>
-        </div>
-
         <div id="custom-fields" class="hidden">
           <div class="form-group" id="field-mondo">
-            <label for="mondo">몬도포인트 (부츠 정사이즈) <span class="opt-tag">직접수정 가능</span></label>
+            <label for="mondo">몬도포인트 (부츠 정사이즈) <span class="opt-tag">직접 수정 가능</span></label>
             <select id="mondo" onchange="syncSummaryText()">
+              <option value="215">215</option>
+              <option value="220">220</option>
               <option value="225">225</option>
               <option value="230">230</option>
               <option value="235">235</option>
               <option value="240">240</option>
               <option value="245">245</option>
-              <option value="250">250</option>
+              <option value="250" selected>250</option>
               <option value="255">255</option>
               <option value="260">260</option>
               <option value="265">265</option>
               <option value="270">270</option>
               <option value="275">275</option>
               <option value="280">280</option>
-              <option value="285">285</option>
             </select>
           </div>
 
@@ -435,7 +416,7 @@
         <div class="auto-summary">
           <div>🤖 <strong>자동 분석된 내 부츠 스펙</strong></div>
           <div class="auto-grid">
-            <div class="auto-item">추천 몬도: <strong id="disp-mondo">255 mm</strong></div>
+            <div class="auto-item">추천 몬도: <strong id="disp-mondo">250 mm</strong></div>
             <div class="auto-item">추천 발볼: <strong id="disp-last">102 mm</strong></div>
             <div class="auto-item">발등 높이: <strong id="disp-instep">보통</strong></div>
             <div class="auto-item">추천 플렉스: <strong id="disp-flex">85 ~ 90</strong></div>
@@ -532,13 +513,14 @@
       document.getElementById("step-result").classList.add("hidden");
       document.getElementById("step-form").classList.remove("hidden");
     }
-
+    
     function recalculateSpecs() {
       const gender = document.querySelector('input[name="gender"]:checked').value;
       const weight = parseFloat(document.getElementById("weight").value) || (gender === "male" ? 70 : 55);
       const shoeSize = parseInt(document.getElementById("shoeSize").value, 10);
 
-      document.getElementById("mondo").value = shoeSize - 5;
+      // 운동화 사이즈에서 10mm 뺀 값을 기본 몬도포인트로 자동 계산
+      document.getElementById("mondo").value = shoeSize - 10;
       document.getElementById("last").value = currentLevel === "advanced" ? "100" : "102";
       document.getElementById("instep").value = "normal";
 
@@ -554,6 +536,7 @@
       flexSelect.value = autoFlex >= 110 ? "110" : autoFlex >= 100 ? "100" : autoFlex >= 90 ? "90" : "80";
       syncSummaryText();
     }
+
 
     function syncSummaryText() {
       const mondo = document.getElementById("mondo").value;
