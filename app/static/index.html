@@ -631,6 +631,14 @@
       document.getElementById("disp-flex").textContent = `${flex} 전후`;
     }
 
+    function openCoupang(e, url) {
+      e.preventDefault();
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
     function renderBootCards(mondo, gender) {
       const slice = allMatchedBoots.slice(0, visibleCount);
       document.getElementById("boot-list").innerHTML = slice
@@ -645,7 +653,7 @@
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ 쿠팡 상품 페이지에서 '${mondo}' 사이즈 옵션 및 로켓배송·최저가를 확인하세요.</div>
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
+              <a href="${url}" onclick="openCoupang(event, '${url}')" class="coupang-btn">
                 쿠팡 최저가 · 재고 확인하기 👉
               </a>
             </div>
