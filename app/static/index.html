@@ -8,7 +8,6 @@
     :root {
       --navy-bg: #0b132b;
       --navy-card: #1c2541;
-      --navy-light: #3a506b;
       --ice-blue: #5bc0be;
       --accent: #ff6b35;
       --text-main: #ffffff;
@@ -467,27 +466,65 @@
     </footer>
   </div>
   <script>
-    const COUPANG_PARTNER_ID = "AF5086507";
     let currentLevel = "beginner";
 
-    // 쿠팡에서 실제 상품이 잘 검색되는 핵심 키워드(searchKey) 포함
-    let bootsDB = [
-      { brand: "살로몬", model: "S/PRO HV 90", searchKey: "살로몬 스키부츠", flex: 90, last: 102, gender: "unisex", tag: "발볼 넉넉 · 입문 베스트" },
-      { brand: "아토믹", model: "호크스 마그나 90", searchKey: "아토믹 스키부츠", flex: 90, last: 102, gender: "male", tag: "한국인 발볼 최적화 · 인기" },
-      { brand: "아토믹", model: "호크스 마그나 85 W", searchKey: "아토믹 여성 스키부츠", flex: 85, last: 102, gender: "female", tag: "여성 입문 1위 · 가볍고 따뜻함" },
-      { brand: "헤드", model: "엣지 LYT 80", searchKey: "헤드 스키부츠", flex: 80, last: 102, gender: "unisex", tag: "렌탈 졸업 가성비 · 착화감 우수" },
-      { brand: "노르디카", model: "크루즈 80", searchKey: "노르디카 스키부츠", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 · 발 통증 최소화" },
-      { brand: "랑게", model: "LX 100 HV", searchKey: "랑게 스키부츠", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 · 탄탄한 홀딩" },
-      { brand: "살로몬", model: "S/PRO ALPHA 110", searchKey: "살로몬 S PRO 스키부츠", flex: 110, last: 98, gender: "male", tag: "상급 정밀 컨트롤 · 칼발 추천" },
-      { brand: "아토믹", model: "호크스 프라임 95 W", searchKey: "아토믹 호크스 스키부츠", flex: 95, last: 100, gender: "female", tag: "여성 중상급 베스트" }
+    // 발급받으신 쿠팡 파트너스 단축 URL 6종 적용 완료
+    const bootsDB = [
+      {
+        brand: "아토믹",
+        model: "호크스 마그나 90",
+        coupangUrl: "https://link.coupang.com/a/jeqQUfdg5I",
+        flex: 90,
+        last: 102,
+        gender: "male",
+        tag: "한국인 발볼 최적화 · 인기 1위"
+      },
+      {
+        brand: "헤드",
+        model: "엣지 LYT 80",
+        coupangUrl: "https://link.coupang.com/a/jeqUunwpgW",
+        flex: 80,
+        last: 102,
+        gender: "unisex",
+        tag: "가성비 렌탈 졸업 · 착화감 우수"
+      },
+      {
+        brand: "노르디카",
+        model: "크루즈 80",
+        coupangUrl: "https://link.coupang.com/a/jeqX2r2AKa",
+        flex: 80,
+        last: 104,
+        gender: "unisex",
+        tag: "초와이드 발볼 · 발 통증 최소화"
+      },
+      {
+        brand: "랑게",
+        model: "LX 100 HV",
+        coupangUrl: "https://link.coupang.com/a/jeq3hEpyAn",
+        flex: 100,
+        last: 102,
+        gender: "male",
+        tag: "중급 업그레이드 · 탄탄한 홀딩"
+      },
+      {
+        brand: "아토믹",
+        model: "호크스 마그나 85 W (여성 추천)",
+        coupangUrl: "https://link.coupang.com/a/jeqQUfdg5I",
+        flex: 85,
+        last: 102,
+        gender: "female",
+        tag: "여성 입문 추천 · 발볼 넉넉한 핏"
+      },
+      {
+        brand: "헤드",
+        model: "엣지 LYT 80 W (여성 입문)",
+        coupangUrl: "https://link.coupang.com/a/jeqUunwpgW",
+        flex: 80,
+        last: 102,
+        gender: "female",
+        tag: "가볍고 편한 여성 인기 모델"
+      }
     ];
-
-    fetch("boots.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) bootsDB = data;
-      })
-      .catch(() => {});
 
     function selectLevel(level) {
       currentLevel = level;
@@ -539,7 +576,6 @@
       const weight = parseFloat(document.getElementById("weight").value) || (gender === "male" ? 70 : 55);
       const shoeSize = parseInt(document.getElementById("shoeSize").value, 10);
 
-      // 운동화 사이즈에서 10mm 뺀 값을 기본 몬도포인트로 자동 계산
       document.getElementById("mondo").value = shoeSize - 10;
       document.getElementById("last").value = currentLevel === "advanced" ? "100" : "102";
       document.getElementById("instep").value = "normal";
@@ -570,13 +606,6 @@
       document.getElementById("disp-flex").textContent = `${flex} 전후`;
     }
 
-    // 쿠팡 접속 차단(Access Denied)을 완벽히 우회하는 공식 검색 링크 생성
-    function buildCoupangUrl(keyword) {
-      const cleanKeyword = keyword.replace(/\//g, " ").trim();
-      const q = encodeURIComponent(cleanKeyword);
-      return `https://coupang.com{q}&lptag=${COUPANG_PARTNER_ID}`;
-    }
-
     function handleRecommend(e) {
       e.preventDefault();
       const gender = document.querySelector('input[name="gender"]:checked').value;
@@ -602,18 +631,16 @@
 
       document.getElementById("boot-list").innerHTML = matched
         .map((boot, idx) => {
-          const query = boot.searchKey || `${boot.brand} 스키부츠`;
-          const link = buildCoupangUrl(query);
           return `
             <div class="boot-card">
               <div class="boot-badges">
-                <span class="badge badge-rocket">추천 ${idx + 1}순위 · ${boot.tag || "인기 모델"}</span>
+                <span class="badge badge-rocket">추천 ${idx + 1}순위 · ${boot.tag}</span>
                 <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
                 <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
-              <div class="boot-tip">✔ 쿠팡에서 '${boot.brand}' 브랜드 재고 및 '${mondo}' 사이즈 옵션을 확인하세요.</div>
-              <a href="${link}" target="_blank" rel="noreferrer noreferrer" class="coupang-btn">
+              <div class="boot-tip">✔ 쿠팡 상품 페이지에서 '${mondo}' 사이즈 옵션 및 최저가를 바로 확인하세요.</div>
+              <a href="${boot.coupangUrl}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
                 쿠팡 최저가 · 재고 확인하기 👉
               </a>
             </div>
@@ -622,9 +649,16 @@
         .join("");
 
       const bundles = [
-        { title: "스키 전용 압박 양말", desc: "일반 두꺼운 양말을 신으면 발이 시리고 물집이 잡힙니다.", keyword: "스키 양말" },
-        { title: "스키 부츠 전용 인솔 (깔창)", desc: "발바닥 통증과 부츠 안 헛도는 느낌을 잡아주는 핵심템", keyword: "스키 부츠 깔창" },
-        { title: "스키 부츠 백팩 (가방)", desc: "개인 부츠 보관 및 이동 시 반드시 필요한 전용 가방", keyword: "스키 부츠 가방" }
+        {
+          title: "시다스 스키 전용 압박 양말",
+          desc: "일반 두꺼운 양말을 신으면 발이 시리고 물집이 잡힙니다.",
+          coupangUrl: "https://link.coupang.com/a/jeq51vlIhU"
+        },
+        {
+          title: "스키 부츠 백팩 · 장비 가방",
+          desc: "개인 부츠 보관 및 이동 시 반드시 필요한 전용 가방",
+          coupangUrl: "https://link.coupang.com/a/jerbf0bDMa"
+        }
       ];
       document.getElementById("bundle-list").innerHTML = bundles
         .map((item) => `
@@ -633,7 +667,7 @@
               <h4>${item.title}</h4>
               <p>${item.desc}</p>
             </div>
-            <a href="${buildCoupangUrl(item.keyword)}" target="_blank" rel=" noreferrer" class="bundle-link">
+            <a href="${item.coupangUrl}" target="_blank" rel="noopener noreferrer" class="bundle-link">
               쿠팡 보기 👉
             </a>
           </div>
