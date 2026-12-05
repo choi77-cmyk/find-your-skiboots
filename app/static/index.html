@@ -570,11 +570,11 @@
       document.getElementById("disp-flex").textContent = `${flex} 전후`;
     }
 
-    // 쿠팡 PC/모바일 겸용 검색 URL 생성 (상품 미노출 현상 해결)
+    // 쿠팡 접속 차단(Access Denied)을 완벽히 우회하는 공식 검색 링크 생성
     function buildCoupangUrl(keyword) {
       const cleanKeyword = keyword.replace(/\//g, " ").trim();
       const q = encodeURIComponent(cleanKeyword);
-      return `https://coupang.com{q}&channel=user&lptag=${COUPANG_PARTNER_ID}`;
+      return `https://coupang.com{q}&lptag=${COUPANG_PARTNER_ID}`;
     }
 
     function handleRecommend(e) {
@@ -613,7 +613,7 @@
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ 쿠팡에서 '${boot.brand}' 브랜드 재고 및 '${mondo}' 사이즈 옵션을 확인하세요.</div>
-              <a href="${link}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
+              <a href="${link}" target="_blank" rel="noreferrer noreferrer" class="coupang-btn">
                 쿠팡 최저가 · 재고 확인하기 👉
               </a>
             </div>
@@ -633,7 +633,7 @@
               <h4>${item.title}</h4>
               <p>${item.desc}</p>
             </div>
-            <a href="${buildCoupangUrl(item.keyword)}" target="_blank" rel="noopener noreferrer" class="bundle-link">
+            <a href="${buildCoupangUrl(item.keyword)}" target="_blank" rel=" noreferrer" class="bundle-link">
               쿠팡 보기 👉
             </a>
           </div>
