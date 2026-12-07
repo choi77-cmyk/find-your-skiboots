@@ -59,3 +59,7 @@ def api_recommend(req: RecommendRequest):
         "anatomy_summary": anatomy_summary,
         "top_recommendations": recommendations,
     }
+
+@app.get("/static/logo.jpg")
+async def get_logo():
+    return FileResponse("static/logo.jpg")

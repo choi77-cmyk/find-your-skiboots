@@ -1,438 +1,754 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FIND_YOUR_SKIBOOTS</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIND_YOUR_SKIBOOTS | 실패 없는 내 스키 부츠 10초 찾기</title>
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; margin: 0; }
-    .container {
-      max-width: 500px; margin: 0 auto; background: #1e293b; padding: 24px;
-      border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: max-width 0.2s ease;
+    :root {
+      --navy-bg: #0b132b;
+      --navy-card: #1c2541;
+      --ice-blue: #5bc0be;
+      --accent: #ff6b35;
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --border: #2e3b5e;
     }
-
-    /* 상단 로고 영역 */
-    .header-box { text-align: center; margin-bottom: 22px; }
-    .app-logo {
-      width: 100%; max-width: 240px; height: auto; border-radius: 14px;
-      border: 1px solid #334155; display: block; margin: 0 auto 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
     }
-    h2 { color: #38bdf8; margin: 0 0 6px; font-size: 22px; letter-spacing: 0.5px; }
-    .subtitle { color: #94a3b8; font-size: 13px; line-height: 1.5; }
-
-    /* 입력 폼 레이아웃 (모바일 1열 기본) */
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .field-group { margin-bottom: 0; }
-
-    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: bold; }
-    .required-badge { background: #ef4444; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
-    .auto-badge { background: #0284c7; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
-    .optional-badge { background: #16a34a; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
-
-    input[type="number"], select {
-      width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #475569;
-      background: #0f172a; color: #fff; font-size: 15px; box-sizing: border-box;
+    body {
+      background: var(--navy-bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
     }
-    input::placeholder { color: #64748b; }
-    input:disabled, select:disabled { background: #1e293b; color: #94a3b8; border-color: #334155; }
-
-    .row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .toggle-label { font-size: 12px; color: #38bdf8; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: normal; }
-
-    .primary-btn {
-      width: 100%; padding: 14px; background: #2563eb; color: #fff; border: none;
-      border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px;
-    }
-    .primary-btn:hover { background: #1d4ed8; }
-
-    /* 결과 화면 카드 */
-    .results-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
-    .card { background: #0f172a; padding: 16px; border-radius: 12px; border: 1px solid #334155; }
-    .summary-grid { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 13px; color: #cbd5e1; margin-top: 10px; line-height: 1.6; }
-    .tag { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #38bdf8; margin-left: 4px; }
-
-    .reason-item { border-top: 1px solid #1e293b; padding: 8px 0; }
-    .reason-header { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #e2e8f0; }
-    .detail-btn {
-      background: #334155; color: #38bdf8; border: 1px solid #475569; border-radius: 6px;
-      padding: 3px 8px; font-size: 11px; cursor: pointer; flex-shrink: 0; margin-left: 8px;
-    }
-    .detail-btn:hover { background: #475569; }
-    .reason-detail {
-      display: none; margin-top: 6px; padding: 8px 10px; background: #1e293b;
-      border-left: 3px solid #38bdf8; border-radius: 4px; font-size: 12px; color: #94a3b8; line-height: 1.5;
-    }
-
-    /* 모바일 전용: 희망 플렉스 강도 헤더 2줄 배치 */
-    .flex-header-row {
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    .brand-box {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid var(--ice-blue);
+      box-shadow: 0 4px 14px rgba(91, 192, 190, 0.25);
+    }
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--ice-blue);
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
       margin-bottom: 8px;
     }
-    .flex-sub-controls {
+    header p { font-size: 0.92rem; color: var(--text-sub); }
+    .level-grid { display: grid; gap: 14px; margin-top: 20px; }
+    .level-btn {
+      background: var(--navy-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .level-btn:hover {
+      border-color: var(--ice-blue);
+      transform: translateY(-2px);
+      background: #232e52;
+    }
+    .level-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(91, 192, 190, 0.18);
+      color: var(--ice-blue);
+    }
+    .level-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; }
+    .level-desc { font-size: 0.88rem; color: var(--text-sub); }
+    .card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-btn:hover { color: var(--ice-blue); }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
+    .req { color: #ff6b6b; margin-left: 2px; }
+    .opt-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-box input { display: none; }
+    .radio-box span {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--navy-bg);
+      color: var(--text-sub);
+    }
+    .radio-box input:checked + span {
+      border-color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.2);
+      color: #ffffff;
+    }
+    input[type="number"], select {
       width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--navy-bg);
+      color: #ffffff;
     }
-    @media (min-width: 768px) {
-      .flex-header-row {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .flex-sub-controls {
-        width: auto;
-        gap: 14px;
-      }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--ice-blue);
     }
-
-
-    /* 💻 컴퓨터(태블릿/PC) 화면 최적화 (가로 768px 이상) */
-    @media (min-width: 768px) {
-      body { padding: 36px 24px; }
-      .container { max-width: 880px; padding: 36px; }
-      .app-logo { max-width: 280px; }
-      h2 { font-size: 26px; }
-      .subtitle { font-size: 14px; }
-
-      /* 입력 폼 2열 배치 & 글자 확대 */
-      .form-grid { grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-      .span-full { grid-column: 1 / -1; }
-      label { font-size: 14px; margin-bottom: 8px; }
-      input[type="number"], select { padding: 13px 14px; font-size: 16px; }
-      .primary-btn { padding: 16px; font-size: 17px; margin-top: 26px; }
-
-      /* 결과 요약 & 추천 카드 넓게 배치 */
-      .summary-grid { grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 14px; }
-      .results-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
-      .results-grid .card:first-child { grid-column: 1 / -1; } /* 1위 부츠는 상단 전체 너비 강조 */
-
-    .help-btn {
-      background: #334155; color: #38bdf8; border: 1px solid #475569; border-radius: 50%;
-      width: 18px; height: 18px; font-size: 11px; font-weight: bold; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-left: 5px; padding: 0; vertical-align: middle;
+    .helper-text { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
+    .auto-summary {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 18px 0;
+      font-size: 0.88rem;
     }
-    .help-btn:hover { background: #475569; }
-    .help-box {
-      display: none; background: #0f172a; border: 1px solid #38bdf8; border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 8px; font-size: 12px; color: #cbd5e1; line-height: 1.55;
+    .auto-summary strong { color: var(--ice-blue); }
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
     }
-
+    .auto-item {
+      background: var(--navy-card);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--ice-blue);
+      color: #0b132b;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+    .result-banner {
+      background: rgba(91, 192, 190, 0.14);
+      border-left: 4px solid var(--ice-blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .boot-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: var(--navy-card);
+    }
+    .boot-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-rocket { background: rgba(91, 192, 190, 0.2); color: var(--ice-blue); }
+    .badge-spec { background: var(--navy-bg); color: var(--text-sub); }
+    .boot-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .boot-tip {
+      font-size: 0.84rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .coupang-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-top: 10px;
+    }
+    .more-btn {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1.5px solid var(--ice-blue);
+      color: var(--ice-blue);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .more-btn:hover { background: rgba(91, 192, 190, 0.12); }
+    .bundle-box {
+      background: var(--navy-card);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .bundle-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+    .bundle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy-bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .bundle-info h4 { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .bundle-info p { font-size: 0.8rem; color: var(--text-sub); }
+    .bundle-link {
+      white-space: nowrap;
+      background: var(--ice-blue);
+      color: #0b132b;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 32px;
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <div class="header-box">
-    <img src="/static/logo.jpg" alt="FIND_YOUR_SKIBOOTS 로고" class="app-logo">
-    <h2>FIND_YOUR_SKIBOOTS</h2>
-    <div class="subtitle">당신을 위한 부츠 TOP 5를 추천합니다.</div>
-  </div>
+  <div class="container">
+    <header>
+      <div class="brand-box">
+        <img src="/static/logo.jpg" alt="FIND_YOUR_SKIBOOTS 로고" class="brand-logo" />
+        <div class="brand-name">FIND_YOUR_SKIBOOTS</div>
+      </div>
+      <h1>실패 없는 내 스키 부츠 10초 찾기</h1>
+      <p>
+        현재 상황만 고르면 발 치수 자동 계산부터
+        쿠팡 최저가·로켓배송 모델까지 딱 정해드립니다.
+      </p>
+    </header>
 
-  <div id="inputSection">
-    <div class="form-grid">
-      <div class="field-group">
-        <label>성별 <span class="required-badge">필수</span></label>
-        <select id="gender" onchange="updateAutoPreview()">
-          <option value="" selected disabled>성별을 선택하세요</option>
-          <option value="male">남성</option>
-          <option value="female">여성</option>
-        </select>
+    <section id="step-select">
+      <div class="level-grid">
+        <button class="level-btn" onclick="selectLevel('beginner')">
+          <span class="level-badge">초급 · 빠른 자동 추천</span>
+          <span class="level-title">⚡ 이번 주 스키장 출발!</span>
+          <span class="level-desc">
+            평소 운동화 사이즈만 넣으면 내일 바로 받을 수 있는
+            편한 부츠를 3초 만에 추천합니다.
+          </span>
+        </button>
+
+        <button class="level-btn" onclick="selectLevel('intermediate')">
+          <span class="level-badge">중급 · 가성비 마이부츠</span>
+          <span class="level-title">🏂 렌탈 부츠 졸업!</span>
+          <span class="level-desc">
+            운동화 기준으로 자동 계산되며, 원하는 치수(몬도·발볼)가
+            있다면 직접 수정할 수 있습니다.
+          </span>
+        </button>
+
+        <button class="level-btn" onclick="selectLevel('advanced')">
+          <span class="level-badge">고급 · 정밀 스펙 커스텀</span>
+          <span class="level-title">⛷️ 실력 업그레이드!</span>
+          <span class="level-desc">
+            자동 계산된 기본값을 바탕으로 몬도·라스트·발등·플렉스를
+            직접 세밀하게 조정합니다.
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section id="step-form" class="card hidden">
+      <div class="top-bar">
+        <span id="form-mode-label" style="font-weight: 800; color: var(--ice-blue)"></span>
+        <button class="back-btn" onclick="goBack()">← 유형 다시 선택</button>
       </div>
 
-      <div class="field-group">
-        <label>실측 발 길이 (mm) <span class="required-badge">필수</span></label>
-        <input type="number" id="footLength" value="" placeholder="예: 265" step="0.5" min="180" max="330" oninput="updateAutoPreview()">
-      </div>
-
-      <div class="field-group">
-        <div class="row-between">
-          <label style="margin:0;">발볼 너비 (mm) <span class="auto-badge" id="widthBadge">자동 계산</span><span class="optional-badge">선택</span></label>
-          <label class="toggle-label">
-            <input type="checkbox" id="manualWidthToggle" onchange="toggleInput('width')"> 직접 입력하기
-          </label>
-        </div>
-        <input type="number" id="forefootWidth" value="" placeholder="직접 입력을 권장합니다" step="0.5" min="70" max="130" disabled>
-      </div>
-
-      <div class="field-group">
-        <div class="row-between">
-          <label style="margin:0;">발등 높이 (mm) <span class="auto-badge" id="instepBadge">자동 계산</span><span class="optional-badge">선택</span></label>
-          <label class="toggle-label">
-            <input type="checkbox" id="manualInstepToggle" onchange="toggleInput('instep')"> 직접 입력하기
-          </label>
-        </div>
-        <input type="number" id="instepHeight" value="" placeholder="직접 입력을 권장합니다" step="0.5" min="40" max="95" disabled>
-      </div>
-
-      <div class="field-group">
-        <label>스키 실력 (5단계) <span class="required-badge">필수</span></label>
-        <select id="skillLevel" onchange="updateAutoPreview()">
-          <option value="" selected disabled>현재 스키 실력을 선택하세요</option>
-          <option value="beginner">1단계: 입문 (초급 슬로프 A자 턴 연습)</option>
-          <option value="novice">2단계: 초급 (초·중급 슬로프 슈템/패러렐 입문)</option>
-          <option value="intermediate">3단계: 중급 (중급 슬로프 안정적인 패러렐 턴)</option>
-          <option value="advanced">4단계: 상급 (상급 슬로프 카빙 턴 & 숏턴)</option>
-          <option value="expert">5단계: 최상급 (레이싱·모글·전 사면 다이나믹 주행)</option>
-        </select>
-      </div>
-
-      <div class="field-group">
-        <label>체중 (kg) <span class="required-badge">필수</span></label>
-        <input type="number" id="weightKg" value="" placeholder="예: 70" min="30" max="180" oninput="updateAutoPreview()">
-      </div>
-
-      <div class="field-group span-full">
-        <div class="flex-header-row">
-          <label style="margin:0;">
-            희망 플렉스 강도 (Flex)
-            <button type="button" class="help-btn" onclick="toggleFlexHelp()" title="플렉스란?">?</button>
-          </label>
-          <div class="flex-sub-controls">
-            <div>
-              <span class="auto-badge" id="flexBadge" style="margin-left:0;">자동 계산</span><span class="optional-badge">선택</span>
-            </div>
-            <label class="toggle-label">
-              <input type="checkbox" id="manualFlexToggle" onchange="toggleInput('flex')"> 직접 입력하기
+      <form id="boot-form" onsubmit="handleRecommend(event)">
+        <div class="form-group">
+          <label>성별 <span class="req">*</span></label>
+          <div class="radio-row">
+            <label class="radio-box">
+              <input type="radio" name="gender" value="male" checked onchange="recalculateSpecs()" />
+              <span>남성</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="gender" value="female" onchange="recalculateSpecs()" />
+              <span>여성</span>
             </label>
           </div>
         </div>
-        <div id="flexHelpBox" class="help-box">
-          <b style="color:#38bdf8;">💡 플렉스(Flex)란 무엇인가요?</b><br>
-          무릎을 앞으로 굽힐 때 부츠 껍질(쉘)이 버텨주는 <b>단단함의 정도</b>를 숫자로 나타낸 값입니다.<br>
-          • <b>숫자가 낮을수록 (65~85):</b> 부드럽게 굽혀져 발목이 편하고 입문·초급자에게 좋습니다.<br>
-          • <b>숫자가 높을수록 (100~130):</b> 단단하게 지지해 주어 빠른 속도에서 힘 전달이 정확합니다.<br>
-          <span style="color:#94a3b8;">* 잘 모르시면 체크를 풀고 체중과 실력에 따른 자동 계산을 이용하세요!</span>
+
+        <div class="form-group">
+          <label for="weight">체중 (kg) <span class="req">*</span></label>
+          <input type="number" id="weight" min="35" max="150" placeholder="예: 72" required oninput="recalculateSpecs()" />
+          <p class="helper-text">체중에 따라 부츠 강도(플렉스)가 자동 계산됩니다.</p>
         </div>
-        <select id="preferredFlex" disabled>
-          <option value="" selected>직접 입력을 권장합니다</option>
-          <option value="65">Flex 65 (여성 입문 / 매우 부드러운 강성)</option>
-          <option value="75">Flex 75 (여성 초급 / 남성 입문)</option>
-          <option value="85">Flex 85 (여성 초·중급 / 남성 초급)</option>
-          <option value="95">Flex 95 (여성 중급 / 남성 초·중급)</option>
-          <option value="100">Flex 100 (올라운드 중급 표준)</option>
-          <option value="110">Flex 110 (남성 중·상급 / 여성 상급)</option>
-          <option value="120">Flex 120 (남성 상급 카빙·숏턴)</option>
-          <option value="130">Flex 130 (최상급 레이싱·고강성 퍼포먼스)</option>
-        </select>
-      </div>
-    </div>
 
-    <button class="primary-btn" onclick="submitRecommendation()">🔍 내 발에 맞는 스키 부츠 추천받기</button>
-  </div>
+        <div class="form-group">
+          <label for="shoeSize">평소 신는 운동화 사이즈 (mm) <span id="shoe-req" class="req">*</span></label>
+          <select id="shoeSize" onchange="recalculateSpecs()">
+            <option value="225">225 mm</option>
+            <option value="230">230 mm</option>
+            <option value="235">235 mm</option>
+            <option value="240">240 mm</option>
+            <option value="245">245 mm</option>
+            <option value="250">250 mm</option>
+            <option value="255">255 mm</option>
+            <option value="260" selected>260 mm</option>
+            <option value="265">265 mm</option>
+            <option value="270">270 mm</option>
+            <option value="275">275 mm</option>
+            <option value="280">280 mm</option>
+            <option value="285">285 mm</option>
+            <option value="290">290 mm</option>
+          </select>
+        </div>
 
-
-  <div id="resultSection" style="display:none;"></div>
-</div>
-<script>
-function updateAutoPreview() {
-  const len = parseFloat(document.getElementById("footLength").value);
-  const gender = document.getElementById("gender").value;
-  const skill = document.getElementById("skillLevel").value;
-  const weight = parseFloat(document.getElementById("weightKg").value);
-
-  const isManualW = document.getElementById("manualWidthToggle").checked;
-  const isManualI = document.getElementById("manualInstepToggle").checked;
-  const isManualF = document.getElementById("manualFlexToggle").checked;
-
-  // 발볼·발등 자동 계산 미리보기
-  if (!isNaN(len) && len > 0) {
-    const wRatio = gender === "female" ? 0.373 : 0.385;
-    const iRatio = gender === "female" ? 0.228 : 0.238;
-    if (!isManualW) document.getElementById("forefootWidth").value = (len * wRatio).toFixed(1);
-    if (!isManualI) document.getElementById("instepHeight").value = (len * iRatio).toFixed(1);
-  } else {
-    if (!isManualW) document.getElementById("forefootWidth").value = "";
-    if (!isManualI) document.getElementById("instepHeight").value = "";
-  }
-
-  // 희망 플렉스 자동 계산 안내 문구
-  if (!isManualF) {
-    const flexSelect = document.getElementById("preferredFlex");
-    if (gender && skill && !isNaN(weight) && weight > 0) {
-      const mMap = { beginner: 80, novice: 90, intermediate: 105, advanced: 120, expert: 130 };
-      const fMap = { beginner: 65, novice: 75, intermediate: 85, advanced: 100, expert: 115 };
-      let estFlex = gender === "female" ? fMap[skill] : mMap[skill];
-      if (gender === "female" && weight >= 70) estFlex += 10;
-      if (gender === "male" && weight >= 85) estFlex += 10;
-      flexSelect.options[0].text = `자동 계산 예상: 약 Flex ${estFlex} (직접 입력을 권장합니다)`;
-    } else {
-      flexSelect.options[0].text = "직접 입력을 권장합니다";
-    }
-  }
-}
-
-function toggleInput(type) {
-  if (type === "width" || type === "instep") {
-    const isWidth = type === "width";
-    const isManual = document.getElementById(isWidth ? "manualWidthToggle" : "manualInstepToggle").checked;
-    const inputEl = document.getElementById(isWidth ? "forefootWidth" : "instepHeight");
-    const badgeEl = document.getElementById(isWidth ? "widthBadge" : "instepBadge");
-
-    inputEl.disabled = !isManual;
-    badgeEl.innerText = isManual ? "직접 입력" : "자동 계산";
-    badgeEl.style.background = isManual ? "#7c3aed" : "#0284c7";
-
-    if (isManual) {
-      inputEl.value = "";
-      inputEl.placeholder = isWidth ? "실측 발볼 너비(mm)를 입력하세요" : "실측 발등 높이(mm)를 입력하세요";
-      inputEl.focus();
-    } else {
-      inputEl.placeholder = "직접 입력을 권장합니다";
-      updateAutoPreview();
-    }
-  } else if (type === "flex") {
-    const isManual = document.getElementById("manualFlexToggle").checked;
-    const selectEl = document.getElementById("preferredFlex");
-    const badgeEl = document.getElementById("flexBadge");
-
-    selectEl.disabled = !isManual;
-    badgeEl.innerText = isManual ? "직접 입력" : "자동 계산";
-    badgeEl.style.background = isManual ? "#7c3aed" : "#0284c7";
-
-    if (isManual) {
-      selectEl.options[0].text = "원하시는 플렉스 강도를 선택하세요";
-    } else {
-      selectEl.value = "";
-      updateAutoPreview();
-    }
-  }
-}
-
-function toggleReasonDetail(detailId, btnEl) {
-  const detailEl = document.getElementById(detailId);
-  const isHidden = detailEl.style.display === "none" || detailEl.style.display === "";
-  detailEl.style.display = isHidden ? "block" : "none";
-  btnEl.innerText = isHidden ? "접기 ▲" : "상세보기 ▼";
-}
-
-async function submitRecommendation() {
-  const gender = document.getElementById("gender").value;
-  const footLength = parseFloat(document.getElementById("footLength").value);
-  const skillLevel = document.getElementById("skillLevel").value;
-  const weightKg = parseFloat(document.getElementById("weightKg").value);
-
-  if (!gender) { alert("성별을 선택해 주세요."); return; }
-  if (isNaN(footLength) || footLength < 180 || footLength > 330) {
-    alert("실측 발 길이를 180mm ~ 330mm 사이로 입력해 주세요."); return;
-  }
-  if (!skillLevel) { alert("스키 실력을 선택해 주세요."); return; }
-  if (isNaN(weightKg) || weightKg < 30 || weightKg > 180) {
-    alert("체중을 30kg ~ 180kg 사이로 입력해 주세요."); return;
-  }
-
-  const isManualWidth = document.getElementById("manualWidthToggle").checked;
-  const isManualInstep = document.getElementById("manualInstepToggle").checked;
-  const isManualFlex = document.getElementById("manualFlexToggle").checked;
-
-  const rawWidth = parseFloat(document.getElementById("forefootWidth").value);
-  const rawInstep = parseFloat(document.getElementById("instepHeight").value);
-  const flexVal = document.getElementById("preferredFlex").value;
-
-  if (isManualWidth && (isNaN(rawWidth) || rawWidth < 70 || rawWidth > 130)) {
-    alert("실측 발볼 너비를 70mm ~ 130mm 사이로 입력하거나 '직접 입력하기' 체크를 해제해 주세요."); return;
-  }
-  if (isManualInstep && (isNaN(rawInstep) || rawInstep < 40 || rawInstep > 95)) {
-    alert("실측 발등 높이를 40mm ~ 95mm 사이로 입력하거나 '직접 입력하기' 체크를 해제해 주세요."); return;
-  }
-  if (isManualFlex && !flexVal) {
-    alert("희망 플렉스 강도를 선택하거나 '직접 입력하기' 체크를 해제해 주세요."); return;
-  }
-
-  const payload = {
-    gender: gender,
-    foot_length_mm: footLength,
-    forefoot_width_mm: isManualWidth ? rawWidth : null,
-    instep_height_mm: isManualInstep ? rawInstep : null,
-    preferred_flex: isManualFlex ? parseInt(flexVal, 10) : null,
-    skill_level: skillLevel,
-    weight_kg: weightKg
-  };
-
-  try {
-    const res = await fetch("/api/v1/recommend", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) { alert(data.detail || "입력값을 확인해 주세요."); return; }
-    renderResults(data);
-  } catch (err) {
-    alert("서버 통신 오류: " + err.message);
-  }
-}
-
-function renderResults(data) {
-  const a = data.anatomy_summary;
-  const genderLabel = a.gender === "female" ? "여성용" : "남성용";
-  const widthTag = a.is_width_estimated ? "자동 추정" : "직접 입력";
-  const instepTag = a.is_instep_estimated ? "자동 추정" : "직접 입력";
-
-  let html = `
-    <div class="card" style="border-color:#38bdf8;">
-      <b style="color:#38bdf8; font-size:15px;">📏 내 발 규격 분석 요약 (${genderLabel})</b>
-      <div class="summary-grid">
-        <div>• 실측 발 길이: <b>${a.measured_length_mm}mm</b> → 권장 사이즈: <b style="color:#22c55e;">${a.recommended_mondopoint}mm</b></div>
-        <div>• 발볼 너비: <b>${a.forefoot_width_mm}mm</b> <span class="tag">${widthTag}</span></div>
-        <div>• 권장 쉘 볼륨: <b>${a.volume_class}</b></div>
-        <div>• 발등 높이: <b>${a.instep_height_mm}mm</b> <span class="tag">${instepTag}</span> (<b>${a.instep_class}</b>)</div>
-      </div>
-    </div>
-    <h3 style="margin:22px 0 6px; font-size:18px;">🏆 추천 스키 부츠 TOP 5</h3>
-    <div class="results-grid">
-  `;
-
-  data.top_recommendations.forEach((boot, bIdx) => {
-    const reasonsHtml = boot.match_reasons.map((r, rIdx) => {
-      const detailId = `detail-${bIdx}-${rIdx}`;
-      return `
-        <div class="reason-item">
-          <div class="reason-header">
-            <span>• ${r.title}</span>
-            <button type="button" class="detail-btn" onclick="toggleReasonDetail('${detailId}', this)">상세보기 ▼</button>
+        <div id="custom-fields" class="hidden">
+          <div class="form-group" id="field-mondo">
+            <label for="mondo">몬도포인트 (부츠 정사이즈) <span class="opt-tag">직접수정 가능</span></label>
+            <select id="mondo" onchange="syncSummaryText()">
+              <option value="215">215</option>
+              <option value="220">220</option>
+              <option value="225">225</option>
+              <option value="230">230</option>
+              <option value="235">235</option>
+              <option value="240">240</option>
+              <option value="245">245</option>
+              <option value="250" selected>250</option>
+              <option value="255">255</option>
+              <option value="260">260</option>
+              <option value="265">265</option>
+              <option value="270">270</option>
+              <option value="275">275</option>
+              <option value="280">280</option>
+            </select>
           </div>
-          <div id="${detailId}" class="reason-detail">${r.detail}</div>
-        </div>
-      `;
-    }).join("");
 
-    html += `
-      <div class="card">
-        <div style="font-size:16px; font-weight:bold; color:#f8fafc;">
-          ${bIdx + 1}위. ${boot.brand} ${boot.model} <span style="color:#22c55e;">(${boot.match_rate_percent}점)</span>
+          <div class="form-group" id="field-last">
+            <label for="last">발볼 너비 (Last) <span class="opt-tag">직접선택 가능</span></label>
+            <select id="last" onchange="syncSummaryText()">
+              <option value="98">98mm 이하 (칼발 / 타이트한 핏)</option>
+              <option value="100">100mm (표준 / 미디엄 핏)</option>
+              <option value="102" selected>102mm 이상 (발볼 넓음 / 편한 핏)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="field-instep">
+            <label for="instep">발등 높이 <span class="opt-tag">고급 전용 선택</span></label>
+            <select id="instep" onchange="syncSummaryText()">
+              <option value="low">낮음</option>
+              <option value="normal" selected>보통</option>
+              <option value="high">높음</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="field-flex">
+            <label for="flex">부츠 강도 (Flex) <span class="opt-tag">고급 전용 선택</span></label>
+            <select id="flex" onchange="syncSummaryText()">
+              <option value="80">80 ~ 85 (입문)</option>
+              <option value="90">90 ~ 95 (초중급)</option>
+              <option value="100" selected>100 ~ 105 (중급)</option>
+              <option value="110">110 ~ 115 (중상급)</option>
+              <option value="120">120 이상 (상급)</option>
+            </select>
+          </div>
         </div>
-        <div style="font-size:12.5px; color:#94a3b8; margin:5px 0 12px;">
-          추천 사이즈: <b>${boot.recommended_size_mm}mm</b> | ${boot.spec_summary}
+
+        <div class="auto-summary">
+          <div>🤖 <strong>자동 분석된 내 부츠 스펙</strong></div>
+          <div class="auto-grid">
+            <div class="auto-item">추천 몬도: <strong id="disp-mondo">250 mm</strong></div>
+            <div class="auto-item">추천 발볼: <strong id="disp-last">102 mm</strong></div>
+            <div class="auto-item">발등 높이: <strong id="disp-instep">보통</strong></div>
+            <div class="auto-item">추천 플렉스: <strong id="disp-flex">85 ~ 90</strong></div>
+          </div>
         </div>
-        ${reasonsHtml}
+
+        <button type="submit" class="submit-btn">내 발에 맞는 쿠팡 추천 부츠 보기 👉</button>
+      </form>
+    </section>
+
+    <section id="step-result" class="hidden">
+      <div class="top-bar">
+        <span style="font-weight: 800; color: var(--ice-blue)">🎯 맞춤 스키 부츠 추천 결과</span>
+        <button class="back-btn" onclick="editInputs()">← 치수 다시 입력</button>
       </div>
-    `;
-  });
 
-  html += `</div><button class="primary-btn" onclick="resetForm()" style="background:#475569; margin-top:20px;">🔄 다시 입력하기</button>`;
+      <div id="result-banner" class="result-banner"></div>
+      <div id="boot-list"></div>
+      <button id="more-boots-btn" class="more-btn hidden" onclick="showMoreBoots()">
+        추천 부츠 모델 더보기 (+5개) ▾
+      </button>
 
-  document.getElementById("inputSection").style.display = "none";
-  const resSec = document.getElementById("resultSection");
-  resSec.innerHTML = html;
-  resSec.style.display = "block";
-}
+      <div class="bundle-box">
+        <div class="bundle-title">💡 첫 마이부츠 구매 시 90%가 함께 사는 필수템 & 관련 용품</div>
+        <div id="bundle-list"></div>
+      </div>
+    </section>
 
-function resetForm() {
-  document.getElementById("resultSection").style.display = "none";
-  document.getElementById("inputSection").style.display = "block";
-}
+    <footer>
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </footer>
+  </div>
+  <script>
+    let currentLevel = "beginner";
+    let allMatchedBoots = [];
+    let visibleCount = 5;
 
-function toggleFlexHelp() {
-  const helpBox = document.getElementById("flexHelpBox");
-  helpBox.style.display = (helpBox.style.display === "none" || helpBox.style.display === "") ? "block" : "none";
-}
+    const LINKS = {
+      atomicMale: "https://coupang.com",
+      head: "https://coupang.com",
+      nordica: "https://coupang.com",
+      lange: "https://coupang.com",
+      atomicFemale: "https://coupang.com",
+      atomicPrime: "https://coupang.com",
+      socks: "https://coupang.com",
+      bag: "https://coupang.com",
+      insole: "https://coupang.com",
+      gearExtra: "https://coupang.com"
+    };
 
-</script>
+    let bootsDB = [
+      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "한국인 발볼 최적화 · 인기 1위" },
+      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 베스트 · 가볍고 따뜻함" },
+      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "가성비 렌탈 졸업 · 착화감 우수" },
+      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 · 발 통증 최소화" },
+      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 · 탄탄한 홀딩" },
+      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 카빙 추천" }
+    ];
+
+    Promise.any([
+      fetch("/static/boots.json").then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch("/boots.json").then((r) => (r.ok ? r.json() : Promise.reject()))
+    ])
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data.boots || data.items || [];
+        if (list.length > 0) {
+          bootsDB = list
+            .map((item) => ({
+              brand: item.brand || item.제조사 || "",
+              model: item.model || item.name || item.모델명 || "",
+              flex: Number(item.flex || item.플렉스 || 90),
+              last: Number(item.last || item.발볼 || 102),
+              gender: (item.gender || item.성별 || "unisex").toLowerCase(),
+              tag: item.tag || item.level || "스펙 검증 추천 모델"
+            }))
+            .filter((b) => {
+              const br = b.brand.toLowerCase();
+              return !br.includes("살로몬") && !br.includes("salomon") && b.model;
+            });
+        }
+      })
+      .catch(() => {});
+
+    function resolveBootLink(boot, gender) {
+      const br = (boot.brand || "").toLowerCase();
+      const md = (boot.model || "").toLowerCase();
+
+      if (br.includes("아토믹") || br.includes("atomic")) {
+        if (gender === "female" || md.includes("w") || md.includes("여성")) {
+          return boot.flex >= 95 ? LINKS.atomicPrime : LINKS.atomicFemale;
+        }
+        return boot.flex >= 100 ? LINKS.atomicPrime : LINKS.atomicMale;
+      }
+      if (br.includes("헤드") || br.includes("head")) return LINKS.head;
+      if (br.includes("노르디카") || br.includes("nordica")) return LINKS.nordica;
+      if (br.includes("랑게") || br.includes("lange")) return LINKS.lange;
+
+      if (gender === "female") return LINKS.atomicFemale;
+      if (boot.flex >= 100) return LINKS.lange;
+      if (boot.last >= 103) return LINKS.nordica;
+      return LINKS.head;
+    }
+    function selectLevel(level) {
+      currentLevel = level;
+      document.getElementById("step-select").classList.add("hidden");
+      document.getElementById("step-form").classList.remove("hidden");
+
+      const labelMap = {
+        beginner: "⚡ 초급: 이번 주 스키장 출발!",
+        intermediate: "🏂 중급: 렌탈 부츠 졸업!",
+        advanced: "⛷️ 고급: 실력 업그레이드!"
+      };
+      document.getElementById("form-mode-label").textContent = labelMap[level];
+
+      const customFields = document.getElementById("custom-fields");
+      const fieldInstep = document.getElementById("field-instep");
+      const fieldFlex = document.getElementById("field-flex");
+      const shoeReq = document.getElementById("shoe-req");
+
+      if (level === "beginner") {
+        customFields.classList.add("hidden");
+        shoeReq.classList.remove("hidden");
+      } else if (level === "intermediate") {
+        customFields.classList.remove("hidden");
+        fieldInstep.classList.add("hidden");
+        fieldFlex.classList.add("hidden");
+        shoeReq.classList.remove("hidden");
+      } else {
+        customFields.classList.remove("hidden");
+        fieldInstep.classList.remove("hidden");
+        fieldFlex.classList.remove("hidden");
+        shoeReq.classList.add("hidden");
+      }
+      recalculateSpecs();
+    }
+
+    function goBack() {
+      document.getElementById("step-form").classList.add("hidden");
+      document.getElementById("step-result").classList.add("hidden");
+      document.getElementById("step-select").classList.remove("hidden");
+    }
+
+    function editInputs() {
+      document.getElementById("step-result").classList.add("hidden");
+      document.getElementById("step-form").classList.remove("hidden");
+    }
+
+    function recalculateSpecs() {
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const weight = parseFloat(document.getElementById("weight").value) || (gender === "male" ? 70 : 55);
+      const shoeSize = parseInt(document.getElementById("shoeSize").value, 10);
+
+      document.getElementById("mondo").value = shoeSize - 10;
+      document.getElementById("last").value = currentLevel === "advanced" ? "100" : "102";
+      document.getElementById("instep").value = "normal";
+
+      let autoFlex = 90;
+      if (gender === "male") {
+        autoFlex = weight < 65 ? 80 : weight <= 80 ? 90 : 100;
+      } else {
+        autoFlex = weight < 52 ? 80 : weight <= 65 ? 85 : 90;
+      }
+      if (currentLevel === "advanced") autoFlex += 10;
+
+      const flexSelect = document.getElementById("flex");
+      flexSelect.value = autoFlex >= 110 ? "110" : autoFlex >= 100 ? "100" : autoFlex >= 90 ? "90" : "80";
+      syncSummaryText();
+    }
+
+    function syncSummaryText() {
+      const mondo = document.getElementById("mondo").value;
+      const last = document.getElementById("last").value;
+      const instepVal = document.getElementById("instep").value;
+      const flex = document.getElementById("flex").value;
+
+      const instepMap = { low: "낮음", normal: "보통", high: "높음" };
+      document.getElementById("disp-mondo").textContent = `${mondo} mm`;
+      document.getElementById("disp-last").textContent = `${last} mm`;
+      document.getElementById("disp-instep").textContent = instepMap[instepVal];
+      document.getElementById("disp-flex").textContent = `${flex} 전후`;
+    }
+
+    function openCoupang(e, url) {
+      e.preventDefault();
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    function renderBootCards(mondo, gender) {
+      const slice = allMatchedBoots.slice(0, visibleCount);
+      document.getElementById("boot-list").innerHTML = slice
+        .map((boot, idx) => {
+          const url = resolveBootLink(boot, gender);
+          return `
+            <div class="boot-card">
+              <div class="boot-badges">
+                <span class="badge badge-rocket">추천 ${idx + 1}순위 · ${boot.tag || "검증 모델"}</span>
+                <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
+                <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
+              </div>
+              <div class="boot-name">${boot.brand} ${boot.model}</div>
+              <div class="boot-tip">✔ 쿠팡 상품 페이지에서 '${mondo}' 사이즈 옵션 및 로켓배송·최저가를 확인하세요.</div>
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
+                쿠팡 최저가 · 재고 확인하기 👉
+              </a>
+
+            </div>
+          `;
+        })
+        .join("");
+
+      const moreBtn = document.getElementById("more-boots-btn");
+      if (visibleCount < allMatchedBoots.length) {
+        moreBtn.classList.remove("hidden");
+        moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${allMatchedBoots.length}개 표시 중) ▾`;
+      } else {
+        moreBtn.classList.add("hidden");
+      }
+    }
+
+    function showMoreBoots() {
+      const mondo = document.getElementById("mondo").value;
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      visibleCount += 5;
+      renderBootCards(mondo, gender);
+    }
+    function handleRecommend(e) {
+      e.preventDefault();
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const mondo = document.getElementById("mondo").value;
+      const targetLast = parseInt(document.getElementById("last").value, 10);
+      const targetFlex = parseInt(document.getElementById("flex").value, 10);
+
+      allMatchedBoots = bootsDB
+        .filter((b) => {
+          const br = (b.brand || "").toLowerCase();
+          if (br.includes("살로몬") || br.includes("salomon")) return false;
+          const g = (b.gender || "unisex").toLowerCase();
+          if (gender === "female") return g === "female" || g === "unisex" || g === "여성" || g === "공용";
+          return g === "male" || g === "unisex" || g === "남성" || g === "공용";
+        })
+        .sort((a, b) => {
+          const scoreA = Math.abs(a.flex - targetFlex) + Math.abs(a.last - targetLast) * 2;
+          const scoreB = Math.abs(b.flex - targetFlex) + Math.abs(b.last - targetLast) * 2;
+          return scoreA - scoreB;
+        })
+        .slice(0, 30);
+
+      visibleCount = 5;
+
+      const bannerMessages = {
+        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> DB 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 집에서 스키 양말을 신고 15분간 서 보신 뒤 안 맞으면 <strong>쿠팡 무료 반품</strong>으로 교환하세요.`,
+        intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 가성비와 홀딩력이 검증된 마이부츠입니다.`,
+        advanced: `<strong>⛷️ 정밀 스펙 매칭 결과:</strong> 설정하신 <strong>몬도 ${mondo}mm · 라스트 ${targetLast}mm · 플렉스 ${targetFlex}</strong> 스펙에 가장 근접한 라인업입니다.`
+      };
+      document.getElementById("result-banner").innerHTML = bannerMessages[currentLevel];
+
+      renderBootCards(mondo, gender);
+
+      const bundles = [
+        {
+          title: "스키 전용 압박 양말 (발 시림·물집 방지)",
+          desc: "일반 두꺼운 양말 대신 전용 압박 양말을 신어야 발 통증이 없습니다.",
+          coupangUrl: LINKS.socks
+        },
+        {
+          title: "스키 부츠 전용 인솔 · 깔창 (아치 지지)",
+          desc: "발바닥 통증과 부츠 안에서 발이 헛도는 느낌을 잡아주는 핵심템",
+          coupangUrl: LINKS.insole
+        },
+        {
+          title: "스키 부츠 백팩 · 전용 장비 가방",
+          desc: "개인 마이부츠 보관 및 스키장 이동 시 필수 수납 가방",
+          coupangUrl: LINKS.bag
+        },
+        {
+          title: "스키 부츠 건조기 · 관리 필수 용품",
+          desc: "라이딩 후 젖은 이너부츠 습기와 냄새를 말끔히 잡아줍니다.",
+          coupangUrl: LINKS.gearExtra
+        }
+      ];
+      document.getElementById("bundle-list").innerHTML = bundles
+        .map((item) => `
+          <div class="bundle-item">
+            <div class="bundle-info">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+            <a href="${item.coupangUrl}" target="_blank" rel="noopener noreferrer" class="bundle-link">
+              쿠팡 보기 👉
+            </a>
+          </div>
+        `).join("");
+
+      document.getElementById("step-form").classList.add("hidden");
+      document.getElementById("step-result").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
 </body>
 </html>
