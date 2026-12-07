@@ -486,17 +486,18 @@
     let allMatchedBoots = [];
     let visibleCount = 5;
 
-    const LINKS = {
-      atomicMale: "https://coupang.com",
-      head: "https://coupang.com",
-      nordica: "https://coupang.com",
-      lange: "https://coupang.com",
-      atomicFemale: "https://coupang.com",
-      atomicPrime: "https://coupang.com",
-      socks: "https://coupang.com",
-      bag: "https://coupang.com",
-      insole: "https://coupang.com",
-      gearExtra: "https://coupang.com"
+    // 1. 각 항목별 검색 키워드만 깔끔하게 관리
+    const SEARCH_KEYWORDS = {
+      atomicMale: "아토믹 남성 스키부츠",
+      head: "헤드 스키부츠",
+      nordica: "노르디카 스키부츠",
+      lange: "랑게 스키부츠",
+      atomicFemale: "아토믹 여성 스키부츠",
+      atomicPrime: "아토믹 호크 프라임 스키부츠",
+      socks: "스키 양말",
+      bag: "스키 부츠 가방",
+      insole: "스키부츠 인솔 깔창",
+      gearExtra: "스키 고글 헬멧"
     };
 
     let bootsDB = [
@@ -532,24 +533,29 @@
       })
       .catch(() => {});
 
+    function makeCoupangUrl(keyword) {
+      const base = "https://coupang.com" + "/np/search?q=";
+      return base + encodeURIComponent(keyword);
+    }
+
     function resolveBootLink(boot, gender) {
       const br = (boot.brand || "").toLowerCase();
       const md = (boot.model || "").toLowerCase();
 
       if (br.includes("아토믹") || br.includes("atomic")) {
         if (gender === "female" || md.includes("w") || md.includes("여성")) {
-          return boot.flex >= 95 ? LINKS.atomicPrime : LINKS.atomicFemale;
+          return makeCoupangUrl(boot.flex >= 95 ? SEARCH_KEYWORDS.atomicPrime : SEARCH_KEYWORDS.atomicFemale);
         }
-        return boot.flex >= 100 ? LINKS.atomicPrime : LINKS.atomicMale;
+        return makeCoupangUrl(boot.flex >= 100 ? SEARCH_KEYWORDS.atomicPrime : SEARCH_KEYWORDS.atomicMale);
       }
-      if (br.includes("헤드") || br.includes("head")) return LINKS.head;
-      if (br.includes("노르디카") || br.includes("nordica")) return LINKS.nordica;
-      if (br.includes("랑게") || br.includes("lange")) return LINKS.lange;
+      if (br.includes("헤드") || br.includes("head")) return makeCoupangUrl(SEARCH_KEYWORDS.head);
+      if (br.includes("노르디카") || br.includes("nordica")) return makeCoupangUrl(SEARCH_KEYWORDS.nordica);
+      if (br.includes("랑게") || br.includes("lange")) return makeCoupangUrl(SEARCH_KEYWORDS.lange);
 
-      if (gender === "female") return LINKS.atomicFemale;
-      if (boot.flex >= 100) return LINKS.lange;
-      if (boot.last >= 103) return LINKS.nordica;
-      return LINKS.head;
+      if (gender === "female") return makeCoupangUrl(SEARCH_KEYWORDS.atomicFemale);
+      if (boot.flex >= 100) return makeCoupangUrl(SEARCH_KEYWORDS.lange);
+      if (boot.last >= 103) return makeCoupangUrl(SEARCH_KEYWORDS.nordica);
+      return makeCoupangUrl(SEARCH_KEYWORDS.head);
     }
     function selectLevel(level) {
       currentLevel = level;
@@ -714,17 +720,17 @@
         {
           title: "스키 전용 압박 양말 (발 시림·물집 방지)",
           desc: "일반 두꺼운 양말 대신 전용 압박 양말을 신어야 발 통증이 없습니다.",
-          coupangUrl: LINKS.socks
+          coupangUrl: makeCoupangUrl(SEARCH_KEYWORDS.socks)
         },
         {
           title: "스키 부츠 전용 인솔 · 깔창 (아치 지지)",
           desc: "발바닥 통증과 부츠 안에서 발이 헛도는 느낌을 잡아주는 핵심템",
-          coupangUrl: LINKS.insole
+          coupangUrl: makeCoupangUrl(SEARCH_KEYWORDS.insole)
         },
         {
           title: "스키 부츠 백팩 · 전용 장비 가방",
           desc: "개인 마이부츠 보관 및 스키장 이동 시 필수 수납 가방",
-          coupangUrl: LINKS.bag
+          coupangUrl: makeCoupangUrl(SEARCH_KEYWORDS.bag)
         },
         {
           title: "스키 부츠 건조기 · 관리 필수 용품",
