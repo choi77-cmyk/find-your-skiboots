@@ -534,7 +534,7 @@
       .catch(() => {});
 
     function makeCoupangUrl(keyword) {
-      const base = "https://coupang.com" + "/np/search?q=";
+      const base = "https://www.coupang.com" + "/np/search?q=";
       return base + encodeURIComponent(keyword);
     }
 
@@ -735,7 +735,7 @@
         {
           title: "스키 부츠 건조기 · 관리 필수 용품",
           desc: "라이딩 후 젖은 이너부츠 습기와 냄새를 말끔히 잡아줍니다.",
-          coupangUrl: LINKS.gearExtra
+          coupangUrl: makeCoupangUrl(SEARCH_KEYWORDS.gearExtra)
         }
       ];
       document.getElementById("bundle-list").innerHTML = bundles
