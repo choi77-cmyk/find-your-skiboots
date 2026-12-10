@@ -488,16 +488,16 @@
 
     // 1. 각 항목별 검색 키워드만 깔끔하게 관리
     const SEARCH_KEYWORDS = {
-      atomicMale: "아토믹 남성 스키부츠",
-      head: "헤드 스키부츠",
-      nordica: "노르디카 스키부츠",
-      lange: "랑게 스키부츠",
-      atomicFemale: "아토믹 여성 스키부츠",
-      atomicPrime: "아토믹 호크 프라임 스키부츠",
-      socks: "스키 양말",
-      bag: "스키 부츠 가방",
-      insole: "스키부츠 인솔 깔창",
-      gearExtra: "스키 고글 헬멧"
+      nordica: "https://coupang.com",       // 1. 노르디카 크루즈 80
+      lange: "https://coupang.com",         // 2. 랑게 LX 100 HV
+      bag: "https://coupang.com",           // 3. 스키 부츠 백팩 · 가방
+      gearExtra: "https://coupang.com",     // 4. 스키 부츠 건조기 · 관리 용품
+      insole: "https://coupang.com",        // 5. 스키 부츠 전용 인솔 · 깔창
+      socks: "https://coupang.com",         // 6. 스키 전용 압박 양말
+      atomicFemale: "https://coupang.com",  // 7. 아토믹 여성 스키부츠
+      atomicMale: "https://coupang.com",    // 8. 아토믹 호크스 마그나 90
+      atomicPrime: "https://coupang.com",   // 아토믹 상급 (남성 기본)
+      head: "https://coupang.com"           // 9. 헤드 엣지 LYT 80
     };
 
     let bootsDB = [
@@ -534,7 +534,10 @@
       .catch(() => {});
 
     function makeCoupangUrl(keyword) {
-      const base = "https://www.coupang.com" + "/np/search?q=";
+      if (keyword && keyword.startsWith("http")) {
+        return keyword;
+      }
+      const base = "https://coupang.com" + "/np/search?q=";
       return base + encodeURIComponent(keyword);
     }
 
@@ -758,3 +761,5 @@
   </script>
 </body>
 </html>
+
+
