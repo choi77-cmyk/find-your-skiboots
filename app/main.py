@@ -1,12 +1,16 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
+import urllib.parse
+import urllib.request
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 from app.matching.recommender import recommend_boots
+from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 
 app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
@@ -24,9 +28,79 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(..., description="5단계 스키 실력")
     weight_kg: float = Field(..., ge=30.0, le=180.0, description="체중 (kg)")
 
+
+def _fetch_html(url: str) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "ko-KR,ko;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def _check_gmarket(keyword: str) -> bool:
+    q = urllib.parse.quote(keyword)
+    url = f"https://gmarket.co.kr{q}&s=1&f=c:200002446"
+    html = _fetch_html(url)
+    if not html:
+        return True
+    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "box__no-result"]
+    return not any(m in html for m in no_result_markers)
+
+
+def _check_auction(keyword: str) -> bool:
+    q = urllib.parse.quote(keyword)
+    url = f"https://auction.co.kr{q}&s=1"
+    html = _fetch_html(url)
+    if not html:
+        return True
+    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "component--no_result"]
+    return not any(m in html for m in no_result_markers)
+
+
+def _check_emart(keyword: str) -> bool:
+    q = urllib.parse.quote(keyword)
+    url = f"https://ssg.com{q}&sort=price_asc"
+    html = _fetch_html(url)
+    if not html:
+        return True
+    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "csrch_none"]
+    return not any(m in html for m in no_result_markers)
+
+
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
+
+
+@app.get("/api/stock")
+def check_market_stock(keyword: str):
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_gm = pool.submit(_check_gmarket, keyword)
+        f_ac = pool.submit(_check_auction, keyword)
+        f_em = pool.submit(_check_emart, keyword)
+
+        available = []
+        if f_gm.result():
+            available.append("gmarket")
+        if f_ac.result():
+            available.append("auction")
+        if f_em.result():
+            available.append("emart")
+
+    if not available:
+        available = ["gmarket", "auction"]
+
+    return {"keyword": keyword, "markets": available}
 
 
 @app.post("/api/v1/recommend")
@@ -60,6 +134,7 @@ def api_recommend(req: RecommendRequest):
         "top_recommendations": recommendations,
     }
 
+
 @app.get("/static/logo.jpg")
 async def get_logo():
-    return FileResponse("static/logo.jpg")
+    return FileResponse(str(STATIC_DIR / "logo.jpg"))

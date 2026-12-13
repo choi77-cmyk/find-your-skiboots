@@ -251,6 +251,21 @@
       margin-top: 10px;
       transition: opacity 0.2s;
     }
+    .shop-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .shop-btn-grid .shop-btn {
+      margin-top: 0;
+      padding: 12px 10px;
+      font-size: 0.9rem;
+    }
+    .btn-gmarket { background: #00c471; color: #06281e; }
+    .btn-auction { background: #ff3b30; color: #ffffff; }
+    .btn-emart   { background: #facc15; color: #1e293b; }
+
     .shop-btn:hover { opacity: 0.9; }
     .more-btn {
       width: 100%;
@@ -528,28 +543,39 @@
       })
       .catch(() => {});
 
-    function makeGmarketAffiliateUrl(keyword) {
-      const gmDomain = ["www", "gmarket", "co", "kr"].join(".");
-      const targetUrl =
-        "https://" +
-        gmDomain +
-        "/n/search?keyword=" +
-        encodeURIComponent(keyword) +
-        "&s=1&f=c:200002446";
-
+    // 3대 쇼핑몰(G마켓 · 옥션 · 이마트몰) 링크프라이스 자동 딥링크 생성기
+    function makeMarketAffiliateUrl(market, keyword) {
       const lpDomain = ["click", "linkprice", "com"].join(".");
+      let targetUrl = "";
+
+      if (market === "gmarket") {
+        const gmDomain = ["www", "gmarket", "co", "kr"].join(".");
+        targetUrl = "https://" + gmDomain + "/n/search?keyword=" + encodeURIComponent(keyword) + "&s=1&f=c:200002446";
+      } else if (market === "auction") {
+        const acDomain = ["browse", "auction", "co", "kr"].join(".");
+        targetUrl = "https://" + acDomain + "/search?keyword=" + encodeURIComponent(keyword) + "&s=1";
+      } else if (market === "emart") {
+        const emDomain = ["emart", "ssg", "com"].join(".");
+        targetUrl = "https://" + emDomain + "/search.ssg?target=all&query=" + encodeURIComponent(keyword) + "&sort=price_asc";
+      }
+
       return (
         "https://" +
         lpDomain +
-        "/click.php?m=gmarket&a=" +
+        "/click.php?m=" +
+        market +
+        "&a=" +
         LP_AFFILIATE_ID +
         "&l=9999&l_cd1=3&l_cd2=0&tu=" +
         encodeURIComponent(targetUrl)
       );
     }
 
-
-
+    const MARKET_META = {
+      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
+      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
+      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" }
+    };
 
     function selectLevel(level) {
       currentLevel = level;
@@ -663,14 +689,17 @@
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `Flex ${flex}`;
     }
+
     function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
       const instepMap = { low: "낮음", normal: "보통", high: "높음" };
       const slice = allMatchedBoots.slice(0, visibleCount);
 
       document.getElementById("boot-list").innerHTML = slice
         .map((boot, idx) => {
-          const url = makeGmarketAffiliateUrl(`${boot.brand} ${boot.model} 스키부츠`);
+          const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
           const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · 강도 Flex ${boot.flex}(목표 ${targetFlex}) · 발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
+          const defaultBtns = renderMarketButtonsHtml(["gmarket", "auction"], searchKeyword);
+
           return `
             <div class="boot-card">
               <div class="boot-badges">
@@ -680,10 +709,26 @@
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="shop-btn">G마켓 최저가 · 재고 확인하기 👉</a>
+              <div id="market-btns-${idx}" class="shop-btn-grid">
+                ${defaultBtns}
+              </div>
             </div>`;
         })
         .join("");
+
+      // 각 추천 부츠별로 백엔드(/api/stock)에 3대 몰 실제 재고를 비동기 조회해 있는 마켓만 버튼 갱신
+      slice.forEach((boot, idx) => {
+        const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
+        fetch("/api/stock?keyword=" + encodeURIComponent(searchKeyword))
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((data) => {
+            const box = document.getElementById(`market-btns-${idx}`);
+            if (box && Array.isArray(data.markets) && data.markets.length > 0) {
+              box.innerHTML = renderMarketButtonsHtml(data.markets, searchKeyword);
+            }
+          })
+          .catch(() => {});
+      });
 
       const moreBtn = document.getElementById("more-boots-btn");
       if (allMatchedBoots.length > visibleCount) {
@@ -693,7 +738,6 @@
         moreBtn.classList.add("hidden");
       }
     }
-
 
     function showMoreBoots() {
       visibleCount += 5;
@@ -756,7 +800,7 @@
         .map((item) => `
           <div class="bundle-item">
             <div class="bundle-info"><h4>${item.title}</h4><p>${item.desc}</p></div>
-            <a href="${makeGmarketAffiliateUrl(item.keyword)}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
+            <a href="${makeMarketAffiliateUrl("gmarket", item.keyword)}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
           </div>`)
         .join("");
 
