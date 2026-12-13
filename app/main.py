@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app.matching.recommender import recommend_boots
+from app.matching import recommender
 from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 
 app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
@@ -148,11 +148,16 @@ def api_recommend(req: RecommendRequest):
         skill_level=req.skill_level,
     )
 
-    recommendations = recommend_boots(
-        anatomy=anatomy_summary,
-        skill_level=req.skill_level,
-        weight_kg=req.weight_kg,
-        preferred_flex=req.preferred_flex,
+    rec_func = getattr(recommender, "recommend_boots", None) or getattr(recommender, "recommend", None)
+    recommendations = (
+        rec_func(
+            anatomy=anatomy_summary,
+            skill_level=req.skill_level,
+            weight_kg=req.weight_kg,
+            preferred_flex=req.preferred_flex,
+        )
+        if callable(rec_func)
+        else []
     )
 
     return {
