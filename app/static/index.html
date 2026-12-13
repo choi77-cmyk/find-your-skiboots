@@ -797,11 +797,14 @@
         { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
       ];
       document.getElementById("bundle-list").innerHTML = bundles
-        .map((item) => `
-          <div class="bundle-item">
-            <div class="bundle-info"><h4>${item.title}</h4><p>${item.desc}</p></div>
-            <a href="${makeMarketAffiliateUrl("gmarket", item.keyword)}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
-          </div>`)
+        .map((item) => {
+          const url = makeMarketAffiliateUrl("gmarket", item.keyword);
+          return `
+            <div class="bundle-item">
+              <div class="bundle-info"><h4>${item.title}</h4><p>${item.desc}</p></div>
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
+            </div>`;
+        })
         .join("");
 
       document.getElementById("step-form").classList.add("hidden");
