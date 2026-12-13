@@ -17,6 +17,20 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
+BRAND_KO_TO_EN = {
+    "아토믹": "ATOMIC",
+    "헤드": "HEAD",
+    "노르디카": "NORDICA",
+    "랑게": "LANGE",
+    "테크니카": "TECNICA",
+    "로시뇰": "ROSSIGNOL",
+    "달벨로": "DALBELLO",
+    "피셔": "FISCHER",
+    "케이투": "K2",
+    "렉삼": "REXXAM",
+    "스카르파": "SCARPA",
+}
+
 
 class RecommendRequest(BaseModel):
     gender: str = Field(..., description="성별 (male / female)")
@@ -33,43 +47,58 @@ def _fetch_html(url: str) -> str:
         url,
         headers={
             "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
             ),
-            "Accept-Language": "ko-KR,ko;q=0.9",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=4.0) as resp:
+        with urllib.request.urlopen(req, timeout=4.5) as resp:
             return resp.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
 
-def _check_markets_via_aggregator(keyword: str) -> list[str]:
-    q = urllib.parse.quote(keyword)
-    url = f"https://danawa.com{q}&module=goods&act=dispMain"
-    html = _fetch_html(url)
+def _extract_markets_from_html(html: str) -> list[str]:
     if not html:
         return []
-
-    no_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "no_result_wrap"]
+    no_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "no_result_wrap", "검색 결과가 없습니다"]
     if any(m in html for m in no_markers):
         return []
 
-    body_part = html.split("product_list")[1][:40000] if "product_list" in html else html[:40000]
     found = []
-
-    if any(k in body_part for k in ["G마켓", "gmarket", "지마켓"]):
+    if any(k in html for k in ["G마켓", "gmarket", "지마켓"]):
         found.append("gmarket")
-    if any(k in body_part for k in ["옥션", "auction"]):
+    if any(k in html for k in ["옥션", "auction"]):
         found.append("auction")
-    if any(k in body_part for k in ["이마트몰", "SSG", "신세계몰", "emart"]):
+    if any(k in html for k in ["이마트몰", "SSG", "신세계몰", "emart"]):
         found.append("emart")
-    if any(k in body_part for k in ["쿠팡", "coupang"]):
+    if any(k in html for k in ["쿠팡", "coupang"]):
         found.append("coupang")
-
     return found
+
+
+def _query_sources(query_text: str) -> list[str]:
+    q = urllib.parse.quote(query_text)
+    # 1순위: 네이버 쇼핑 모바일 공개 검색 (해외 IP 차단율이 낮고 한국 오픈마켓 입점 현황을 가장 정확히 반영)
+    naver_url = f"https://naver.com{q}"
+    found = _extract_markets_from_html(_fetch_html(naver_url))
+    if found:
+        return found
+
+    # 2순위: 다나와 통합검색 백업 조회
+    danawa_url = f"https://danawa.com{q}&module=goods&act=dispMain"
+    return _extract_markets_from_html(_fetch_html(danawa_url))
+
+
+def _to_english_keyword(keyword: str) -> str:
+    result = keyword
+    for ko, en in BRAND_KO_TO_EN.items():
+        if ko in result:
+            result = result.replace(ko, en)
+    return result
 
 
 @app.get("/")
@@ -79,12 +108,22 @@ def serve_index():
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    available = _check_markets_via_aggregator(keyword)
+    # 1차: 원본 한글 키워드 조회 (예: "아토믹 호크스 마그나 90 스키부츠")
+    available = _query_sources(keyword)
+
+    # 2차: 영문 브랜드명 변환 조회 (예: "ATOMIC 호크스 마그나 90 스키부츠")
+    if not available:
+        en_kw = _to_english_keyword(keyword)
+        if en_kw != keyword:
+            available = _query_sources(en_kw)
+
+    # 3차: 모델 세부 숫자/연식 제외한 핵심 모델명으로 조회 (예: "아토믹 호크스 스키부츠")
     if not available:
         parts = keyword.split()
         if len(parts) >= 2:
             short_kw = f"{parts[0]} {parts[1]} 스키부츠"
-            available = _check_markets_via_aggregator(short_kw)
+            available = _query_sources(short_kw)
+
     return {"keyword": keyword, "markets": available}
 
 
