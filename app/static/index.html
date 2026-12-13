@@ -237,6 +237,7 @@
       border-radius: 8px;
       margin: 10px 0;
     }
+
     .shop-btn {
       display: block;
       width: 100%;
@@ -253,18 +254,29 @@
     }
     .shop-btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 10px;
     }
     .shop-btn-grid .shop-btn {
       margin-top: 0;
-      padding: 12px 10px;
-      font-size: 0.9rem;
+      padding: 11px 8px;
+      font-size: 0.86rem;
     }
     .btn-gmarket { background: #00c471; color: #06281e; }
     .btn-auction { background: #ff3b30; color: #ffffff; }
     .btn-emart   { background: #facc15; color: #1e293b; }
+    .btn-coupang { background: #3b82f6; color: #ffffff; }
+
+    .bundle-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--navy-bg);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
 
     .shop-btn:hover { opacity: 0.9; }
     .more-btn {
@@ -543,8 +555,14 @@
       .catch(() => {});
 
     function makeMarketAffiliateUrl(market, keyword) {
+      if (market === "coupang") {
+        const cpDomain = ["www", "coupang", "com"].join(".");
+        return "https://" + cpDomain + "/np/search?q=" + encodeURIComponent(keyword) + "&sorter=saleCountDesc";
+      }
+
       const lpDomain = ["click", "linkprice", "com"].join(".");
       let targetUrl = "";
+      let lpMerchant = market;
 
       if (market === "gmarket") {
         const gmDomain = ["www", "gmarket", "co", "kr"].join(".");
@@ -553,15 +571,16 @@
         const acDomain = ["browse", "auction", "co", "kr"].join(".");
         targetUrl = "https://" + acDomain + "/search?keyword=" + encodeURIComponent(keyword) + "&s=1";
       } else if (market === "emart") {
+        lpMerchant = "emartmall";
         const emDomain = ["emart", "ssg", "com"].join(".");
-        targetUrl = "https://" + emDomain + "/search.ssg?target=all&query=" + encodeURIComponent(keyword) + "&sort=price_asc";
+        targetUrl = "https://" + emDomain + "/search.ssg?target=all&query=" + encodeURIComponent(keyword);
       }
 
       return (
         "https://" +
         lpDomain +
         "/click.php?m=" +
-        market +
+        lpMerchant +
         "&a=" +
         LP_AFFILIATE_ID +
         "&l=9999&l_cd1=3&l_cd2=0&tu=" +
@@ -681,11 +700,13 @@
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `Flex ${flex}`;
     }
+
     const MARKET_META = {
       gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
       auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" }
-    };
+      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
+      coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
+    }
 
     function renderMarketButtonsHtml(markets, keyword) {
       return markets
@@ -730,8 +751,9 @@
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
-            if (box && Array.isArray(data.markets) && data.markets.length > 0) {
-              box.innerHTML = renderMarketButtonsHtml(data.markets, searchKeyword);
+            if (box && Array.isArray(data.markets)) {
+              const finalMarkets = [...data.markets, "coupang"];
+              box.innerHTML = renderMarketButtonsHtml(finalMarkets, searchKeyword);
             }
           })
           .catch(() => {});
@@ -803,16 +825,35 @@
         { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", keyword: "스키 부츠 인솔" },
         { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
       ];
+
       document.getElementById("bundle-list").innerHTML = bundles
-        .map((item) => {
-          const url = makeMarketAffiliateUrl("gmarket", item.keyword);
+        .map((item, idx) => {
+          const defaultBundleBtns = renderMarketButtonsHtml(["gmarket", "auction", "emart", "coupang"], item.keyword);
           return `
             <div class="bundle-item">
-              <div class="bundle-info"><h4>${item.title}</h4><p>${item.desc}</p></div>
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
+              <div class="bundle-info">
+                <h4>${item.title}</h4>
+                <p>${item.desc}</p>
+              </div>
+              <div id="bundle-btns-${idx}" class="shop-btn-grid">
+                ${defaultBundleBtns}
+              </div>
             </div>`;
         })
         .join("");
+
+      bundles.forEach((item, idx) => {
+        fetch("/api/stock?keyword=" + encodeURIComponent(item.keyword))
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((data) => {
+            const box = document.getElementById(`bundle-btns-${idx}`);
+            if (box && Array.isArray(data.markets)) {
+              const finalMarkets = [...data.markets, "coupang"];
+              box.innerHTML = renderMarketButtonsHtml(finalMarkets, item.keyword);
+            }
+          })
+          .catch(() => {});
+      });
 
       document.getElementById("step-form").classList.add("hidden");
       document.getElementById("step-result").classList.remove("hidden");

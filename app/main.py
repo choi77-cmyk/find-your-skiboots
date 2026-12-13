@@ -52,9 +52,10 @@ def _check_gmarket(keyword: str) -> bool:
     url = f"https://gmarket.co.kr{q}&s=1&f=c:200002446"
     html = _fetch_html(url)
     if not html:
-        return True
-    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "box__no-result"]
-    return not any(m in html for m in no_result_markers)
+        return False
+    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "box__no-result"]):
+        return False
+    return any(tag in html for tag in ["box__item-container", "text__value", "link__item"])
 
 
 def _check_auction(keyword: str) -> bool:
@@ -62,20 +63,21 @@ def _check_auction(keyword: str) -> bool:
     url = f"https://auction.co.kr{q}&s=1"
     html = _fetch_html(url)
     if not html:
-        return True
-    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "component--no_result"]
-    return not any(m in html for m in no_result_markers)
+        return False
+    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "component--no_result"]):
+        return False
+    return any(tag in html for tag in ["section--itemcard", "text--price_seller", "link--itemcard"])
 
 
 def _check_emart(keyword: str) -> bool:
     q = urllib.parse.quote(keyword)
-    url = f"https://ssg.com{q}&sort=price_asc"
+    url = f"https://ssg.com{q}"
     html = _fetch_html(url)
     if not html:
-        return True
-    no_result_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "csrch_none"]
-    return not any(m in html for m in no_result_markers)
-
+        return False
+    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "csrch_none"]):
+        return False
+    return any(tag in html for tag in ["cunit_t232", "ssg_price", "cunit_info"])
 
 @app.get("/")
 def serve_index():
