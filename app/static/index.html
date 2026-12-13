@@ -529,11 +529,10 @@
             .map((item) => ({
               brand: item.brand || item.제조사 || "",
               model: item.model || item.name || item.모델명 || "",
-              tag: item.tag || item. level || "스펙 검증 추천 모델",
               flex: Number(item.flex || item.플렉스 || 90),
               last: Number(item.last || item.last_265 || item.발볼 || 102),
               gender: String(item.gender || item.성별 || "unisex").toLowerCase(),
-
+              tag: item.tag || item.level || "스펙 검증 추천 모델"
             }))
             .filter((b) => {
               const br = b.brand.toLowerCase();
@@ -543,7 +542,6 @@
       })
       .catch(() => {});
 
-    // 3대 쇼핑몰(G마켓 · 옥션 · 이마트몰) 링크프라이스 자동 딥링크 생성기
     function makeMarketAffiliateUrl(market, keyword) {
       const lpDomain = ["click", "linkprice", "com"].join(".");
       let targetUrl = "";
@@ -571,12 +569,6 @@
       );
     }
 
-    const MARKET_META = {
-      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
-      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" }
-    };
-
     function selectLevel(level) {
       currentLevel = level;
       document.getElementById("step-select").classList.add("hidden");
@@ -585,7 +577,7 @@
       const labelMap = {
         beginner: "⚡ 초급: 이번 주 스키장 출발!",
         intermediate: "🏂 중급: 렌탈 부츠 졸업!",
-        advanced: "⛷️ 고급: 실력 업그레이드!",
+        advanced: "⛷️ 고급: 실력 업그레이드!"
       };
       document.getElementById("form-mode-label").textContent = labelMap[level];
 
@@ -689,6 +681,22 @@
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `Flex ${flex}`;
     }
+    const MARKET_META = {
+      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
+      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
+      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" }
+    };
+
+    function renderMarketButtonsHtml(markets, keyword) {
+      return markets
+        .map((m) => {
+          const meta = MARKET_META[m];
+          if (!meta) return "";
+          const url = makeMarketAffiliateUrl(m, keyword);
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+        })
+        .join("");
+    }
 
     function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
       const instepMap = { low: "낮음", normal: "보통", high: "높음" };
@@ -716,7 +724,6 @@
         })
         .join("");
 
-      // 각 추천 부츠별로 백엔드(/api/stock)에 3대 몰 실제 재고를 비동기 조회해 있는 마켓만 버튼 갱신
       slice.forEach((boot, idx) => {
         const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
         fetch("/api/stock?keyword=" + encodeURIComponent(searchKeyword))
