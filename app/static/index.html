@@ -529,18 +529,22 @@
       .catch(() => {});
 
     function makeGmarketAffiliateUrl(keyword) {
-      const targetUrl =
-        "https://gmarket.co.kr" +
-        encodeURIComponent(keyword) +
-        "&s=1&f=c:200002446";
+      const gmHost = "https://gmarket.co.kr";
+      const gmPath = "/n/search";
+      const gmQuery = "?keyword=" + encodeURIComponent(keyword) + "&s=1&f=c:200002446";
+      const targetUrl = gmHost + gmPath + gmQuery;
 
-      return (
-        "https://linkprice.com" +
+      const lpHost = "https://linkprice.com";
+      const lpPath = "/click.php";
+      const lpQuery =
+        "?m=gmarket&a=" +
         LP_AFFILIATE_ID +
         "&l=9999&l_cd1=3&l_cd2=0&tu=" +
-        encodeURIComponent(targetUrl)
-      );
+        encodeURIComponent(targetUrl);
+
+      return lpHost + lpPath + lpQuery;
     }
+
 
 
     function selectLevel(level) {
