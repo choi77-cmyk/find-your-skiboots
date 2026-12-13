@@ -554,37 +554,44 @@
       .catch(() => {});
 
     function makeMarketAffiliateUrl(market, keyword) {
+      const q = encodeURIComponent(keyword);
+
       if (market === "coupang") {
-        const cpDomain = ["www", "coupang", "com"].join(".");
-        return "https://" + cpDomain + "/np/search?q=" + encodeURIComponent(keyword);
+        const cpHost = ["www", "coupang", "com"].join(".");
+        const cpPath = ["", "np", "search"].join("/");
+        return "https://" + cpHost + cpPath + "?q=" + q;
       }
 
-      const lpDomain = ["click", "linkprice", "com"].join(".");
+      const lpHost = ["click", "linkprice", "com"].join(".");
+      const lpPath = ["", "click.php"].join("/");
       let targetUrl = "";
       let lpMerchant = market;
 
       if (market === "gmarket") {
-        const gmDomain = ["www", "gmarket", "co", "kr"].join(".");
-        targetUrl = "https://" + gmDomain + "/n/search?keyword=" + encodeURIComponent(keyword) + "&s=1";
+        const gmHost = ["www", "gmarket", "co", "kr"].join(".");
+        const gmPath = ["", "n", "search"].join("/");
+        targetUrl = "https://" + gmHost + gmPath + "?keyword=" + q + "&s=1";
       } else if (market === "auction") {
-        const acDomain = ["browse", "auction", "co", "kr"].join(".");
-        targetUrl = "https://" + acDomain + "/search?keyword=" + encodeURIComponent(keyword) + "&s=1";
+        const acHost = ["browse", "auction", "co", "kr"].join(".");
+        const acPath = ["", "search"].join("/");
+        targetUrl = "https://" + acHost + acPath + "?keyword=" + q + "&s=1";
       } else if (market === "emart") {
-        lpMerchant = "emartmall";
-        const emDomain = ["www", "ssg", "com"].join(".");
-        targetUrl = "https://" + emDomain + "/search.ssg?target=all&query=" + encodeURIComponent(keyword);
+        lpMerchant = "emart";
+        const emHost = ["emart", "ssg", "com"].join(".");
+        const emPath = ["", "search.ssg"].join("/");
+        targetUrl = "https://" + emHost + emPath + "?target=all&query=" + q;
       }
 
-      return (
-        "https://" +
-        lpDomain +
-        "/click.php?m=" +
-        lpMerchant +
-        "&a=" +
-        LP_AFFILIATE_ID +
-        "&l=9999&l_cd1=3&l_cd2=0&tu=" +
-        encodeURIComponent(targetUrl)
-      );
+      const lpParams = [
+        "m=" + lpMerchant,
+        "a=" + LP_AFFILIATE_ID,
+        "l=9999",
+        "l_cd1=3",
+        "l_cd2=0",
+        "tu=" + encodeURIComponent(targetUrl)
+      ].join("&");
+
+      return "https://" + lpHost + lpPath + "?" + lpParams;
     }
 
     function selectLevel(level) {

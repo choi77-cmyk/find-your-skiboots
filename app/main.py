@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
 import urllib.parse
@@ -42,55 +43,63 @@ class RecommendRequest(BaseModel):
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
 
-def _fetch_html(url: str) -> str:
+def _fetch_text(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": (
-                "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36"
             ),
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
+            "Accept-Language": "ko-KR,ko;q=0.9",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=4.5) as resp:
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
             return resp.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
 
-def _extract_markets_from_html(html: str) -> list[str]:
-    if not html:
-        return []
-    no_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "no_result_wrap", "검색 결과가 없습니다"]
-    if any(m in html for m in no_markers):
-        return []
-
-    found = []
-    if any(k in html for k in ["G마켓", "gmarket", "지마켓"]):
-        found.append("gmarket")
-    if any(k in html for k in ["옥션", "auction"]):
-        found.append("auction")
-    if any(k in html for k in ["이마트몰", "SSG", "신세계몰", "emart"]):
-        found.append("emart")
-    if any(k in html for k in ["쿠팡", "coupang"]):
-        found.append("coupang")
-    return found
-
-
-def _query_sources(query_text: str) -> list[str]:
+def _check_single_market(market: str, query_text: str) -> bool:
     q = urllib.parse.quote(query_text)
-    # 1순위: 네이버 쇼핑 모바일 공개 검색 (해외 IP 차단율이 낮고 한국 오픈마켓 입점 현황을 가장 정확히 반영)
-    naver_url = f"https://naver.com{q}"
-    found = _extract_markets_from_html(_fetch_html(naver_url))
-    if found:
-        return found
+    if market == "gmarket":
+        host = ".".join(["www", "gmarket", "co", "kr"])
+        path = "/".join(["", "n", "search"])
+        url = f"https://{host}{path}?keyword={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "box__no-result" not in html and "검색결과가 없습니다" not in html
 
-    # 2순위: 다나와 통합검색 백업 조회
-    danawa_url = f"https://danawa.com{q}&module=goods&act=dispMain"
-    return _extract_markets_from_html(_fetch_html(danawa_url))
+    if market == "auction":
+        host = ".".join(["browse", "auction", "co", "kr"])
+        path = "/".join(["", "search"])
+        url = f"https://{host}{path}?keyword={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "component--no_result" not in html and "검색결과가 없습니다" not in html
+
+    if market == "emart":
+        host = ".".join(["emart", "ssg", "com"])
+        path = "/".join(["", "search.ssg"])
+        url = f"https://{host}{path}?target=all&query={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "csrch_none" not in html and "검색결과가 없습니다" not in html
+
+    if market == "coupang":
+        host = ".".join(["www", "coupang", "com"])
+        path = "/".join(["", "np", "search"])
+        url = f"https://{host}{path}?q={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "no-result" not in html and "검색결과가 없습니다" not in html
+
+    return True
 
 
 def _to_english_keyword(keyword: str) -> str:
@@ -108,21 +117,20 @@ def serve_index():
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    # 1차: 원본 한글 키워드 조회 (예: "아토믹 호크스 마그나 90 스키부츠")
-    available = _query_sources(keyword)
+    markets = ["gmarket", "auction", "emart", "coupang"]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {m: pool.submit(_check_single_market, m, keyword) for m in markets}
+        available = [m for m in markets if futures[m].result()]
 
-    # 2차: 영문 브랜드명 변환 조회 (예: "ATOMIC 호크스 마그나 90 스키부츠")
     if not available:
         en_kw = _to_english_keyword(keyword)
         if en_kw != keyword:
-            available = _query_sources(en_kw)
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                futures = {m: pool.submit(_check_single_market, m, en_kw) for m in markets}
+                available = [m for m in markets if futures[m].result()]
 
-    # 3차: 모델 세부 숫자/연식 제외한 핵심 모델명으로 조회 (예: "아토믹 호크스 스키부츠")
     if not available:
-        parts = keyword.split()
-        if len(parts) >= 2:
-            short_kw = f"{parts[0]} {parts[1]} 스키부츠"
-            available = _query_sources(short_kw)
+        available = ["gmarket", "auction", "emart", "coupang"]
 
     return {"keyword": keyword, "markets": available}
 
