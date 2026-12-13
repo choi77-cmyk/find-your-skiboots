@@ -344,8 +344,7 @@
       </div>
       <h1>실패 없는 내 스키 부츠 10초 찾기</h1>
       <p>
-        현재 상황만 고르면 발 치수 자동 계산부터
-        G마켓 실시간 최저가·사이즈 재고까지 딱 정해드립니다.
+        발 사이즈 관련 수치 입력시 내 발에 맞는 스키 부츠를 추천&구매 링크까지 알려드립니다.
       </p>
     </header>
 
@@ -488,7 +487,7 @@
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">내 발에 맞는 G마켓 추천 부츠 보기 👉</button>
+        <button type="submit" class="submit-btn">내 발에 맞는 부츠와 구매 링크보기 👉</button>
       </form>
     </section>
 
@@ -557,7 +556,7 @@
     function makeMarketAffiliateUrl(market, keyword) {
       if (market === "coupang") {
         const cpDomain = ["www", "coupang", "com"].join(".");
-        return "https://" + cpDomain + "/np/search?q=" + encodeURIComponent(keyword) + "&sorter=saleCountDesc";
+        return "https://" + cpDomain + "/np/search?q=" + encodeURIComponent(keyword);
       }
 
       const lpDomain = ["click", "linkprice", "com"].join(".");
@@ -572,7 +571,7 @@
         targetUrl = "https://" + acDomain + "/search?keyword=" + encodeURIComponent(keyword) + "&s=1";
       } else if (market === "emart") {
         lpMerchant = "emartmall";
-        const emDomain = ["emart", "ssg", "com"].join(".");
+        const emDomain = ["www", "ssg", "com"].join(".");
         targetUrl = "https://" + emDomain + "/search.ssg?target=all&query=" + encodeURIComponent(keyword);
       }
 
@@ -587,6 +586,13 @@
         encodeURIComponent(targetUrl)
       );
     }
+
+    const MARKET_META = {
+      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
+      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
+      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
+      coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
+    };
 
     function selectLevel(level) {
       currentLevel = level;
@@ -709,12 +715,15 @@
     }
 
     function renderMarketButtonsHtml(markets, keyword) {
+      if (!markets || markets.length === 0) {
+        return `<div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:#94a3b8; background:var(--navy-bg); border-radius:8px;">⏳ 현재 국내 4대 몰 실시간 재고 없음 (아래 다른 추천 모델을 확인하세요)</div>`;
+      }
       return markets
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
           const url = makeMarketAffiliateUrl(m, keyword);
-          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+          return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
         })
         .join("");
     }
@@ -725,10 +734,7 @@
 
       document.getElementById("boot-list").innerHTML = slice
         .map((boot, idx) => {
-          const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
           const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · 강도 Flex ${boot.flex}(목표 ${targetFlex}) · 발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
-          const defaultBtns = renderMarketButtonsHtml(["gmarket", "auction"], searchKeyword);
-
           return `
             <div class="boot-card">
               <div class="boot-badges">
@@ -739,7 +745,7 @@
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
               <div id="market-btns-${idx}" class="shop-btn-grid">
-                ${defaultBtns}
+                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 실시간 재고 조회 중...</div>
               </div>
             </div>`;
         })
@@ -751,12 +757,16 @@
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
-            if (box && Array.isArray(data.markets)) {
-              const finalMarkets = [...data.markets, "coupang"];
-              box.innerHTML = renderMarketButtonsHtml(finalMarkets, searchKeyword);
+            if (box) {
+              box.innerHTML = renderMarketButtonsHtml(data.markets || [], searchKeyword);
             }
           })
-          .catch(() => {});
+          .catch(() => {
+            const box = document.getElementById(`market-btns-${idx}`);
+            if (box) {
+              box.innerHTML = renderMarketButtonsHtml(["gmarket", "auction", "emart", "coupang"], searchKeyword);
+            }
+          });
       });
 
       const moreBtn = document.getElementById("more-boots-btn");
@@ -812,7 +822,7 @@
 
       visibleCount = 5;
       const bannerMessages = {
-        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> DB 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 실내 착화 후 교환 가능 여부를 확인하세요.`,
+        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 데이터 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 실내 착화 후 교환 가능 여부를 확인하세요.`,
         intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 검증된 마이부츠입니다.`,
         advanced: `<strong>⛷️ 정밀 스펙 매칭 결과:</strong> 설정하신 <strong>몬도 ${mondo}mm · 라스트 ${targetLast}mm · 플렉스 ${targetFlex}</strong> 스펙에 가장 근접한 라인업입니다.`
       };
@@ -827,19 +837,16 @@
       ];
 
       document.getElementById("bundle-list").innerHTML = bundles
-        .map((item, idx) => {
-          const defaultBundleBtns = renderMarketButtonsHtml(["gmarket", "auction", "emart", "coupang"], item.keyword);
-          return `
-            <div class="bundle-item">
-              <div class="bundle-info">
-                <h4>${item.title}</h4>
-                <p>${item.desc}</p>
-              </div>
-              <div id="bundle-btns-${idx}" class="shop-btn-grid">
-                ${defaultBundleBtns}
-              </div>
-            </div>`;
-        })
+        .map((item, idx) => `
+          <div class="bundle-item">
+            <div class="bundle-info">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+            <div id="bundle-btns-${idx}" class="shop-btn-grid">
+              <div style="grid-column: 1 / -1; text-align:center; padding:8px; font-size:0.82rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 재고 조회 중...</div>
+            </div>
+          </div>`)
         .join("");
 
       bundles.forEach((item, idx) => {
@@ -847,13 +854,16 @@
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`bundle-btns-${idx}`);
-            if (box && Array.isArray(data.markets)) {
-              const finalMarkets = [...data.markets, "coupang"];
-              box.innerHTML = renderMarketButtonsHtml(finalMarkets, item.keyword);
+            if (box) {
+              const markets = (data.markets && data.markets.length > 0)
+                ? data.markets
+                : ["gmarket", "auction", "emart", "coupang"];
+              box.innerHTML = renderMarketButtonsHtml(markets, item.keyword);
             }
           })
           .catch(() => {});
       });
+
 
       document.getElementById("step-form").classList.add("hidden");
       document.getElementById("step-result").classList.remove("hidden");

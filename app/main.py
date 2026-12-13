@@ -1,4 +1,3 @@
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
 import urllib.parse
@@ -21,12 +20,12 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 class RecommendRequest(BaseModel):
     gender: str = Field(..., description="성별 (male / female)")
-    foot_length_mm: float = Field(..., ge=180.0, le=330.0, description="실측 발 길이 (필수)")
-    forefoot_width_mm: Optional[float] = Field(None, ge=70.0, le=130.0, description="실측 발볼 너비 (선택)")
-    instep_height_mm: Optional[float] = Field(None, ge=40.0, le=95.0, description="실측 발등 높이 (선택)")
-    preferred_flex: Optional[int] = Field(None, ge=60, le=140, description="희망 플렉스 강도 (선택)")
-    skill_level: str = Field(..., description="5단계 스키 실력")
-    weight_kg: float = Field(..., ge=30.0, le=180.0, description="체중 (kg)")
+    foot_length_mm: float = Field(..., ge=180.0, le=330.0)
+    forefoot_width_mm: Optional[float] = Field(None, ge=70.0, le=130.0)
+    instep_height_mm: Optional[float] = Field(None, ge=40.0, le=95.0)
+    preferred_flex: Optional[int] = Field(None, ge=60, le=140)
+    skill_level: str = Field(...)
+    weight_kg: float = Field(..., ge=30.0, le=180.0)
 
 
 def _fetch_html(url: str) -> str:
@@ -35,49 +34,43 @@ def _fetch_html(url: str) -> str:
         headers={
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+                "AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"
             ),
             "Accept-Language": "ko-KR,ko;q=0.9",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=3.5) as resp:
+        with urllib.request.urlopen(req, timeout=4.0) as resp:
             return resp.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
 
-def _check_gmarket(keyword: str) -> bool:
+def _check_markets_via_aggregator(keyword: str) -> list[str]:
     q = urllib.parse.quote(keyword)
-    url = f"https://gmarket.co.kr{q}&s=1&f=c:200002446"
+    url = f"https://danawa.com{q}&module=goods&act=dispMain"
     html = _fetch_html(url)
     if not html:
-        return False
-    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "box__no-result"]):
-        return False
-    return any(tag in html for tag in ["box__item-container", "text__value", "link__item"])
+        return []
 
+    no_markers = ["검색결과가 없습니다", "일치하는 상품이 없습니다", "no_result_wrap"]
+    if any(m in html for m in no_markers):
+        return []
 
-def _check_auction(keyword: str) -> bool:
-    q = urllib.parse.quote(keyword)
-    url = f"https://auction.co.kr{q}&s=1"
-    html = _fetch_html(url)
-    if not html:
-        return False
-    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "component--no_result"]):
-        return False
-    return any(tag in html for tag in ["section--itemcard", "text--price_seller", "link--itemcard"])
+    body_part = html.split("product_list")[1][:40000] if "product_list" in html else html[:40000]
+    found = []
 
+    if any(k in body_part for k in ["G마켓", "gmarket", "지마켓"]):
+        found.append("gmarket")
+    if any(k in body_part for k in ["옥션", "auction"]):
+        found.append("auction")
+    if any(k in body_part for k in ["이마트몰", "SSG", "신세계몰", "emart"]):
+        found.append("emart")
+    if any(k in body_part for k in ["쿠팡", "coupang"]):
+        found.append("coupang")
 
-def _check_emart(keyword: str) -> bool:
-    q = urllib.parse.quote(keyword)
-    url = f"https://ssg.com{q}"
-    html = _fetch_html(url)
-    if not html:
-        return False
-    if any(m in html for m in ["검색결과가 없습니다", "일치하는 상품이 없습니다", "csrch_none"]):
-        return False
-    return any(tag in html for tag in ["cunit_t232", "ssg_price", "cunit_info"])
+    return found
+
 
 @app.get("/")
 def serve_index():
@@ -86,22 +79,12 @@ def serve_index():
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        f_gm = pool.submit(_check_gmarket, keyword)
-        f_ac = pool.submit(_check_auction, keyword)
-        f_em = pool.submit(_check_emart, keyword)
-
-        available = []
-        if f_gm.result():
-            available.append("gmarket")
-        if f_ac.result():
-            available.append("auction")
-        if f_em.result():
-            available.append("emart")
-
+    available = _check_markets_via_aggregator(keyword)
     if not available:
-        available = ["gmarket", "auction"]
-
+        parts = keyword.split()
+        if len(parts) >= 2:
+            short_kw = f"{parts[0]} {parts[1]} 스키부츠"
+            available = _check_markets_via_aggregator(short_kw)
     return {"keyword": keyword, "markets": available}
 
 
@@ -109,12 +92,6 @@ def check_market_stock(keyword: str):
 def api_recommend(req: RecommendRequest):
     if req.gender not in ("male", "female"):
         raise HTTPException(status_code=400, detail="성별을 선택해 주세요.")
-    if req.forefoot_width_mm is not None and not (70.0 <= req.forefoot_width_mm <= 130.0):
-        raise HTTPException(status_code=400, detail="발볼 너비는 70mm ~ 130mm 사이로 입력해 주세요.")
-    if req.instep_height_mm is not None and not (40.0 <= req.instep_height_mm <= 95.0):
-        raise HTTPException(status_code=400, detail="발등 높이는 40mm ~ 95mm 사이로 입력해 주세요.")
-    if req.preferred_flex is not None and not (60 <= req.preferred_flex <= 140):
-        raise HTTPException(status_code=400, detail="플렉스 강도는 60 ~ 140 사이로 선택해 주세요.")
 
     anatomy_summary = analyze_foot_anatomy(
         foot_length_mm=req.foot_length_mm,
