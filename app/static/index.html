@@ -587,13 +587,6 @@
       );
     }
 
-    const MARKET_META = {
-      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
-      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
-      coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
-    };
-
     function selectLevel(level) {
       currentLevel = level;
       document.getElementById("step-select").classList.add("hidden");
@@ -706,13 +699,12 @@
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `Flex ${flex}`;
     }
-
     const MARKET_META = {
       gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
       auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
       emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
       coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
-    }
+    };
 
     function renderMarketButtonsHtml(markets, keyword) {
       if (!markets || markets.length === 0) {
@@ -863,7 +855,6 @@
           })
           .catch(() => {});
       });
-
 
       document.getElementById("step-form").classList.add("hidden");
       document.getElementById("step-result").classList.remove("hidden");
