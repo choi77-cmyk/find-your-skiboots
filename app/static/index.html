@@ -529,13 +529,17 @@
       .catch(() => {});
 
     function makeGmarketAffiliateUrl(keyword) {
+      const gmarketPath = "/n/search?keyword=";
       const targetUrl =
         "https://gmarket.co.kr" +
+        gmarketPath +
         encodeURIComponent(keyword) +
         "&s=1&f=c:200002446";
 
+      const lpPath = "/click.php?m=gmarket&a=";
       return (
         "https://linkprice.com" +
+        lpPath +
         LP_AFFILIATE_ID +
         "&l=9999&l_cd1=3&l_cd2=0&tu=" +
         encodeURIComponent(targetUrl)
