@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4716237063184338"
+  <script async src="https://googlesyndication.com"
      crossorigin="anonymous"></script>
   <meta name="referrer" content="no-referrer" />
-  <meta charset="UTF-8" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FIND_YOUR_SKIBOOTS | 실패 없는 내 스키 부츠 10초 찾기</title>
@@ -13,7 +12,7 @@
       --navy-bg: #0b132b;
       --navy-card: #1c2541;
       --ice-blue: #5bc0be;
-      --accent: #ff6b35;
+      --gmarket-green: #00c471;
       --text-main: #ffffff;
       --text-sub: #cbd5e1;
       --border: #2e3b5e;
@@ -41,16 +40,15 @@
       margin-bottom: 12px;
     }
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       object-fit: cover;
       border-radius: 10px;
       border: 2px solid var(--ice-blue);
       box-shadow: 0 4px 12px rgba(91, 192, 190, 0.25);
     }
-
     .brand-name {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: 1.5px;
       color: var(--ice-blue);
@@ -239,19 +237,21 @@
       border-radius: 8px;
       margin: 10px 0;
     }
-    .coupang-btn {
+    .shop-btn {
       display: block;
       width: 100%;
       text-align: center;
       padding: 14px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--gmarket-green);
+      color: #06281e;
       text-decoration: none;
       border-radius: 10px;
       font-weight: 800;
       font-size: 0.98rem;
       margin-top: 10px;
+      transition: opacity 0.2s;
     }
+    .shop-btn:hover { opacity: 0.9; }
     .more-btn {
       width: 100%;
       padding: 13px;
@@ -292,8 +292,8 @@
     .bundle-info p { font-size: 0.8rem; color: var(--text-sub); }
     .bundle-link {
       white-space: nowrap;
-      background: var(--ice-blue);
-      color: #0b132b;
+      background: var(--gmarket-green);
+      color: #06281e;
       text-decoration: none;
       padding: 8px 12px;
       border-radius: 8px;
@@ -318,7 +318,7 @@
       <h1>실패 없는 내 스키 부츠 10초 찾기</h1>
       <p>
         현재 상황만 고르면 발 치수 자동 계산부터
-        쿠팡 최저가·로켓배송 모델까지 딱 정해드립니다.
+        G마켓 실시간 최저가·사이즈 재고까지 딱 정해드립니다.
       </p>
     </header>
 
@@ -328,8 +328,8 @@
           <span class="level-badge">초급 · 빠른 자동 추천</span>
           <span class="level-title">⚡ 이번 주 스키장 출발!</span>
           <span class="level-desc">
-            평소 운동화 사이즈만 넣으면 내일 바로 받을 수 있는
-            편한 부츠를 3초 만에 추천합니다.
+            평소 운동화 사이즈만 넣으면 바로 구매 가능한
+            편한 입문용 부츠를 3초 만에 추천합니다.
           </span>
         </button>
 
@@ -457,11 +457,11 @@
             <div class="auto-item">추천 몬도: <strong id="disp-mondo">250 mm</strong></div>
             <div class="auto-item">추천 발볼: <strong id="disp-last">102 mm</strong></div>
             <div class="auto-item">발등 높이: <strong id="disp-instep">보통</strong></div>
-            <div class="auto-item">추천 플렉스: <strong id="disp-flex">85 ~ 90</strong></div>
+            <div class="auto-item">추천 플렉스: <strong id="disp-flex">Flex 90</strong></div>
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">내 발에 맞는 쿠팡 추천 부츠 보기 👉</button>
+        <button type="submit" class="submit-btn">내 발에 맞는 G마켓 추천 부츠 보기 👉</button>
       </form>
     </section>
 
@@ -484,35 +484,23 @@
     </section>
 
     <footer>
-      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      이 포스팅은 링크프라이스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </footer>
   </div>
   <script>
+    const LP_AFFILIATE_ID = "A100711742";
+
     let currentLevel = "beginner";
     let allMatchedBoots = [];
     let visibleCount = 5;
 
-    // 1. 각 항목별 검색 키워드만 깔끔하게 관리
-    const SEARCH_KEYWORDS = {
-      nordica: "https://link.coupang.com/a/jeqX2r2AKa",       // 1. 노르디카 크루즈 80
-      lange: "https://link.coupang.com/a/jeq3hEpyAn",         // 2. 랑게 LX 100 HV
-      bag: "https://link.coupang.com/a/jerbf0bDMa",           // 3. 스키 부츠 백팩 · 가방
-      insole: "https://link.coupang.com/a/jool9SiT4C",        // 4. 스키 부츠 전용 인솔 · 깔창
-      socks: "https://link.coupang.com/a/jeq51vlIhU",         // 5. 스키 전용 압박 양말
-      tecnica: "https://link.coupang.com/a/jomz5hy7fo",       // 6. 테크니카 MACH1 HV 120
-      atomicMale: "https://link.coupang.com/a/jeqQUfdg5I",    // 7. 아토믹 호크스 마그나 90
-      head: "https://link.coupang.com/a/jomesJYeJw",          // 8. 헤드 엣지 LYT 80
-      K2: "https://link.coupang.com/a/jooHWV6RXw",            // 9. k2 리볼브 w 여성스키부츠
-
-    };
-
     let bootsDB = [
-      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "한국인 발볼 최적화 · 인기 1위" },
-      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 베스트 · 가볍고 따뜻함" },
-      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "가성비 렌탈 졸업 · 착화감 우수" },
-      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 · 발 통증 최소화" },
-      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 · 탄탄한 홀딩" },
-      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 카빙 추천" }
+      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "남성 입문 베스트" },
+      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 베스트" },
+      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "가성비 렌탈 졸업" },
+      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 추천" },
+      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 추천" },
+      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 추천" }
     ];
 
     Promise.any([
@@ -520,46 +508,38 @@
       fetch("/boots.json").then((r) => (r.ok ? r.json() : Promise.reject()))
     ])
       .then((data) => {
-        const list = Array.isArray(data) ? data : data.boots || data.items || [];
+        const list = Array.isArray(data) ? data : (data.boots || data.items || []);
         if (list.length > 0) {
           bootsDB = list
             .map((item) => ({
               brand: item.brand || item.제조사 || "",
               model: item.model || item.name || item.모델명 || "",
+              tag: item.tag || item. level || "스펙 검증 추천 모델",
               flex: Number(item.flex || item.플렉스 || 90),
-              last: Number(item.last || item.발볼 || 102),
-              gender: (item.gender || item.성별 || "unisex").toLowerCase(),
-              tag: item.tag || item.level || "스펙 검증 추천 모델"
+              last: Number(item.last || item.last_265 || item.발볼 || 102),
+              gender: String(item.gender || item.성별 || "unisex").toLowerCase(),
+
             }))
             .filter((b) => {
               const br = b.brand.toLowerCase();
-              return !br.includes("살로몬") && !br.includes("salomon") && b.model;
+              return !br.includes("살로몬") && !br.includes("salomon") && Boolean(b.model);
             });
         }
       })
       .catch(() => {});
 
-    function makeCoupangUrl(keyword) {
-      if (keyword && keyword.startsWith("http")) {
-        return keyword;
-      }
-      const base = "https://coupang.com" + "/np/search?q=";
-      return base + encodeURIComponent(keyword);
-    }
+    function makeGmarketAffiliateUrl(keyword) {
+      const targetUrl =
+        "https://gmarket.co.kr" +
+        encodeURIComponent(keyword) +
+        "&s=1&f=c:200002446";
 
-    function resolveBootLink(boot, gender) {
-      const br = (boot.brand || "").toLowerCase();
-
-      if (br.includes("아토믹") || br.includes("atomic")) return SEARCH_KEYWORDS.atomicMale;
-      if (br.includes("헤드") || br.includes("head")) return SEARCH_KEYWORDS.head;
-      if (br.includes("노르디카") || br.includes("nordica")) return SEARCH_KEYWORDS.nordica;
-      if (br.includes("랑게") || br.includes("lange")) return SEARCH_KEYWORDS.lange;
-      if (br.includes("테크니카") || br.includes("tecnica")) return SEARCH_KEYWORDS.tecnica;
-
-      if (boot.flex >= 110) return SEARCH_KEYWORDS.tecnica;
-      if (boot.flex >= 100) return SEARCH_KEYWORDS.lange;
-      if ((boot.last || boot.last_265) >= 103) return SEARCH_KEYWORDS.nordica;
-      return SEARCH_KEYWORDS.head;
+      return (
+        "https://linkprice.com" +
+        LP_AFFILIATE_ID +
+        "&l=9999&l_cd1=3&l_cd2=0&tu=" +
+        encodeURIComponent(targetUrl)
+      );
     }
 
     function selectLevel(level) {
@@ -570,7 +550,7 @@
       const labelMap = {
         beginner: "⚡ 초급: 이번 주 스키장 출발!",
         intermediate: "🏂 중급: 렌탈 부츠 졸업!",
-        advanced: "⛷️ 고급: 실력 업그레이드!"
+        advanced: "⛷️ 고급: 실력 업그레이드!",
       };
       document.getElementById("form-mode-label").textContent = labelMap[level];
 
@@ -607,7 +587,6 @@
       document.getElementById("step-form").classList.remove("hidden");
     }
 
-    // 1. 운동화 사이즈 변경 시 몬도포인트 초기화 후 전체 스펙 재계산
     function recalculateSpecs() {
       const shoeSize = parseInt(document.getElementById("shoeSize").value, 10) || 260;
       const targetMondo = Math.max(215, Math.min(280, shoeSize - 10));
@@ -615,14 +594,12 @@
       recalculateFromMondo();
     }
 
-    // 2. 몬도포인트 + 성별 + 체중 + 고객분류(초/중/고급) 통합 정밀 측정 엔진
     function recalculateFromMondo() {
       const gender = document.querySelector('input[name="gender"]:checked').value;
       const defaultWeight = gender === "female" ? 56 : 72;
       const weight = parseFloat(document.getElementById("weight").value) || defaultWeight;
       const mondo = parseInt(document.getElementById("mondo").value, 10) || 250;
 
-      // (A) 몬도포인트 기준 265mm 환산 라스트(발볼) 자동 계산
       const refMondo = gender === "female" ? 240 : 265;
       const rawEstWidth = (gender === "female" ? 97.5 : 102.0) + (mondo - refMondo) * 0.22;
       const eqLast265 = rawEstWidth - (mondo - 265) * 0.2;
@@ -637,15 +614,13 @@
       }
       document.getElementById("last").value = autoLast;
 
-      // (B) 몬도포인트 + 체중 비율 기반 발등 높이(Instep) 자동 측정
-      const expectedWeightForFoot = (mondo - 100) * (gender === "female" ? 0.4 : 0.45);
-      const volumeRatio = weight - expectedWeightForFoot;
+      const expectedWeight = (mondo - 100) * (gender === "female" ? 0.4 : 0.45);
+      const volumeRatio = weight - expectedWeight;
       let autoInstep = "normal";
       if (volumeRatio >= 8) autoInstep = "high";
       else if (volumeRatio <= -8) autoInstep = "low";
       document.getElementById("instep").value = autoInstep;
 
-      // (C) 고객분류(실력) + 성별 + 체중 + 몬도포인트(지렛대 효과) 정밀 플렉스 계산
       const baseMap = gender === "female"
         ? { beginner: 68, intermediate: 86, advanced: 98 }
         : { beginner: 82, intermediate: 102, advanced: 118 };
@@ -664,6 +639,7 @@
 
       syncSummaryText(rawFlex);
     }
+
     function syncSummaryText(exactFlex) {
       const mondo = document.getElementById("mondo").value;
       const last = document.getElementById("last").value;
@@ -678,27 +654,14 @@
       document.getElementById("disp-instep").textContent = instepMap[instepVal];
       document.getElementById("disp-flex").textContent = `Flex ${flex}`;
     }
-
-    function openCoupang(e, url) {
-      e.preventDefault();
-      const win = window.open(url, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = url;
-      }
-    }
-
-    function renderBootCards(mondo, gender, targetLast, targetFlex, instepVal) {
+    function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
       const instepMap = { low: "낮음", normal: "보통", high: "높음" };
       const slice = allMatchedBoots.slice(0, visibleCount);
 
       document.getElementById("boot-list").innerHTML = slice
         .map((boot, idx) => {
-          const url = resolveBootLink(boot, gender);
-          const fitNote =
-            `발볼 ${boot.last}mm(목표 ${targetLast}mm) · ` +
-            `강도 Flex ${boot.flex}(목표 ${targetFlex}) · ` +
-            `발등(${instepMap[instepVal]}) 기준 ${boot.matchRate}% 일치`;
-
+          const url = makeGmarketAffiliateUrl(`${boot.brand} ${boot.model} 스키부츠`);
+          const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · 강도 Flex ${boot.flex}(목표 ${targetFlex}) · 발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
           return `
             <div class="boot-card">
               <div class="boot-badges">
@@ -708,16 +671,13 @@
               </div>
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="coupang-btn">
-                쿠팡 최저가 · 재고 확인하기 👉
-              </a>
-            </div>
-          `;
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="shop-btn">G마켓 최저가 · 재고 확인하기 👉</a>
+            </div>`;
         })
         .join("");
 
       const moreBtn = document.getElementById("more-boots-btn");
-      if (visibleCount < allMatchedBoots.length) {
+      if (allMatchedBoots.length > visibleCount) {
         moreBtn.classList.remove("hidden");
         moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${allMatchedBoots.length}개 표시 중) ▾`;
       } else {
@@ -725,14 +685,15 @@
       }
     }
 
+
     function showMoreBoots() {
-      const mondo = document.getElementById("mondo").value;
-      const gender = document.querySelector('input[name="gender"]:checked').value;
-      const targetLast = parseInt(document.getElementById("last").value, 10);
-      const targetFlex = parseInt(document.getElementById("flex").value, 10);
-      const instepVal = document.getElementById("instep").value;
       visibleCount += 5;
-      renderBootCards(mondo, gender, targetLast, targetFlex, instepVal);
+      renderBootCards(
+        document.getElementById("mondo").value,
+        parseInt(document.getElementById("last").value, 10),
+        parseInt(document.getElementById("flex").value, 10),
+        document.getElementById("instep").value
+      );
     }
 
     function handleRecommend(e) {
@@ -756,18 +717,11 @@
           const bFlex = Number(boot.flex || 90);
           const lastDiff = Math.abs(bLast - targetLast);
           const flexDiff = Math.abs(bFlex - targetFlex);
-
           const sLast = Math.max(0, 35 - lastDiff * 7.5);
           const sFlex = Math.max(0, 25 - flexDiff * 1.1);
-          const sInstep =
-            (instepVal === "high" && bLast >= 102) ||
-            (instepVal === "low" && bLast <= 98) ||
-            (instepVal === "normal" && bLast === 100)
-              ? 15
-              : 11.5;
+          const sInstep = (instepVal === "high" && bLast >= 102) || (instepVal === "low" && bLast <= 98) || (instepVal === "normal" && bLast === 100) ? 15 : 11.5;
           const sHeel = currentLevel === "advanced" ? (bLast <= 100 ? 15 : 11) : 14;
           const sEnergy = lastDiff <= 2 && flexDiff <= 10 ? 9.5 : 7.5;
-
           const total = Math.min(99.5, Math.max(60.0, sLast + sFlex + sInstep + sHeel + sEnergy));
           return { ...boot, matchRate: total.toFixed(1) };
         })
@@ -775,35 +729,26 @@
         .slice(0, 30);
 
       visibleCount = 5;
-
       const bannerMessages = {
-        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> DB 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 집에서 스키 양말을 신고 15분간 서 보신 뒤 안 맞으면 <strong>무료 반품</strong>으로 교환하세요.`,
-        intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 가성비와 홀딩력이 검증된 마이부츠입니다.`,
+        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> DB 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 실내 착화 후 교환 가능 여부를 확인하세요.`,
+        intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 검증된 마이부츠입니다.`,
         advanced: `<strong>⛷️ 정밀 스펙 매칭 결과:</strong> 설정하신 <strong>몬도 ${mondo}mm · 라스트 ${targetLast}mm · 플렉스 ${targetFlex}</strong> 스펙에 가장 근접한 라인업입니다.`
       };
       document.getElementById("result-banner").innerHTML = bannerMessages[currentLevel];
 
-      renderBootCards(mondo, gender, targetLast, targetFlex, instepVal);
+      renderBootCards(mondo, targetLast, targetFlex, instepVal);
 
       const bundles = [
-        { title: "스키 전용 압박 양말", desc: "발 시림·물집 방지 필수템", coupangUrl: SEARCH_KEYWORDS.socks },
-        { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", coupangUrl: SEARCH_KEYWORDS.insole },
-        { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", coupangUrl: SEARCH_KEYWORDS.bag }
+        { title: "스키 전용 압박 양말", desc: "발 시림·물집 방지 필수템", keyword: "스키 양말" },
+        { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", keyword: "스키 부츠 인솔" },
+        { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
       ];
       document.getElementById("bundle-list").innerHTML = bundles
-        .map(
-          (item) => `
+        .map((item) => `
           <div class="bundle-item">
-            <div class="bundle-info">
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-            <a href="${item.coupangUrl}" target="_blank" rel="noopener noreferrer" class="bundle-link">
-              쿠팡 보기 👉
-            </a>
-          </div>
-        `
-        )
+            <div class="bundle-info"><h4>${item.title}</h4><p>${item.desc}</p></div>
+            <a href="${makeGmarketAffiliateUrl(item.keyword)}" target="_blank" rel="noopener noreferrer" class="bundle-link">G마켓 보기 👉</a>
+          </div>`)
         .join("");
 
       document.getElementById("step-form").classList.add("hidden");
@@ -813,5 +758,3 @@
   </script>
 </body>
 </html>
-
-
