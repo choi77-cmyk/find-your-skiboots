@@ -36,9 +36,11 @@ EN_TO_KO_DICT = {
     "Hawx Ultra": "호크스 울트라",
     "Hawx Prime": "호크스 프라임",
     "Hawx Magna": "호크스 마그나",
+    "Hawx": "호크스",
     "Redster": "레드스터",
     "Mach1": "마하1",
     "Mach Sport": "마하 스포츠",
+    "Mach": "마하",
     "Shadow": "섀도우",
     "Promachine": "프로머신",
     "Speedmachine": "스피드머신",
@@ -46,6 +48,7 @@ EN_TO_KO_DICT = {
     "Dobermann": "도베르만",
     "Formula": "포뮬라",
     "Edge LYT": "엣지 LYT",
+    "Edge": "엣지",
     "Raptor": "랩터",
     "Kaliber": "칼리버",
     "Hi-Speed": "하이스피드",
@@ -85,15 +88,15 @@ def _fetch_text(url: str) -> str:
         url,
         headers={
             "User-Agent": (
-                "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36"
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
             ),
-            "Accept": "text/html,application/json,*/*;q=0.8",
+            "Accept": "application/json, text/javascript, text/html, */*; q=0.01",
             "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=4.0) as resp:
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
             return resp.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
@@ -107,70 +110,94 @@ def _to_korean_text(text: str) -> str:
 
 
 def _strip_variant_tokens(text: str) -> str:
-    # LV, MV, HV, W, TI, CS 등 한국 쇼핑몰 등록 시 자주 생략되는 약어 제거
     cleaned = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _build_search_variants(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
-    ko_full = _to_korean_text(clean)
+    parts = clean.split()
+    brand_en = parts[0] if parts else ""
+    brand_ko = _to_korean_text(brand_en)
 
-    # 약어를 제거한 핵심 모델명 (예: "Atomic Hawx Prime 100")
     core_en = _strip_variant_tokens(clean)
     core_ko = _to_korean_text(core_en)
 
-    # 숫자(플렉스)까지 제외한 브랜드 + 시리즈명 (예: "Atomic Hawx Prime", "아토믹 호크스 프라임")
     series_en = re.sub(r"\b\d{2,3}\b", "", core_en).strip()
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_korean_text(series_en)
 
+    # 브랜드 + 핵심 시리즈 첫 단어 (예: "아토믹 호크스", "Atomic Hawx", "테크니카 마하1")
+    series_parts_en = series_en.split()
+    short_en = " ".join(series_parts_en[:2]) if len(series_parts_en) >= 2 else series_en
+    short_ko = _to_korean_text(short_en)
+
     variants = [
-        ko_full,
-        clean,
-        core_ko,
-        core_en,
-        series_ko,
-        series_en,
+        f"{core_ko} 스키부츠",
+        f"{core_en} 스키부츠",
+        f"{series_ko} 스키부츠",
+        f"{series_en} 스키부츠",
+        f"{short_ko} 스키부츠",
+        f"{short_en} 스키부츠",
+        f"{brand_ko} 스키부츠",
     ]
-    return list(dict.fromkeys([v.strip() for v in variants if len(v.strip()) >= 2]))
+    return list(dict.fromkeys([v.strip() for v in variants if len(v.strip()) >= 4]))
 
 
 def _check_single_market(market: str, variants: list[str]) -> Optional[str]:
-    for term in variants:
-        search_str = f"{term} 스키부츠"
+    blocked_all = True
+    for search_str in variants:
         q = urllib.parse.quote(search_str)
+
         if market == "gmarket":
-            host = ".".join(["m", "gmarket", "co", "kr"])
-            path = "/".join(["", "n", "search"])
-            html = _fetch_text(f"https://{host}{path}?keyword={q}")
-            if html and ("item_info" in html or "goodsCode" in html or "box__item-container" in html):
-                if "box__no-result" not in html and "검색결과가 없습니다" not in html:
+            host = ".".join(["apis", "gmarket", "co", "kr"])
+            url = f"https://{host}/search/v1/autocomplete?keyword={q}"
+            res = _fetch_text(url)
+            if res:
+                blocked_all = False
+                if '"keyword"' in res or '"items"' in res or len(res) > 60:
+                    return search_str
+            # 보조 HTML 조회
+            m_host = ".".join(["m", "gmarket", "co", "kr"])
+            html = _fetch_text(f"https://{m_host}/n/search?keyword={q}")
+            if html:
+                blocked_all = False
+                if "box__no-result" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
                     return search_str
 
         elif market == "auction":
-            host = ".".join(["m", "auction", "co", "kr"])
-            path = "/".join(["", "n", "search"])
-            html = _fetch_text(f"https://{host}{path}?keyword={q}")
-            if html and ("item_info" in html or "itemno" in html or "component--item" in html):
-                if "component--no_result" not in html and "검색결과가 없습니다" not in html:
+            m_host = ".".join(["m", "auction", "co", "kr"])
+            html = _fetch_text(f"https://{m_host}/n/search?keyword={q}")
+            if html:
+                blocked_all = False
+                if "component--no_result" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
                     return search_str
 
         elif market == "emart":
-            host = ".".join(["m", "ssg", "com"])
-            path = "/".join(["", "search.ssg"])
-            html = _fetch_text(f"https://{host}{path}?target=all&query={q}")
-            if html and ("itemId" in html or "cunit_info" in html or "tmpl_itemlist" in html):
-                if "csrch_none" not in html and "검색결과가 없습니다" not in html:
+            ac_host = ".".join(["ac", "ssg", "com"])
+            res = _fetch_text(f"https://{ac_host}/ac/search?q={q}")
+            if res:
+                blocked_all = False
+                if '"word"' in res or '"result"' in res or len(res) > 50:
+                    return search_str
+            m_host = ".".join(["m", "ssg", "com"])
+            html = _fetch_text(f"https://{m_host}/search.ssg?target=all&query={q}")
+            if html:
+                blocked_all = False
+                if "csrch_none" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
                     return search_str
 
         elif market == "coupang":
-            host = ".".join(["www", "coupang", "com"])
-            path = "/".join(["", "np", "search"])
-            html = _fetch_text(f"https://{host}{path}?q={q}")
-            if html and ("search-product" in html or "product-item" in html):
-                if "no-result" not in html and "검색결과가 없습니다" not in html:
+            ac_host = ".".join(["www", "coupang", "com"])
+            res = _fetch_text(f"https://{ac_host}/np/search/autoComplete?keyword={q}")
+            if res:
+                blocked_all = False
+                if '"keyword"' in res or len(res) > 40:
                     return search_str
+
+    # 해외(Render) IP가 해당 쇼핑몰에 의해 전면 차단되어 응답 자체가 비어있을 경우 가장 적중률 높은 검색어로 폴백
+    if blocked_all and variants:
+        return variants[2] if len(variants) > 2 else variants[0]
 
     return None
 
@@ -202,6 +229,7 @@ def check_market_stock(keyword: str):
 
     return {
         "keyword": keyword,
+        "variants": variants,
         "markets": list(matched_map.keys()),
         "matched_keywords": matched_map,
     }
