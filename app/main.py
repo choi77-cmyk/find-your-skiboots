@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import re
 from typing import Optional
 import urllib.parse
 import urllib.request
@@ -105,30 +106,47 @@ def _to_korean_text(text: str) -> str:
     return ko_text
 
 
+def _strip_variant_tokens(text: str) -> str:
+    # LV, MV, HV, W, TI, CS 등 한국 쇼핑몰 등록 시 자주 생략되는 약어 제거
+    cleaned = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
 def _build_search_variants(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
     ko_full = _to_korean_text(clean)
-    parts = clean.split()
-    variants = [clean, ko_full]
-    if len(parts) >= 2:
-        brand_ko = _to_korean_text(parts[0])
-        variants.append(f"{brand_ko} {' '.join(parts[1:])}")
-    if len(parts) >= 3:
-        variants.append(" ".join(parts[:3]))
-        variants.append(_to_korean_text(" ".join(parts[:3])))
-    return list(dict.fromkeys([v.strip() for v in variants if v.strip()]))
+
+    # 약어를 제거한 핵심 모델명 (예: "Atomic Hawx Prime 100")
+    core_en = _strip_variant_tokens(clean)
+    core_ko = _to_korean_text(core_en)
+
+    # 숫자(플렉스)까지 제외한 브랜드 + 시리즈명 (예: "Atomic Hawx Prime", "아토믹 호크스 프라임")
+    series_en = re.sub(r"\b\d{2,3}\b", "", core_en).strip()
+    series_en = re.sub(r"\s+", " ", series_en)
+    series_ko = _to_korean_text(series_en)
+
+    variants = [
+        ko_full,
+        clean,
+        core_ko,
+        core_en,
+        series_ko,
+        series_en,
+    ]
+    return list(dict.fromkeys([v.strip() for v in variants if len(v.strip()) >= 2]))
 
 
-def _check_single_market(market: str, variants: list[str]) -> bool:
+def _check_single_market(market: str, variants: list[str]) -> Optional[str]:
     for term in variants:
-        q = urllib.parse.quote(f"{term} 스키부츠")
+        search_str = f"{term} 스키부츠"
+        q = urllib.parse.quote(search_str)
         if market == "gmarket":
             host = ".".join(["m", "gmarket", "co", "kr"])
             path = "/".join(["", "n", "search"])
             html = _fetch_text(f"https://{host}{path}?keyword={q}")
             if html and ("item_info" in html or "goodsCode" in html or "box__item-container" in html):
                 if "box__no-result" not in html and "검색결과가 없습니다" not in html:
-                    return True
+                    return search_str
 
         elif market == "auction":
             host = ".".join(["m", "auction", "co", "kr"])
@@ -136,7 +154,7 @@ def _check_single_market(market: str, variants: list[str]) -> bool:
             html = _fetch_text(f"https://{host}{path}?keyword={q}")
             if html and ("item_info" in html or "itemno" in html or "component--item" in html):
                 if "component--no_result" not in html and "검색결과가 없습니다" not in html:
-                    return True
+                    return search_str
 
         elif market == "emart":
             host = ".".join(["m", "ssg", "com"])
@@ -144,7 +162,7 @@ def _check_single_market(market: str, variants: list[str]) -> bool:
             html = _fetch_text(f"https://{host}{path}?target=all&query={q}")
             if html and ("itemId" in html or "cunit_info" in html or "tmpl_itemlist" in html):
                 if "csrch_none" not in html and "검색결과가 없습니다" not in html:
-                    return True
+                    return search_str
 
         elif market == "coupang":
             host = ".".join(["www", "coupang", "com"])
@@ -152,9 +170,9 @@ def _check_single_market(market: str, variants: list[str]) -> bool:
             html = _fetch_text(f"https://{host}{path}?q={q}")
             if html and ("search-product" in html or "product-item" in html):
                 if "no-result" not in html and "검색결과가 없습니다" not in html:
-                    return True
+                    return search_str
 
-    return False
+    return None
 
 
 @app.get("/")
@@ -174,11 +192,19 @@ def get_boots_db():
 def check_market_stock(keyword: str):
     variants = _build_search_variants(keyword)
     markets = ["gmarket", "auction", "emart", "coupang"]
+    matched_map = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {m: pool.submit(_check_single_market, m, variants) for m in markets}
-        available = [m for m in markets if futures[m].result()]
+        for m in markets:
+            hit_kw = futures[m].result()
+            if hit_kw:
+                matched_map[m] = hit_kw
 
-    return {"keyword": keyword, "variants": variants, "markets": available}
+    return {
+        "keyword": keyword,
+        "markets": list(matched_map.keys()),
+        "matched_keywords": matched_map,
+    }
 
 
 @app.post("/api/v1/recommend")

@@ -758,7 +758,7 @@
       coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
     };
 
-    function renderMarketButtonsHtml(markets, keyword) {
+    function renderMarketButtonsHtml(markets, fallbackKeyword, matchedKeywords) {
       if (!markets || markets.length === 0) {
         return `<div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:#94a3b8; background:var(--navy-bg); border-radius:8px;">⏳ 현재 국내 4대 몰 실시간 판매 상품 없음 (아래 다른 추천 모델을 확인하세요)</div>`;
       }
@@ -766,7 +766,8 @@
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          const url = makeMarketAffiliateUrl(m, keyword);
+          const bestKw = (matchedKeywords && matchedKeywords[m]) ? matchedKeywords[m] : fallbackKeyword;
+          const url = makeMarketAffiliateUrl(m, bestKw);
           return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
         })
         .join("");
@@ -809,13 +810,13 @@
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
             if (box) {
-              box.innerHTML = renderMarketButtonsHtml(data.markets || [], searchKeyword);
+              box.innerHTML = renderMarketButtonsHtml(data.markets || [], searchKeyword, data.matched_keywords || {});
             }
           })
           .catch(() => {
             const box = document.getElementById(`market-btns-${idx}`);
             if (box) {
-              box.innerHTML = renderMarketButtonsHtml([], searchKeyword);
+              box.innerHTML = renderMarketButtonsHtml([], searchKeyword, {});
             }
           });
       });
