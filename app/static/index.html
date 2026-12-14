@@ -522,6 +522,60 @@
     let visibleCount = 5;
     let bootsDB = [];
 
+    const EN_TO_KO_MAP = [
+      ["Hawx Ultra", "호크스 울트라"],
+      ["Hawx Prime", "호크스 프라임"],
+      ["Hawx Magna", "호크스 마그나"],
+      ["Mach Sport", "마하 스포츠"],
+      ["Edge LYT", "엣지 LYT"],
+      ["Pure Comfort", "퓨어 컴포트"],
+      ["Pure Pro", "퓨어 프로"],
+      ["RC4 The Curv", "RC4 더 커브"],
+      ["RC4 Podium", "RC4 포디움"],
+      ["RC One", "RC 원"],
+      ["Atomic", "아토믹"],
+      ["Head", "헤드"],
+      ["Nordica", "노르디카"],
+      ["Lange", "랑게"],
+      ["Tecnica", "테크니카"],
+      ["Rossignol", "로시뇰"],
+      ["Dalbello", "달벨로"],
+      ["Fischer", "피셔"],
+      ["K2", "케이투"],
+      ["Redster", "레드스터"],
+      ["Mach1", "마하1"],
+      ["Shadow", "섀도우"],
+      ["Promachine", "프로머신"],
+      ["Speedmachine", "스피드머신"],
+      ["Sportmachine", "스포츠머신"],
+      ["Dobermann", "도베르만"],
+      ["Formula", "포뮬라"],
+      ["Raptor", "랩터"],
+      ["Kaliber", "칼리버"],
+      ["Hi-Speed", "하이스피드"],
+      ["Vizion", "비전"],
+      ["Veloce", "벨로체"],
+      ["Panterra", "판테라"],
+      ["Cabrio", "카브리오"],
+      ["Recon", "리콘"],
+      ["Anthem", "앤섬"],
+      ["Mindbender", "마인드벤더"],
+      ["Revolve", "리볼브"],
+      ["Method", "메소드"],
+      ["Ranger", "레인저"],
+      ["Cruise", "크루즈"],
+      ["Aspire", "어스파이어"],
+      ["Concept", "컨셉"]
+    ];
+
+    function translateToKorean(enText) {
+      let result = String(enText || "");
+      for (const [en, ko] of EN_TO_KO_MAP) {
+        result = result.split(en).join(ko);
+      }
+      return result;
+    }
+
     fetch("/api/boots")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
@@ -593,7 +647,7 @@
       const labelMap = {
         beginner: "⚡ 초급: 이번 주 스키장 출발!",
         intermediate: "🏂 중급: 렌탈 부츠 졸업!",
-        advanced: "⛷️ 고급: 실력 업그레이드!",
+        advanced: "⛷️ 고급: 실력 업그레이드!"
       };
       document.getElementById("form-mode-label").textContent = labelMap[level];
 
@@ -724,6 +778,11 @@
 
       document.getElementById("boot-list").innerHTML = slice
         .map((boot, idx) => {
+          const enFullName = `${boot.brand} ${boot.model}`;
+          const koFullName = translateToKorean(enFullName);
+          const displayTitle = koFullName !== enFullName
+            ? `${koFullName} (${enFullName})`
+            : enFullName;
           const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · 강도 Flex ${boot.flex}(목표 ${targetFlex}) · 발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
           return `
             <div class="boot-card">
@@ -732,18 +791,20 @@
                 <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
                 <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
               </div>
-              <div class="boot-name">${boot.brand} ${boot.model}</div>
+              <div class="boot-name">${displayTitle}</div>
               <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
               <div id="market-btns-${idx}" class="shop-btn-grid">
-                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 실제 판매 여부 조회 중...</div>
+                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 영문·한글 교차 재고 조회 중...</div>
               </div>
             </div>`;
         })
         .join("");
 
       slice.forEach((boot, idx) => {
-        const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
-        fetch("/api/stock?keyword=" + encodeURIComponent(searchKeyword))
+        const enFullName = `${boot.brand} ${boot.model}`;
+        const koFullName = translateToKorean(enFullName);
+        const searchKeyword = `${koFullName} 스키부츠`;
+        fetch("/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`))
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);

@@ -22,16 +22,50 @@ BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-BRAND_EN_TO_KO = {
-    "ATOMIC": "아토믹",
-    "HEAD": "헤드",
-    "NORDICA": "노르디카",
-    "LANGE": "랑게",
-    "TECNICA": "테크니카",
-    "ROSSIGNOL": "로시뇰",
-    "DALBELLO": "달벨로",
-    "FISCHER": "피셔",
+EN_TO_KO_DICT = {
+    "Atomic": "아토믹",
+    "Head": "헤드",
+    "Nordica": "노르디카",
+    "Lange": "랑게",
+    "Tecnica": "테크니카",
+    "Rossignol": "로시뇰",
+    "Dalbello": "달벨로",
+    "Fischer": "피셔",
     "K2": "케이투",
+    "Hawx Ultra": "호크스 울트라",
+    "Hawx Prime": "호크스 프라임",
+    "Hawx Magna": "호크스 마그나",
+    "Redster": "레드스터",
+    "Mach1": "마하1",
+    "Mach Sport": "마하 스포츠",
+    "Shadow": "섀도우",
+    "Promachine": "프로머신",
+    "Speedmachine": "스피드머신",
+    "Sportmachine": "스포츠머신",
+    "Dobermann": "도베르만",
+    "Formula": "포뮬라",
+    "Edge LYT": "엣지 LYT",
+    "Raptor": "랩터",
+    "Kaliber": "칼리버",
+    "Hi-Speed": "하이스피드",
+    "Vizion": "비전",
+    "Pure Pro": "퓨어 프로",
+    "Pure Comfort": "퓨어 컴포트",
+    "Veloce": "벨로체",
+    "Panterra": "판테라",
+    "Cabrio": "카브리오",
+    "Recon": "리콘",
+    "Anthem": "앤섬",
+    "Mindbender": "마인드벤더",
+    "Revolve": "리볼브",
+    "Method": "메소드",
+    "RC4 The Curv": "RC4 더 커브",
+    "RC4 Podium": "RC4 포디움",
+    "RC One": "RC 원",
+    "Ranger": "레인저",
+    "Cruise": "크루즈",
+    "Aspire": "어스파이어",
+    "Concept": "컨셉",
 }
 
 
@@ -64,18 +98,25 @@ def _fetch_text(url: str) -> str:
         return ""
 
 
+def _to_korean_text(text: str) -> str:
+    ko_text = text
+    for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
+        ko_text = ko_text.replace(en, ko)
+    return ko_text
+
+
 def _build_search_variants(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
+    ko_full = _to_korean_text(clean)
     parts = clean.split()
-    variants = [clean]
-    if parts:
-        up_brand = parts[0].upper()
-        if up_brand in BRAND_EN_TO_KO:
-            ko_variant = " ".join([BRAND_EN_TO_KO[up_brand]] + parts[1:])
-            variants.append(ko_variant)
+    variants = [clean, ko_full]
+    if len(parts) >= 2:
+        brand_ko = _to_korean_text(parts[0])
+        variants.append(f"{brand_ko} {' '.join(parts[1:])}")
     if len(parts) >= 3:
         variants.append(" ".join(parts[:3]))
-    return list(dict.fromkeys(variants))
+        variants.append(_to_korean_text(" ".join(parts[:3])))
+    return list(dict.fromkeys([v.strip() for v in variants if v.strip()]))
 
 
 def _check_single_market(market: str, variants: list[str]) -> bool:
