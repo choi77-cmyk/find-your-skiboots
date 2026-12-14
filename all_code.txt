@@ -1,0 +1,5260 @@
+
+=== .\build_boots_db.py ===
+import json
+from pathlib import Path
+
+# 1. 남성용 10대 브랜드 라인업 (50개 시리즈 × 4개 플렉스 = 정확히 200개)
+MALE_CATALOG = [
+    ("Atomic", "Hawx Ultra", 98.0, "LV", "low", [100, 110, 120, 130]),
+    ("Atomic", "Hawx Prime", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Atomic", "Hawx Magna", 102.0, "HV", "high", [80, 90, 100, 110]),
+    ("Atomic", "Redster TI", 96.0, "LV", "low", [110, 120, 130, 140]),
+    ("Atomic", "Hawx Prime XTD", 100.0, "MV", "normal", [100, 110, 120, 130]),
+
+    ("Salomon", "S/Pro Alpha", 98.0, "LV", "low", [100, 110, 120, 130]),
+    ("Salomon", "S/Pro Supra", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Salomon", "S/Pro HV", 102.0, "HV", "high", [90, 100, 110, 120]),
+    ("Salomon", "S/Max", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("Salomon", "Select HV", 102.0, "HV", "high", [70, 80, 90, 100]),
+
+    ("Tecnica", "Mach1 LV", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("Tecnica", "Mach1 MV", 100.0, "MV", "normal", [100, 110, 120, 130]),
+    ("Tecnica", "Mach1 HV", 103.0, "HV", "high", [100, 110, 120, 130]),
+    ("Tecnica", "Mach Sport MV", 100.0, "MV", "normal", [80, 90, 100, 110]),
+    ("Tecnica", "Mach Sport HV", 103.0, "HV", "high", [70, 80, 90, 100]),
+
+    ("Lange", "Shadow LV", 97.0, "LV", "low", [100, 110, 120, 130]),
+    ("Lange", "Shadow MV", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Lange", "LX HV", 102.0, "HV", "high", [80, 90, 100, 110]),
+    ("Lange", "RS LV", 97.0, "LV", "low", [110, 120, 130, 140]),
+    ("Lange", "RS MV", 100.0, "MV", "normal", [100, 110, 120, 130]),
+
+    ("Nordica", "Promachine", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("Nordica", "Speedmachine 3", 100.0, "MV", "high", [90, 100, 110, 120]),
+    ("Nordica", "Sportmachine 3", 102.0, "HV", "high", [80, 90, 100, 110]),
+    ("Nordica", "Dobermann GP", 98.0, "LV", "low", [110, 120, 130, 140]),
+    ("Nordica", "HF", 102.0, "HV", "high", [80, 90, 100, 110]),
+
+    ("Head", "Formula LV", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("Head", "Formula MV", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Head", "Edge LYT HV", 102.0, "HV", "high", [80, 90, 100, 110]),
+    ("Head", "Raptor WCR", 96.0, "LV", "low", [110, 120, 130, 140]),
+    ("Head", "Kaliber MV", 100.0, "MV", "normal", [95, 105, 115, 125]),
+
+    ("Rossignol", "Hi-Speed Pro LV", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("Rossignol", "Hi-Speed Pro MV", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Rossignol", "Hi-Speed Elite HV", 102.0, "HV", "high", [90, 100, 110, 120]),
+    ("Rossignol", "Vizion 4B", 100.0, "MV", "high", [90, 100, 110, 120]),
+    ("Rossignol", "Speed HV", 104.0, "HV", "high", [70, 80, 90, 100]),
+
+    ("Dalbello", "DRS", 97.0, "LV", "low", [110, 120, 130, 140]),
+    ("Dalbello", "Veloce", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Dalbello", "Veloce Max", 104.0, "HV", "high", [75, 85, 95, 105]),
+    ("Dalbello", "Panterra", 101.0, "MV", "high", [90, 100, 110, 120]),
+    ("Dalbello", "Cabrio LV", 99.0, "LV", "normal", [100, 110, 120, 130]),
+
+    ("K2", "Recon 98 LV", 98.0, "LV", "normal", [100, 110, 120, 130]),
+    ("K2", "Recon 100 MV", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("K2", "BFC HV", 103.0, "HV", "high", [80, 90, 100, 110]),
+    ("K2", "Mindbender", 99.0, "MV", "normal", [100, 110, 120, 130]),
+    ("K2", "Method", 102.0, "HV", "high", [70, 80, 90, 100]),
+
+    ("Fischer", "RC4 The Curv LV", 97.0, "LV", "low", [100, 110, 120, 130]),
+    ("Fischer", "RC4 The Curv MV", 100.0, "MV", "normal", [90, 100, 110, 120]),
+    ("Fischer", "RC One HV", 102.0, "HV", "high", [80, 90, 100, 110]),
+    ("Fischer", "RC4 Podium", 95.0, "LV", "low", [110, 120, 130, 140]),
+    ("Fischer", "Ranger MV", 99.0, "MV", "normal", [100, 110, 120, 130]),
+]
+# 2. 여성용 10대 브랜드 라인업 (50개 시리즈 × 4개 플렉스 = 정확히 200개)
+FEMALE_CATALOG = [
+    ("Atomic", "Hawx Ultra W", 98.0, "LV", "low", [75, 85, 95, 115]),
+    ("Atomic", "Hawx Prime W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Atomic", "Hawx Magna W", 102.0, "HV", "high", [65, 75, 85, 95]),
+    ("Atomic", "Redster CS W", 96.0, "LV", "low", [90, 100, 110, 120]),
+    ("Atomic", "Hawx Prime XTD W", 100.0, "MV", "normal", [85, 95, 105, 115]),
+
+    ("Salomon", "S/Pro Alpha W", 98.0, "LV", "low", [80, 90, 100, 110]),
+    ("Salomon", "S/Pro Supra W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Salomon", "S/Pro HV W", 102.0, "HV", "high", [70, 80, 90, 100]),
+    ("Salomon", "Select HV W", 102.0, "HV", "high", [60, 70, 80, 90]),
+    ("Salomon", "S/Max W", 98.0, "LV", "normal", [80, 90, 100, 110]),
+
+    ("Tecnica", "Mach1 LV W", 98.0, "LV", "normal", [85, 95, 105, 115]),
+    ("Tecnica", "Mach1 MV W", 100.0, "MV", "normal", [85, 95, 105, 115]),
+    ("Tecnica", "Mach1 HV W", 103.0, "HV", "high", [75, 85, 95, 105]),
+    ("Tecnica", "Mach Sport MV W", 100.0, "MV", "normal", [65, 75, 85, 95]),
+    ("Tecnica", "Mach Sport HV W", 103.0, "HV", "high", [60, 70, 80, 90]),
+
+    ("Lange", "Shadow LV W", 97.0, "LV", "low", [85, 95, 105, 115]),
+    ("Lange", "Shadow MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Lange", "LX HV W", 102.0, "HV", "high", [70, 80, 90, 100]),
+    ("Lange", "RS SC LV W", 97.0, "LV", "low", [90, 100, 110, 120]),
+    ("Lange", "Concept HV W", 103.0, "HV", "high", [65, 75, 85, 95]),
+
+    ("Nordica", "Promachine W", 98.0, "LV", "normal", [85, 95, 105, 115]),
+    ("Nordica", "Speedmachine 3 W", 100.0, "MV", "high", [75, 85, 95, 105]),
+    ("Nordica", "Sportmachine 3 W", 102.0, "HV", "high", [65, 75, 85, 95]),
+    ("Nordica", "HF W", 102.0, "HV", "high", [65, 75, 85, 95]),
+    ("Nordica", "Cruise W", 104.0, "HV", "high", [60, 70, 80, 90]),
+
+    ("Head", "Formula LV W", 98.0, "LV", "normal", [85, 95, 105, 115]),
+    ("Head", "Formula MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Head", "Edge LYT HV W", 102.0, "HV", "high", [65, 75, 85, 95]),
+    ("Head", "Raptor WCR W", 96.0, "LV", "low", [90, 100, 110, 120]),
+    ("Head", "Kaliber MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+
+    ("Rossignol", "Hi-Speed Pro LV W", 98.0, "LV", "normal", [80, 90, 100, 110]),
+    ("Rossignol", "Hi-Speed Pro MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Rossignol", "Pure Pro HV W", 102.0, "HV", "high", [70, 80, 90, 100]),
+    ("Rossignol", "Vizion 4B W", 100.0, "MV", "high", [75, 85, 95, 105]),
+    ("Rossignol", "Pure Comfort W", 104.0, "HV", "high", [60, 70, 80, 90]),
+
+    ("Dalbello", "DRS W", 97.0, "LV", "low", [85, 95, 105, 115]),
+    ("Dalbello", "Veloce W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Dalbello", "Veloce Max W", 104.0, "HV", "high", [65, 75, 85, 95]),
+    ("Dalbello", "Panterra W", 101.0, "MV", "high", [75, 85, 95, 105]),
+    ("Dalbello", "Aspire W", 103.0, "HV", "high", [60, 70, 80, 90]),
+
+    ("K2", "Anthem 98 LV W", 98.0, "LV", "normal", [85, 95, 105, 115]),
+    ("K2", "Anthem 100 MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("K2", "BFC HV W", 103.0, "HV", "high", [65, 75, 85, 95]),
+    ("K2", "Mindbender W", 99.0, "MV", "normal", [85, 95, 105, 115]),
+    ("K2", "Revolve W", 99.0, "MV", "normal", [70, 80, 90, 100]),
+
+    ("Fischer", "RC4 The Curv LV W", 97.0, "LV", "low", [85, 95, 105, 115]),
+    ("Fischer", "RC4 The Curv MV W", 100.0, "MV", "normal", [75, 85, 95, 105]),
+    ("Fischer", "RC One HV W", 102.0, "HV", "high", [65, 75, 85, 95]),
+    ("Fischer", "My Ranger W", 103.0, "HV", "high", [60, 70, 80, 90]),
+    ("Fischer", "Ranger MV W", 99.0, "MV", "normal", [85, 95, 105, 115]),
+]
+
+
+def build_list(catalog, gender: str):
+    result = []
+    for brand, series, last_val, vol, instep, flex_list in catalog:
+        for flex in flex_list:
+            result.append({
+                "brand": brand,
+                "model": f"{series} {flex}",
+                "gender": gender,
+                "last_265": last_val,
+                "volume": vol,
+                "flex": flex,
+                "instep": instep,
+            })
+    return result
+
+
+def generate_400_boots():
+    male_boots = build_list(MALE_CATALOG, "male")
+    female_boots = build_list(FEMALE_CATALOG, "female")
+
+    assert len(male_boots) == 200, f"남성용 개수 오류: {len(male_boots)}"
+    assert len(female_boots) == 200, f"여성용 개수 오류: {len(female_boots)}"
+
+    final_db = male_boots + female_boots
+    out_path = Path(__file__).resolve().parent / "data" / "boots_db.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(final_db, f, ensure_ascii=False, indent=2)
+
+    print(f"✅ 생성 완료: 남성 {len(male_boots)}개 + 여성 {len(female_boots)}개 = 총 {len(final_db)}개")
+
+
+if __name__ == "__main__":
+    generate_400_boots()
+
+=== .\requirements.txt ===
+fastapi
+uvicorn
+pydantic
+
+=== .\.pytest_cache\README.md ===
+# pytest cache directory #
+
+This directory contains data from the pytest's cache plugin,
+which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
+
+**Do not** commit this to version control.
+
+See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
+
+=== .\app\main.py ===
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Optional
+import urllib.parse
+import urllib.request
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from app.matching import recommender
+from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
+
+app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
+
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+BRAND_KO_TO_EN = {
+    "아토믹": "ATOMIC",
+    "헤드": "HEAD",
+    "노르디카": "NORDICA",
+    "랑게": "LANGE",
+    "테크니카": "TECNICA",
+    "로시뇰": "ROSSIGNOL",
+    "달벨로": "DALBELLO",
+    "피셔": "FISCHER",
+    "케이투": "K2",
+    "렉삼": "REXXAM",
+    "스카르파": "SCARPA",
+}
+
+
+class RecommendRequest(BaseModel):
+    gender: str = Field(..., description="성별 (male / female)")
+    foot_length_mm: float = Field(..., ge=180.0, le=330.0)
+    forefoot_width_mm: Optional[float] = Field(None, ge=70.0, le=130.0)
+    instep_height_mm: Optional[float] = Field(None, ge=40.0, le=95.0)
+    preferred_flex: Optional[int] = Field(None, ge=60, le=140)
+    skill_level: str = Field(...)
+    weight_kg: float = Field(..., ge=30.0, le=180.0)
+
+
+def _fetch_text(url: str) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "ko-KR,ko;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def _check_single_market(market: str, query_text: str) -> bool:
+    q = urllib.parse.quote(query_text)
+    if market == "gmarket":
+        host = ".".join(["www", "gmarket", "co", "kr"])
+        path = "/".join(["", "n", "search"])
+        url = f"https://{host}{path}?keyword={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "box__no-result" not in html and "검색결과가 없습니다" not in html
+
+    if market == "auction":
+        host = ".".join(["browse", "auction", "co", "kr"])
+        path = "/".join(["", "search"])
+        url = f"https://{host}{path}?keyword={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "component--no_result" not in html and "검색결과가 없습니다" not in html
+
+    if market == "emart":
+        host = ".".join(["emart", "ssg", "com"])
+        path = "/".join(["", "search.ssg"])
+        url = f"https://{host}{path}?target=all&query={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "csrch_none" not in html and "검색결과가 없습니다" not in html
+
+    if market == "coupang":
+        host = ".".join(["www", "coupang", "com"])
+        path = "/".join(["", "np", "search"])
+        url = f"https://{host}{path}?q={q}"
+        html = _fetch_text(url)
+        if not html:
+            return True
+        return "no-result" not in html and "검색결과가 없습니다" not in html
+
+    return True
+
+
+def _to_english_keyword(keyword: str) -> str:
+    result = keyword
+    for ko, en in BRAND_KO_TO_EN.items():
+        if ko in result:
+            result = result.replace(ko, en)
+    return result
+
+
+@app.get("/")
+def serve_index():
+    return FileResponse(str(STATIC_DIR / "index.html"))
+
+
+@app.get("/api/stock")
+def check_market_stock(keyword: str):
+    markets = ["gmarket", "auction", "emart", "coupang"]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {m: pool.submit(_check_single_market, m, keyword) for m in markets}
+        available = [m for m in markets if futures[m].result()]
+
+    if not available:
+        en_kw = _to_english_keyword(keyword)
+        if en_kw != keyword:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                futures = {m: pool.submit(_check_single_market, m, en_kw) for m in markets}
+                available = [m for m in markets if futures[m].result()]
+
+    if not available:
+        available = ["gmarket", "auction", "emart", "coupang"]
+
+    return {"keyword": keyword, "markets": available}
+
+
+@app.post("/api/v1/recommend")
+def api_recommend(req: RecommendRequest):
+    if req.gender not in ("male", "female"):
+        raise HTTPException(status_code=400, detail="성별을 선택해 주세요.")
+
+    anatomy_summary = analyze_foot_anatomy(
+        foot_length_mm=req.foot_length_mm,
+        gender=req.gender,
+        forefoot_width_mm=req.forefoot_width_mm,
+        instep_height_mm=req.instep_height_mm,
+        skill_level=req.skill_level,
+    )
+
+    rec_func = getattr(recommender, "recommend_boots", None) or getattr(recommender, "recommend", None)
+    recommendations = (
+        rec_func(
+            anatomy=anatomy_summary,
+            skill_level=req.skill_level,
+            weight_kg=req.weight_kg,
+            preferred_flex=req.preferred_flex,
+        )
+        if callable(rec_func)
+        else []
+    )
+
+    return {
+        "anatomy_summary": anatomy_summary,
+        "top_recommendations": recommendations,
+    }
+
+
+@app.get("/static/logo.jpg")
+async def get_logo():
+    return FileResponse(str(STATIC_DIR / "logo.jpg"))
+
+=== .\app\run.py ===
+import uvicorn
+import qrcode
+from pycloudflared import try_cloudflare
+
+
+def print_terminal_qr(url: str) -> None:
+    """주어진 URL을 터미널 콘솔에 스캔 가능한 텍스트 QR코드로 출력합니다."""
+    qr = qrcode.QRCode(border=2)
+    qr.add_data(url)
+    qr.make(fit=True)
+    # invert=True 옵션을 주면 어두운 터미널 배경에서도 스마트폰 카메라가 잘 인식합니다
+    qr.print_ascii(invert=True)
+
+
+if __name__ == "__main__":
+    PORT = 8000
+
+    # 1. 외부 접속 터널 URL 생성
+    tunnel_info = try_cloudflare(port=PORT)
+    mobile_url = tunnel_info.tunnel
+
+    print("\n" + "=" * 60)
+    print("🚀 FIND_YOUR_SKIBOOTS 서버가 시작되었습니다!")
+    print(f"💻 내 PC 접속 주소   : http://127.0.0.1:{PORT}")
+    print(f"📱 스마트폰 접속 주소: {mobile_url}")
+    print("📷 아래 QR코드를 스마트폰 카메라로 스캔하세요:")
+    print("=" * 60)
+
+    # 2. 터미널에 QR코드 출력
+    print_terminal_qr(mobile_url)
+    print("=" * 60 + "\n")
+
+    # 3. FastAPI 서버 실행
+    uvicorn.run("app.main:app", host="0.0.0.0", port=PORT, reload=False)
+
+=== .\app\_init_.py ===
+
+=== .\app\matching\recommender.py ===
+import json
+from pathlib import Path
+from typing import Dict, Any, List, Optional
+
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+
+
+def load_boots_database() -> List[Dict[str, Any]]:
+    if not BOOTS_DB_PATH.exists():
+        raise FileNotFoundError(f"부츠 데이터 파일이 없습니다: {BOOTS_DB_PATH}")
+    with open(BOOTS_DB_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def normalize_user_anatomy(
+    anatomy: Dict[str, Any],
+    user_tier: str = "beginner",
+) -> Dict[str, Any]:
+    """초급·중급·고급 3가지 분류 모두 몬도포인트 기준으로 발 치수를 정밀 보정합니다."""
+    gender = anatomy.get("gender", "male")
+    default_mondo = 240 if gender == "female" else 265
+
+    # 1. 몬도포인트 및 실제 발 길이(mm) 확정 (운동화 사이즈만 있는 경우 -10mm 보정)
+    mondo = anatomy.get("recommended_mondopoint") or anatomy.get("mondopoint")
+    if not mondo and anatomy.get("shoe_size_mm"):
+        mondo = int(anatomy["shoe_size_mm"]) - 10
+    mondo = int(mondo or default_mondo)
+
+    foot_len = float(anatomy.get("measured_length_mm") or mondo)
+
+    # 2. 발볼(Last) 265mm 기준 정밀 환산 (몬도포인트 비례 보정)
+    raw_width = anatomy.get("measured_width_mm")
+    selected_last = anatomy.get("selected_last") or anatomy.get("equivalent_last_265")
+
+    if raw_width:
+        # 발 길이가 265mm에서 10mm 변할 때마다 실제 발볼 폭 약 2mm 비례 보정
+        eq_last = float(raw_width) - ((foot_len - 265.0) * 0.2)
+    elif selected_last:
+        eq_last = float(selected_last)
+    else:
+        # 초급(자동 추천) 기본값: 한국인 표준 와이드 핏
+        eq_last = 101.5 if gender == "female" else 102.0
+
+    # 초급 유형은 장시간 착화 피로도를 줄이기 위해 여유 볼륨(+0.5mm) 반영
+    if user_tier in ("beginner", "quick") and not selected_last:
+        eq_last += 0.5
+
+    eq_last = round(max(95.0, min(106.0, eq_last)), 1)
+
+    # 3. 발등 높이(Instep) 추정 및 분류 (몬도포인트 대비 약 24.5% 비율 기준)
+    instep_class = anatomy.get("instep_class") or "보통"
+    instep_mm = anatomy.get("instep_height_mm")
+    if not instep_mm:
+        base_ratio = 0.242 if gender == "female" else 0.248
+        offset = 3.5 if "높음" in instep_class else (-3.5 if "낮음" in instep_class else 0.0)
+        instep_mm = round((foot_len * base_ratio) + offset, 1)
+
+    return {
+        "gender": gender,
+        "recommended_mondopoint": mondo,
+        "measured_length_mm": foot_len,
+        "equivalent_last_265": eq_last,
+        "instep_class": instep_class,
+        "instep_height_mm": instep_mm,
+    }
+
+
+def calculate_target_flex(
+    skill: str,
+    gender: str,
+    weight_kg: float,
+    foot_length_mm: float,
+) -> float:
+    """고객 분류(실력) + 성별 + 체중 + 몬도포인트(지렛대 효과)를 반영한 목표 플렉스 계산."""
+    # 웹 UI의 3단계 분류(beginner/intermediate/advanced)와 5단계 세부 분류 모두 호환
+    male_base = {
+        "quick": 82.0,
+        "beginner": 82.0,
+        "novice": 92.0,
+        "intermediate": 102.0,
+        "advanced": 118.0,
+        "custom": 118.0,
+        "expert": 130.0,
+    }
+    female_base = {
+        "quick": 68.0,
+        "beginner": 68.0,
+        "novice": 76.0,
+        "intermediate": 86.0,
+        "advanced": 98.0,
+        "custom": 98.0,
+        "expert": 115.0,
+    }
+
+    if gender == "female":
+        base = female_base.get(skill, 86.0)
+        weight_adj = (weight_kg - 56.0) * 0.45
+        leverage_adj = (foot_length_mm - 240.0) * 0.15
+        return round(max(60.0, min(125.0, base + weight_adj + leverage_adj)), 1)
+
+    base = male_base.get(skill, 102.0)
+    weight_adj = (weight_kg - 72.0) * 0.45
+    leverage_adj = (foot_length_mm - 265.0) * 0.15
+    return round(max(70.0, min(140.0, base + weight_adj + leverage_adj)), 1)
+def recommend_boots(
+    anatomy: Dict[str, Any],
+    skill_level: str,
+    weight_kg: float,
+    preferred_flex: Optional[int] = None,
+) -> List[Dict[str, Any]]:
+    """5가지 피팅 포인트를 계산하여 TOP 5 부츠와 알기 쉬운 상세 사유를 반환합니다."""
+    all_boots = load_boots_database()
+    norm = normalize_user_anatomy(anatomy, user_tier=skill_level)
+
+    gender = norm["gender"]
+    gender_boots = [b for b in all_boots if b.get("gender") == gender]
+
+    target_last = norm["equivalent_last_265"]
+    foot_len = norm["measured_length_mm"]
+    user_instep = norm["instep_class"]
+    instep_mm = norm["instep_height_mm"]
+
+    if preferred_flex is not None:
+        target_flex = float(preferred_flex)
+        flex_label = f"직접 선택하신 희망 강도(Flex {int(target_flex)})"
+    else:
+        target_flex = calculate_target_flex(skill_level, gender, weight_kg, foot_len)
+        flex_label = f"체중({weight_kg}kg)·실력·발 길이에 맞춘 권장 강도(Flex {target_flex})"
+
+    scored_list: List[Dict[str, Any]] = []
+    for boot in gender_boots:
+        boot_last = float(boot["last_265"])
+        boot_flex = int(boot["flex"])
+        boot_vol = boot["volume"]
+        boot_instep = boot.get("instep", "normal")
+
+        # 1. 발볼 너비 맞춤도 (35점 만점)
+        last_diff = abs(boot_last - target_last)
+        s_last = max(0.0, 35.0 - (last_diff * 7.5))
+        r_last = {
+            "title": f"발볼 너비 맞춤도 ({round(s_last, 1)}/35점)",
+            "detail": (
+                f"몬도 {norm['recommended_mondopoint']}mm 기준 환산 발볼({target_last}mm)과 "
+                f"부츠 내부 폭({boot_last}mm, {boot_vol})의 차이가 {round(last_diff, 1)}mm로 "
+                f"발 저림이나 헛돌기를 최소화합니다."
+            ),
+        }
+
+        # 2. 부츠 강도(플렉스) 밸런스 (25점 만점)
+        flex_diff = abs(boot_flex - target_flex)
+        s_flex = max(0.0, 25.0 - (flex_diff * 1.1))
+        r_flex = {
+            "title": f"부츠 단단함(플렉스) 밸런스 ({round(s_flex, 1)}/25점)",
+            "detail": (
+                f"{flex_label}와 이 부츠 강도(Flex {boot_flex})가 조화를 이루어 "
+                f"무릎을 굽혀 턴할 때 힘을 안정적으로 전달합니다."
+            ),
+        }
+
+        # 3. 발등 눌림 방지 (15점 만점)
+        is_exact_instep = (
+            ("높음" in user_instep and boot_instep == "high")
+            or ("낮음" in user_instep and boot_instep == "low")
+            or ("보통" in user_instep and boot_instep == "normal")
+        )
+        is_opposite_instep = (
+            ("높음" in user_instep and boot_instep == "low")
+            or ("낮음" in user_instep and boot_instep == "high")
+        )
+
+        if is_exact_instep:
+            s_instep = 15.0
+            instep_desc = (
+                f"발등 높이({instep_mm}mm, {user_instep})에 맞춰 설계된 모델이라 "
+                f"버클을 채워도 발등 압박이나 저림을 줄여줍니다."
+            )
+        elif is_opposite_instep:
+            s_instep = 5.0
+            instep_desc = (
+                f"발등({user_instep})과 부츠 발등 공간에 차이가 있어 "
+                f"이너부츠 패드나 버클 강도 조절을 권장합니다."
+            )
+        else:
+            s_instep = 11.5
+            instep_desc = (
+                f"발등({user_instep})을 무리 없이 감싸주는 표준 높이 설계라 "
+                f"일상 라이딩에서 답답함 없이 신으실 수 있습니다."
+            )
+        r_instep = {
+            "title": f"발등 압박감 및 여유 공간 ({round(s_instep, 1)}/15점)",
+            "detail": instep_desc,
+        }
+
+        # 4. 뒤꿈치 고정 및 발목 안정감 (15점 만점)
+        if skill_level in ("advanced", "custom", "expert"):
+            s_heel = 15.0 if boot_vol == "LV" else (13.0 if boot_vol == "MV" else 10.0)
+            heel_desc = (
+                f"강한 카빙 턴에서도 뒤꿈치가 들리지 않도록 "
+                f"{boot_vol} 쉘이 발목과 뒤꿈치를 단단히 고정합니다."
+            )
+        elif skill_level == "intermediate":
+            s_heel = 14.5 if boot_vol == "MV" else 12.5
+            heel_desc = (
+                f"중급 슬로프 연속 턴에서 발목 피로를 줄이면서 "
+                f"뒤꿈치를 안정적으로 받쳐주는 {boot_vol} 구조입니다."
+            )
+        else:
+            s_heel = 14.5 if boot_vol in ("MV", "HV") else 11.0
+            heel_desc = (
+                f"입문·초급 단계에서도 발목이 뻐근하지 않도록 "
+                f"부드럽게 감싸주는 {boot_vol} 핏 설계입니다."
+            )
+        r_heel = {
+            "title": f"뒤꿈치 고정 및 발목 안정감 ({round(s_heel, 1)}/15점)",
+            "detail": heel_desc,
+        }
+
+        # 5. 열성형(발 맞춤) 여유도 (10점 만점)
+        s_energy = 9.5 if last_diff <= 1.5 and flex_diff <= 10 else 7.8
+        r_energy = {
+            "title": f"추후 발 맞춤(열성형) 여유도 ({round(s_energy, 1)}/10점)",
+            "detail": (
+                f"기본 핏이 잘 맞아 그대로 신으셔도 좋으며, 필요시 "
+                f"{boot['brand']} 전용 열성형으로 미세 피팅하기 좋은 모델입니다."
+            ),
+        }
+
+        raw_total = s_last + s_flex + s_instep + s_heel + s_energy
+        total_score = round(min(99.5, max(60.0, raw_total)), 1)
+
+        scored_list.append({
+            "brand": boot["brand"],
+            "model": boot["model"],
+            "recommended_size_mm": norm["recommended_mondopoint"],
+            "calculated_last_mm": target_last,
+            "calculated_instep": user_instep,
+            "target_flex": target_flex,
+            "match_rate_percent": total_score,
+            "spec_summary": f"발볼 {boot_last}mm ({boot_vol}) | 강도 Flex {boot_flex}",
+            "match_reasons": [r_last, r_flex, r_instep, r_heel, r_energy],
+        })
+
+    scored_list.sort(key=lambda x: x["match_rate_percent"], reverse=True)
+    return scored_list[:5]
+
+=== .\app\matching\_init_.py ===
+
+=== .\app\reconstruction\anatomical_analyzer.py ===
+from typing import Dict, Any, Optional
+
+
+def estimate_missing_dimensions(
+    foot_length_mm: float,
+    gender: str = "male",
+    forefoot_width_mm: Optional[float] = None,
+    instep_height_mm: Optional[float] = None,
+) -> Dict[str, Any]:
+    """
+    발볼/발등이 비어 있을 때 성별 및 발 길이를 기준으로 자동 추정합니다.
+    - 남성 평균 비율: 발볼 38.5%, 발등 23.8%
+    - 여성 평균 비율: 발볼 37.3%, 발등 22.8%
+    """
+    is_width_estimated = False
+    is_instep_estimated = False
+
+    width_ratio = 0.373 if gender == "female" else 0.385
+    instep_ratio = 0.228 if gender == "female" else 0.238
+
+    if forefoot_width_mm is None or forefoot_width_mm <= 0:
+        forefoot_width_mm = round(foot_length_mm * width_ratio, 1)
+        is_width_estimated = True
+
+    if instep_height_mm is None or instep_height_mm <= 0:
+        instep_height_mm = round(foot_length_mm * instep_ratio, 1)
+        is_instep_estimated = True
+
+    return {
+        "foot_length_mm": round(foot_length_mm, 1),
+        "forefoot_width_mm": round(forefoot_width_mm, 1),
+        "instep_height_mm": round(instep_height_mm, 1),
+        "is_width_estimated": is_width_estimated,
+        "is_instep_estimated": is_instep_estimated,
+    }
+
+
+def analyze_foot_anatomy(
+    foot_length_mm: float,
+    gender: str,
+    forefoot_width_mm: Optional[float],
+    instep_height_mm: Optional[float],
+    skill_level: str,
+) -> Dict[str, Any]:
+    """확정된 치수를 265mm 기준 라스트, 몬도포인트, 볼륨 등급으로 변환합니다."""
+    dims = estimate_missing_dimensions(foot_length_mm, gender, forefoot_width_mm, instep_height_mm)
+    length_mm = dims["foot_length_mm"]
+    width_mm = dims["forefoot_width_mm"]
+    instep_mm = dims["instep_height_mm"]
+
+    # 5단계 실력별 권장 몬도포인트 사이즈 계산
+    # - beginner(입문), novice(초급): 여유 핏
+    # - intermediate(중급): 정사이즈
+    # - advanced(상급), expert(최상급/레이싱): 타이트 퍼포먼스 핏
+    base_mondo = round(length_mm / 5.0) * 5
+    if skill_level in ("beginner", "novice") and (length_mm - base_mondo) > 1.0:
+        rec_mondo = base_mondo + 5
+    elif skill_level in ("advanced", "expert") and (base_mondo - length_mm) > 1.5:
+        rec_mondo = base_mondo - 5
+    else:
+        rec_mondo = base_mondo
+
+    # 265mm 기준 환산 라스트 계산
+    size_diff_steps = (rec_mondo - 265.0) / 5.0
+    eq_last_265 = round(width_mm - (size_diff_steps * 1.2), 1)
+
+    if eq_last_265 <= 98.5:
+        vol_class = "LV (Low Volume / 좁은 발볼)"
+    elif eq_last_265 <= 101.5:
+        vol_class = "MV (Medium Volume / 보통 발볼)"
+    else:
+        vol_class = "HV (High Volume / 넓은 발볼)"
+
+    instep_ratio = instep_mm / max(length_mm, 1.0)
+    if instep_ratio > 0.244:
+        instep_class = "높음 (High)"
+    elif instep_ratio < 0.220:
+        instep_class = "낮음 (Low)"
+    else:
+        instep_class = "보통 (Normal)"
+
+    return {
+        "gender": gender,
+        "measured_length_mm": length_mm,
+        "recommended_mondopoint": int(rec_mondo),
+        "forefoot_width_mm": width_mm,
+        "is_width_estimated": dims["is_width_estimated"],
+        "equivalent_last_265": eq_last_265,
+        "volume_class": vol_class,
+        "instep_height_mm": instep_mm,
+        "is_instep_estimated": dims["is_instep_estimated"],
+        "instep_class": instep_class,
+    }
+
+=== .\app\reconstruction\_init_.py ===
+
+=== .\app\static\index.html ===
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script async src="https://googlesyndication.com"
+     crossorigin="anonymous"></script>
+  <meta name="referrer" content="no-referrer" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIND_YOUR_SKIBOOTS | 실패 없는 내 스키 부츠 10초 찾기</title>
+  <style>
+    :root {
+      --navy-bg: #0b132b;
+      --navy-card: #1c2541;
+      --ice-blue: #5bc0be;
+      --gmarket-green: #00c471;
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --border: #2e3b5e;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    }
+    body {
+      background: var(--navy-bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    .brand-box {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--ice-blue);
+      box-shadow: 0 4px 12px rgba(91, 192, 190, 0.25);
+    }
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--ice-blue);
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    header p { font-size: 0.92rem; color: var(--text-sub); }
+    .level-grid { display: grid; gap: 14px; margin-top: 20px; }
+    .level-btn {
+      background: var(--navy-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .level-btn:hover {
+      border-color: var(--ice-blue);
+      transform: translateY(-2px);
+      background: #232e52;
+    }
+    .level-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(91, 192, 190, 0.18);
+      color: var(--ice-blue);
+    }
+    .level-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; }
+    .level-desc { font-size: 0.88rem; color: var(--text-sub); }
+    .card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-btn:hover { color: var(--ice-blue); }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
+    .req { color: #ff6b6b; margin-left: 2px; }
+    .opt-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-box input { display: none; }
+    .radio-box span {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--navy-bg);
+      color: var(--text-sub);
+    }
+    .radio-box input:checked + span {
+      border-color: var(--ice-blue);
+      background: rgba(91, 192, 190, 0.2);
+      color: #ffffff;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--navy-bg);
+      color: #ffffff;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--ice-blue);
+    }
+    .helper-text { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
+    .auto-summary {
+      background: var(--navy-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 18px 0;
+      font-size: 0.88rem;
+    }
+    .auto-summary strong { color: var(--ice-blue); }
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .auto-item {
+      background: var(--navy-card);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--ice-blue);
+      color: #0b132b;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+    .result-banner {
+      background: rgba(91, 192, 190, 0.14);
+      border-left: 4px solid var(--ice-blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .boot-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: var(--navy-card);
+    }
+    .boot-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-rocket { background: rgba(91, 192, 190, 0.2); color: var(--ice-blue); }
+    .badge-spec { background: var(--navy-bg); color: var(--text-sub); }
+    .boot-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .boot-tip {
+      font-size: 0.84rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .shop-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      background: var(--gmarket-green);
+      color: #06281e;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      transition: opacity 0.2s;
+    }
+    .shop-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .shop-btn-grid .shop-btn {
+      margin-top: 0;
+      padding: 11px 8px;
+      font-size: 0.86rem;
+    }
+    .btn-gmarket { background: #00c471; color: #06281e; }
+    .btn-auction { background: #ff3b30; color: #ffffff; }
+    .btn-emart   { background: #facc15; color: #1e293b; }
+    .btn-coupang { background: #3b82f6; color: #ffffff; }
+
+    .bundle-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--navy-bg);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .shop-btn:hover { opacity: 0.9; }
+    .more-btn {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1.5px solid var(--ice-blue);
+      color: var(--ice-blue);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .more-btn:hover { background: rgba(91, 192, 190, 0.12); }
+    .bundle-box {
+      background: var(--navy-card);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .bundle-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+    .bundle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy-bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .bundle-info h4 { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .bundle-info p { font-size: 0.8rem; color: var(--text-sub); }
+    .bundle-link {
+      white-space: nowrap;
+      background: var(--gmarket-green);
+      color: #06281e;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-box">
+        <div class="brand-name">FIND_YOUR_SKIBOOTS</div>
+        <img src="/static/logo.jpg" alt="FIND_YOUR_SKIBOOTS 로고" class="brand-logo" />
+      </div>
+      <h1>실패 없는 내 스키 부츠 10초 찾기</h1>
+      <p>
+        발 사이즈 관련 수치 입력시 내 발에 맞는 스키 부츠를 추천&구매 링크까지 알려드립니다.
+      </p>
+    </header>
+
+    <section id="step-select">
+      <div class="level-grid">
+        <button class="level-btn" onclick="selectLevel('beginner')">
+          <span class="level-badge">초급 · 빠른 자동 추천</span>
+          <span class="level-title">⚡ 이번 주 스키장 출발!</span>
+          <span class="level-desc">
+            평소 운동화 사이즈만 넣으면 바로 구매 가능한
+            편한 입문용 부츠를 3초 만에 추천합니다.
+          </span>
+        </button>
+
+        <button class="level-btn" onclick="selectLevel('intermediate')">
+          <span class="level-badge">중급 · 가성비 마이부츠</span>
+          <span class="level-title">🏂 렌탈 부츠 졸업!</span>
+          <span class="level-desc">
+            운동화 기준으로 자동 계산되며, 원하는 치수(몬도·발볼)가
+            있다면 직접 수정할 수 있습니다.
+          </span>
+        </button>
+
+        <button class="level-btn" onclick="selectLevel('advanced')">
+          <span class="level-badge">고급 · 정밀 스펙 커스텀</span>
+          <span class="level-title">⛷️ 실력 업그레이드!</span>
+          <span class="level-desc">
+            자동 계산된 기본값을 바탕으로 몬도·라스트·발등·플렉스를
+            직접 세밀하게 조정합니다.
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section id="step-form" class="card hidden">
+      <div class="top-bar">
+        <span id="form-mode-label" style="font-weight: 800; color: var(--ice-blue)"></span>
+        <button class="back-btn" onclick="goBack()">← 유형 다시 선택</button>
+      </div>
+
+      <form id="boot-form" onsubmit="handleRecommend(event)">
+        <div class="form-group">
+          <label>성별 <span class="req">*</span></label>
+          <div class="radio-row">
+            <label class="radio-box">
+              <input type="radio" name="gender" value="male" checked onchange="recalculateSpecs()" />
+              <span>남성</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="gender" value="female" onchange="recalculateSpecs()" />
+              <span>여성</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="weight">체중 (kg) <span class="req">*</span></label>
+          <input type="number" id="weight" min="35" max="150" placeholder="예: 72" required oninput="recalculateSpecs()" />
+          <p class="helper-text">체중에 따라 부츠 강도(플렉스)가 자동 계산됩니다.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="shoeSize">평소 신는 운동화 사이즈 (mm) <span id="shoe-req" class="req">*</span></label>
+          <select id="shoeSize" onchange="recalculateSpecs()">
+            <option value="225">225 mm</option>
+            <option value="230">230 mm</option>
+            <option value="235">235 mm</option>
+            <option value="240">240 mm</option>
+            <option value="245">245 mm</option>
+            <option value="250">250 mm</option>
+            <option value="255">255 mm</option>
+            <option value="260" selected>260 mm</option>
+            <option value="265">265 mm</option>
+            <option value="270">270 mm</option>
+            <option value="275">275 mm</option>
+            <option value="280">280 mm</option>
+            <option value="285">285 mm</option>
+            <option value="290">290 mm</option>
+          </select>
+        </div>
+
+        <div id="custom-fields" class="hidden">
+          <div class="form-group" id="field-mondo">
+            <label for="mondo">몬도포인트 (부츠 정사이즈) <span class="opt-tag">직접수정 가능</span></label>
+            <select id="mondo" onchange="recalculateFromMondo()">
+              <option value="215">215</option>
+              <option value="220">220</option>
+              <option value="225">225</option>
+              <option value="230">230</option>
+              <option value="235">235</option>
+              <option value="240">240</option>
+              <option value="245">245</option>
+              <option value="250" selected>250</option>
+              <option value="255">255</option>
+              <option value="260">260</option>
+              <option value="265">265</option>
+              <option value="270">270</option>
+              <option value="275">275</option>
+              <option value="280">280</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="field-last">
+            <label for="last">발볼 너비 (Last) <span class="opt-tag">직접선택 가능</span></label>
+            <select id="last" onchange="syncSummaryText()">
+              <option value="98">98mm 이하 (칼발 / 타이트한 핏)</option>
+              <option value="100">100mm (표준 / 미디엄 핏)</option>
+              <option value="102" selected>102mm 이상 (발볼 넓음 / 편한 핏)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="field-instep">
+            <label for="instep">발등 높이 <span class="opt-tag">고급 전용 선택</span></label>
+            <select id="instep" onchange="syncSummaryText()">
+              <option value="low">낮음</option>
+              <option value="normal" selected>보통</option>
+              <option value="high">높음</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="field-flex">
+            <label for="flex">부츠 강도 (Flex) <span class="opt-tag">고급 전용 선택</span></label>
+            <select id="flex" onchange="syncSummaryText()">
+              <option value="80">80 ~ 85 (입문)</option>
+              <option value="90">90 ~ 95 (초중급)</option>
+              <option value="100" selected>100 ~ 105 (중급)</option>
+              <option value="110">110 ~ 115 (중상급)</option>
+              <option value="120">120 이상 (상급)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auto-summary">
+          <div>🤖 <strong>자동 분석된 내 부츠 스펙</strong></div>
+          <div class="auto-grid">
+            <div class="auto-item">추천 몬도: <strong id="disp-mondo">250 mm</strong></div>
+            <div class="auto-item">추천 발볼: <strong id="disp-last">102 mm</strong></div>
+            <div class="auto-item">발등 높이: <strong id="disp-instep">보통</strong></div>
+            <div class="auto-item">추천 플렉스: <strong id="disp-flex">Flex 90</strong></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">내 발에 맞는 부츠와 구매 링크보기 👉</button>
+      </form>
+    </section>
+
+    <section id="step-result" class="hidden">
+      <div class="top-bar">
+        <span style="font-weight: 800; color: var(--ice-blue)">🎯 맞춤 스키 부츠 추천 결과</span>
+        <button class="back-btn" onclick="editInputs()">← 치수 다시 입력</button>
+      </div>
+
+      <div id="result-banner" class="result-banner"></div>
+      <div id="boot-list"></div>
+      <button id="more-boots-btn" class="more-btn hidden" onclick="showMoreBoots()">
+        추천 부츠 모델 더보기 (+5개) ▾
+      </button>
+
+      <div class="bundle-box">
+        <div class="bundle-title">💡 첫 마이부츠 구매 시 90%가 함께 사는 필수템 & 관련 용품</div>
+        <div id="bundle-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      이 포스팅은 링크프라이스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </footer>
+  </div>
+  <script>
+    const LP_AFFILIATE_ID = "A100711742";
+
+    let currentLevel = "beginner";
+    let allMatchedBoots = [];
+    let visibleCount = 5;
+
+    let bootsDB = [
+      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "남성 입문 베스트" },
+      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 베스트" },
+      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "가성비 렌탈 졸업" },
+      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 추천" },
+      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 추천" },
+      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 추천" }
+    ];
+
+    Promise.any([
+      fetch("/static/boots.json").then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch("/boots.json").then((r) => (r.ok ? r.json() : Promise.reject()))
+    ])
+      .then((data) => {
+        const list = Array.isArray(data) ? data : (data.boots || data.items || []);
+        if (list.length > 0) {
+          bootsDB = list
+            .map((item) => ({
+              brand: item.brand || item.제조사 || "",
+              model: item.model || item.name || item.모델명 || "",
+              flex: Number(item.flex || item.플렉스 || 90),
+              last: Number(item.last || item.last_265 || item.발볼 || 102),
+              gender: String(item.gender || item.성별 || "unisex").toLowerCase(),
+              tag: item.tag || item.level || "스펙 검증 추천 모델"
+            }))
+            .filter((b) => {
+              const br = b.brand.toLowerCase();
+              return !br.includes("살로몬") && !br.includes("salomon") && Boolean(b.model);
+            });
+        }
+      })
+      .catch(() => {});
+
+    function makeMarketAffiliateUrl(market, keyword) {
+      const q = encodeURIComponent(keyword);
+
+      if (market === "coupang") {
+        const cpHost = ["www", "coupang", "com"].join(".");
+        const cpPath = ["", "np", "search"].join("/");
+        return "https://" + cpHost + cpPath + "?q=" + q;
+      }
+
+      const lpHost = ["click", "linkprice", "com"].join(".");
+      const lpPath = ["", "click.php"].join("/");
+      let targetUrl = "";
+      let lpMerchant = market;
+
+      if (market === "gmarket") {
+        const gmHost = ["www", "gmarket", "co", "kr"].join(".");
+        const gmPath = ["", "n", "search"].join("/");
+        targetUrl = "https://" + gmHost + gmPath + "?keyword=" + q + "&s=1";
+      } else if (market === "auction") {
+        const acHost = ["browse", "auction", "co", "kr"].join(".");
+        const acPath = ["", "search"].join("/");
+        targetUrl = "https://" + acHost + acPath + "?keyword=" + q + "&s=1";
+      } else if (market === "emart") {
+        lpMerchant = "emart";
+        const emHost = ["emart", "ssg", "com"].join(".");
+        const emPath = ["", "search.ssg"].join("/");
+        targetUrl = "https://" + emHost + emPath + "?target=all&query=" + q;
+      }
+
+      const lpParams = [
+        "m=" + lpMerchant,
+        "a=" + LP_AFFILIATE_ID,
+        "l=9999",
+        "l_cd1=3",
+        "l_cd2=0",
+        "tu=" + encodeURIComponent(targetUrl)
+      ].join("&");
+
+      return "https://" + lpHost + lpPath + "?" + lpParams;
+    }
+
+    function selectLevel(level) {
+      currentLevel = level;
+      document.getElementById("step-select").classList.add("hidden");
+      document.getElementById("step-form").classList.remove("hidden");
+
+      const labelMap = {
+        beginner: "⚡ 초급: 이번 주 스키장 출발!",
+        intermediate: "🏂 중급: 렌탈 부츠 졸업!",
+        advanced: "⛷️ 고급: 실력 업그레이드!"
+      };
+      document.getElementById("form-mode-label").textContent = labelMap[level];
+
+      const customFields = document.getElementById("custom-fields");
+      const fieldInstep = document.getElementById("field-instep");
+      const fieldFlex = document.getElementById("field-flex");
+      const shoeReq = document.getElementById("shoe-req");
+
+      if (level === "beginner") {
+        customFields.classList.add("hidden");
+        shoeReq.classList.remove("hidden");
+      } else if (level === "intermediate") {
+        customFields.classList.remove("hidden");
+        fieldInstep.classList.add("hidden");
+        fieldFlex.classList.add("hidden");
+        shoeReq.classList.remove("hidden");
+      } else {
+        customFields.classList.remove("hidden");
+        fieldInstep.classList.remove("hidden");
+        fieldFlex.classList.remove("hidden");
+        shoeReq.classList.add("hidden");
+      }
+      recalculateSpecs();
+    }
+
+    function goBack() {
+      document.getElementById("step-form").classList.add("hidden");
+      document.getElementById("step-result").classList.add("hidden");
+      document.getElementById("step-select").classList.remove("hidden");
+    }
+
+    function editInputs() {
+      document.getElementById("step-result").classList.add("hidden");
+      document.getElementById("step-form").classList.remove("hidden");
+    }
+
+    function recalculateSpecs() {
+      const shoeSize = parseInt(document.getElementById("shoeSize").value, 10) || 260;
+      const targetMondo = Math.max(215, Math.min(280, shoeSize - 10));
+      document.getElementById("mondo").value = String(targetMondo);
+      recalculateFromMondo();
+    }
+
+    function recalculateFromMondo() {
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const defaultWeight = gender === "female" ? 56 : 72;
+      const weight = parseFloat(document.getElementById("weight").value) || defaultWeight;
+      const mondo = parseInt(document.getElementById("mondo").value, 10) || 250;
+
+      const refMondo = gender === "female" ? 240 : 265;
+      const rawEstWidth = (gender === "female" ? 97.5 : 102.0) + (mondo - refMondo) * 0.22;
+      const eqLast265 = rawEstWidth - (mondo - 265) * 0.2;
+
+      let autoLast = "100";
+      if (currentLevel === "beginner") {
+        autoLast = mondo <= 230 ? "100" : "102";
+      } else if (currentLevel === "intermediate") {
+        autoLast = eqLast265 >= 101.2 ? "102" : eqLast265 <= 98.8 ? "98" : "100";
+      } else {
+        autoLast = eqLast265 >= 102.2 ? "102" : eqLast265 <= 99.5 ? "98" : "100";
+      }
+      document.getElementById("last").value = autoLast;
+
+      const expectedWeight = (mondo - 100) * (gender === "female" ? 0.4 : 0.45);
+      const volumeRatio = weight - expectedWeight;
+      let autoInstep = "normal";
+      if (volumeRatio >= 8) autoInstep = "high";
+      else if (volumeRatio <= -8) autoInstep = "low";
+      document.getElementById("instep").value = autoInstep;
+
+      const baseMap = gender === "female"
+        ? { beginner: 68, intermediate: 86, advanced: 98 }
+        : { beginner: 82, intermediate: 102, advanced: 118 };
+
+      const baseFlex = baseMap[currentLevel] || 90;
+      const weightAdj = (weight - defaultWeight) * 0.45;
+      const leverageAdj = (mondo - refMondo) * 0.15;
+      const rawFlex = Math.round(baseFlex + weightAdj + leverageAdj);
+
+      const flexSelect = document.getElementById("flex");
+      if (rawFlex >= 115) flexSelect.value = "120";
+      else if (rawFlex >= 105) flexSelect.value = "110";
+      else if (rawFlex >= 95) flexSelect.value = "100";
+      else if (rawFlex >= 85) flexSelect.value = "90";
+      else flexSelect.value = "80";
+
+      syncSummaryText(rawFlex);
+    }
+
+    function syncSummaryText(exactFlex) {
+      const mondo = document.getElementById("mondo").value;
+      const last = document.getElementById("last").value;
+      const instepVal = document.getElementById("instep").value;
+      const flex = exactFlex || document.getElementById("flex").value;
+
+      const instepMap = { low: "낮음", normal: "보통", high: "높음" };
+      const lastLabel = last === "98" ? "98mm (LV)" : last === "102" ? "102mm+ (HV)" : "100mm (MV)";
+
+      document.getElementById("disp-mondo").textContent = `${mondo} mm`;
+      document.getElementById("disp-last").textContent = lastLabel;
+      document.getElementById("disp-instep").textContent = instepMap[instepVal];
+      document.getElementById("disp-flex").textContent = `Flex ${flex}`;
+    }
+    const MARKET_META = {
+      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
+      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
+      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
+      coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
+    };
+
+    function renderMarketButtonsHtml(markets, keyword) {
+      if (!markets || markets.length === 0) {
+        return `<div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:#94a3b8; background:var(--navy-bg); border-radius:8px;">⏳ 현재 국내 4대 몰 실시간 재고 없음 (아래 다른 추천 모델을 확인하세요)</div>`;
+      }
+      return markets
+        .map((m) => {
+          const meta = MARKET_META[m];
+          if (!meta) return "";
+          const url = makeMarketAffiliateUrl(m, keyword);
+          return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+        })
+        .join("");
+    }
+
+    function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
+      const instepMap = { low: "낮음", normal: "보통", high: "높음" };
+      const slice = allMatchedBoots.slice(0, visibleCount);
+
+      document.getElementById("boot-list").innerHTML = slice
+        .map((boot, idx) => {
+          const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · 강도 Flex ${boot.flex}(목표 ${targetFlex}) · 발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
+          return `
+            <div class="boot-card">
+              <div class="boot-badges">
+                <span class="badge badge-rocket">추천 ${idx + 1}순위 · 일치율 ${boot.matchRate}%</span>
+                <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
+                <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
+              </div>
+              <div class="boot-name">${boot.brand} ${boot.model}</div>
+              <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
+              <div id="market-btns-${idx}" class="shop-btn-grid">
+                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 실시간 재고 조회 중...</div>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      slice.forEach((boot, idx) => {
+        const searchKeyword = `${boot.brand} ${boot.model} 스키부츠`;
+        fetch("/api/stock?keyword=" + encodeURIComponent(searchKeyword))
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((data) => {
+            const box = document.getElementById(`market-btns-${idx}`);
+            if (box) {
+              box.innerHTML = renderMarketButtonsHtml(data.markets || [], searchKeyword);
+            }
+          })
+          .catch(() => {
+            const box = document.getElementById(`market-btns-${idx}`);
+            if (box) {
+              box.innerHTML = renderMarketButtonsHtml(["gmarket", "auction", "emart", "coupang"], searchKeyword);
+            }
+          });
+      });
+
+      const moreBtn = document.getElementById("more-boots-btn");
+      if (allMatchedBoots.length > visibleCount) {
+        moreBtn.classList.remove("hidden");
+        moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${allMatchedBoots.length}개 표시 중) ▾`;
+      } else {
+        moreBtn.classList.add("hidden");
+      }
+    }
+
+    function showMoreBoots() {
+      visibleCount += 5;
+      renderBootCards(
+        document.getElementById("mondo").value,
+        parseInt(document.getElementById("last").value, 10),
+        parseInt(document.getElementById("flex").value, 10),
+        document.getElementById("instep").value
+      );
+    }
+
+    function handleRecommend(e) {
+      e.preventDefault();
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const mondo = document.getElementById("mondo").value;
+      const targetLast = parseInt(document.getElementById("last").value, 10);
+      const targetFlex = parseInt(document.getElementById("flex").value, 10);
+      const instepVal = document.getElementById("instep").value;
+
+      allMatchedBoots = bootsDB
+        .filter((b) => {
+          const br = (b.brand || "").toLowerCase();
+          if (br.includes("살로몬") || br.includes("salomon")) return false;
+          const g = (b.gender || "unisex").toLowerCase();
+          if (gender === "female") return g === "female" || g === "unisex" || g === "여성" || g === "공용";
+          return g === "male" || g === "unisex" || g === "남성" || g === "공용";
+        })
+        .map((boot) => {
+          const bLast = Number(boot.last || 100);
+          const bFlex = Number(boot.flex || 90);
+          const lastDiff = Math.abs(bLast - targetLast);
+          const flexDiff = Math.abs(bFlex - targetFlex);
+          const sLast = Math.max(0, 35 - lastDiff * 7.5);
+          const sFlex = Math.max(0, 25 - flexDiff * 1.1);
+          const sInstep = (instepVal === "high" && bLast >= 102) || (instepVal === "low" && bLast <= 98) || (instepVal === "normal" && bLast === 100) ? 15 : 11.5;
+          const sHeel = currentLevel === "advanced" ? (bLast <= 100 ? 15 : 11) : 14;
+          const sEnergy = lastDiff <= 2 && flexDiff <= 10 ? 9.5 : 7.5;
+          const total = Math.min(99.5, Math.max(60.0, sLast + sFlex + sInstep + sHeel + sEnergy));
+          return { ...boot, matchRate: total.toFixed(1) };
+        })
+        .sort((a, b) => Number(b.matchRate) - Number(a.matchRate))
+        .slice(0, 30);
+
+      visibleCount = 5;
+      const bannerMessages = {
+        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 데이터 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다. 실내 착화 후 교환 가능 여부를 확인하세요.`,
+        intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 검증된 마이부츠입니다.`,
+        advanced: `<strong>⛷️ 정밀 스펙 매칭 결과:</strong> 설정하신 <strong>몬도 ${mondo}mm · 라스트 ${targetLast}mm · 플렉스 ${targetFlex}</strong> 스펙에 가장 근접한 라인업입니다.`
+      };
+      document.getElementById("result-banner").innerHTML = bannerMessages[currentLevel];
+
+      renderBootCards(mondo, targetLast, targetFlex, instepVal);
+
+      const bundles = [
+        { title: "스키 전용 압박 양말", desc: "발 시림·물집 방지 필수템", keyword: "스키 양말" },
+        { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", keyword: "스키 부츠 인솔" },
+        { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
+      ];
+
+      document.getElementById("bundle-list").innerHTML = bundles
+        .map((item, idx) => `
+          <div class="bundle-item">
+            <div class="bundle-info">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+            <div id="bundle-btns-${idx}" class="shop-btn-grid">
+              <div style="grid-column: 1 / -1; text-align:center; padding:8px; font-size:0.82rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 재고 조회 중...</div>
+            </div>
+          </div>`)
+        .join("");
+
+      bundles.forEach((item, idx) => {
+        fetch("/api/stock?keyword=" + encodeURIComponent(item.keyword))
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((data) => {
+            const box = document.getElementById(`bundle-btns-${idx}`);
+            if (box) {
+              const markets = (data.markets && data.markets.length > 0)
+                ? data.markets
+                : ["gmarket", "auction", "emart", "coupang"];
+              box.innerHTML = renderMarketButtonsHtml(markets, item.keyword);
+            }
+          })
+          .catch(() => {});
+      });
+
+      document.getElementById("step-form").classList.add("hidden");
+      document.getElementById("step-result").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
+
+=== .\data\boots_db.json ===
+[
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 110",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 120",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 130",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster TI 140",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV 120",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 70",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 110",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 120",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV 130",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 130,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 80",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 70",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 80",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 90",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 100",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS LV 140",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS MV 130",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Dobermann GP 140",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 110",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 120",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 130",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR 140",
+    "gender": "male",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 95",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 105",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 115",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV 125",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 125,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Elite HV 120",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 70",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 80",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 90",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Speed HV 100",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS 140",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 75",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 85",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 95",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max 105",
+    "gender": "male",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 90",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 100",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 110",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra 120",
+    "gender": "male",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Cabrio LV 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 100",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 110",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 120",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 98 LV 130",
+    "gender": "male",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Recon 100 MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 80",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 90",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 100",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV 110",
+    "gender": "male",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 70",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Method 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 100",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 110",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 120",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV 130",
+    "gender": "male",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 90",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 100",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 110",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV 120",
+    "gender": "male",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 80",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 90",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 100",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV 110",
+    "gender": "male",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 110,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 110",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 120",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 130",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 130,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 Podium 140",
+    "gender": "male",
+    "last_265": 95.0,
+    "volume": "LV",
+    "flex": 140,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 100",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 110",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 120",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 120,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV 130",
+    "gender": "male",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 130,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 75",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 75,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Ultra W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Magna W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 90",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 100",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 110",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Redster CS W 120",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Atomic",
+    "model": "Hawx Prime XTD W 115",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Alpha W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro Supra W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Pro HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 60",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "Select HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Salomon",
+    "model": "S/Max W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 MV W 115",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach1 HV W 105",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 65",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 65,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Tecnica",
+    "model": "Mach Sport HV W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow LV W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "Shadow MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "LX HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 90",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 100",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 110",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "RS SC LV W 120",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 65",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Lange",
+    "model": "Concept HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Promachine W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Speedmachine 3 W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Sportmachine 3 W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "HF W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 60",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 70",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 80",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Nordica",
+    "model": "Cruise W 90",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Formula MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Edge LYT HV W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 90",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 100",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 110",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Raptor WCR W 120",
+    "gender": "female",
+    "last_265": 96.0,
+    "volume": "LV",
+    "flex": 120,
+    "instep": "low"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Head",
+    "model": "Kaliber MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 80",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 90",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 100",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro LV W 110",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 110,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Hi-Speed Pro MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 70",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 80",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 90",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Pro HV W 100",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 100,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Vizion 4B W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 60",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 70",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 80",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Rossignol",
+    "model": "Pure Comfort W 90",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "DRS W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 65",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 75",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 85",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Veloce Max W 95",
+    "gender": "female",
+    "last_265": 104.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 75",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 85",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 95",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Panterra W 105",
+    "gender": "female",
+    "last_265": 101.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Dalbello",
+    "model": "Aspire W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 85",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 95",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 105",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 98 LV W 115",
+    "gender": "female",
+    "last_265": 98.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Anthem 100 MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 65",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 75",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 85",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "BFC HV W 95",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 85",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 95",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 105",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Mindbender W 115",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 70",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 70,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 80",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 80,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 90",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 90,
+    "instep": "normal"
+  },
+  {
+    "brand": "K2",
+    "model": "Revolve W 100",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 100,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 85",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 85,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 95",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 95,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 105",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 105,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv LV W 115",
+    "gender": "female",
+    "last_265": 97.0,
+    "volume": "LV",
+    "flex": 115,
+    "instep": "low"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 75",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 75,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 85",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 95",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC4 The Curv MV W 105",
+    "gender": "female",
+    "last_265": 100.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 65",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 65,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 75",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 75,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 85",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 85,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "RC One HV W 95",
+    "gender": "female",
+    "last_265": 102.0,
+    "volume": "HV",
+    "flex": 95,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 60",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 60,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 70",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 70,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 80",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 80,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "My Ranger W 90",
+    "gender": "female",
+    "last_265": 103.0,
+    "volume": "HV",
+    "flex": 90,
+    "instep": "high"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 85",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 85,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 95",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 95,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 105",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 105,
+    "instep": "normal"
+  },
+  {
+    "brand": "Fischer",
+    "model": "Ranger MV W 115",
+    "gender": "female",
+    "last_265": 99.0,
+    "volume": "MV",
+    "flex": 115,
+    "instep": "normal"
+  }
+]
+=== .\tests\test_pipeline.py ===
+from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
+from app.matching.recommender import recommend_boots
+
+
+def test_auto_estimation_pipeline():
+    """1. 발 길이만 입력했을 때 발볼·발등 자동 계산 및 추천 테스트"""
+    anatomy = analyze_foot_anatomy(
+        foot_length_mm=265.0,
+        forefoot_width_mm=None,  # 미입력 -> 자동 추정
+        instep_height_mm=None,   # 미입력 -> 자동 추정
+        skill_level="intermediate",
+    )
+    assert anatomy["is_width_estimated"] is True
+    assert anatomy["is_instep_estimated"] is True
+
+    results = recommend_boots(anatomy, skill_level="intermediate", weight_kg=72.0)
+    assert len(results) == 3
+    print("\n[테스트 1: 발 길이만 입력(자동 추정) 결과]")
+    print("분석 요약:", anatomy)
+    print("1위 추천:", results[0])
+
+
+def test_manual_input_pipeline():
+    """2. 발 길이 + 넓은 발볼 + 높은 발등을 직접 입력했을 때 추천 테스트"""
+    anatomy = analyze_foot_anatomy(
+        foot_length_mm=265.0,
+        forefoot_width_mm=103.0,  # 직접 입력 (HV 발볼)
+        instep_height_mm=67.0,    # 직접 입력 (높은 발등)
+        skill_level="intermediate",
+    )
+    assert anatomy["is_width_estimated"] is False
+    assert "HV" in anatomy["volume_class"]
+
+    results = recommend_boots(anatomy, skill_level="intermediate", weight_kg=75.0)
+    assert len(results) == 3
+    print("\n[테스트 2: 발볼·발등 직접 입력 결과]")
+    print("분석 요약:", anatomy)
+    print("1위 추천:", results[0])
+
+
+if __name__ == "__main__":
+    test_auto_estimation_pipeline()
+    test_manual_input_pipeline()

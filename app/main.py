@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 from typing import Optional
 import urllib.parse
@@ -15,21 +16,22 @@ from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
 BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
 STATIC_DIR = BASE_DIR / "static"
+BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-BRAND_KO_TO_EN = {
-    "아토믹": "ATOMIC",
-    "헤드": "HEAD",
-    "노르디카": "NORDICA",
-    "랑게": "LANGE",
-    "테크니카": "TECNICA",
-    "로시뇰": "ROSSIGNOL",
-    "달벨로": "DALBELLO",
-    "피셔": "FISCHER",
-    "케이투": "K2",
-    "렉삼": "REXXAM",
-    "스카르파": "SCARPA",
+BRAND_EN_TO_KO = {
+    "ATOMIC": "아토믹",
+    "HEAD": "헤드",
+    "NORDICA": "노르디카",
+    "LANGE": "랑게",
+    "TECNICA": "테크니카",
+    "ROSSIGNOL": "로시뇰",
+    "DALBELLO": "달벨로",
+    "FISCHER": "피셔",
+    "K2": "케이투",
 }
 
 
@@ -48,66 +50,70 @@ def _fetch_text(url: str) -> str:
         url,
         headers={
             "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36"
+                "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36"
             ),
-            "Accept-Language": "ko-KR,ko;q=0.9",
+            "Accept": "text/html,application/json,*/*;q=0.8",
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=3.5) as resp:
+        with urllib.request.urlopen(req, timeout=4.0) as resp:
             return resp.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
 
 
-def _check_single_market(market: str, query_text: str) -> bool:
-    q = urllib.parse.quote(query_text)
-    if market == "gmarket":
-        host = ".".join(["www", "gmarket", "co", "kr"])
-        path = "/".join(["", "n", "search"])
-        url = f"https://{host}{path}?keyword={q}"
-        html = _fetch_text(url)
-        if not html:
-            return True
-        return "box__no-result" not in html and "검색결과가 없습니다" not in html
-
-    if market == "auction":
-        host = ".".join(["browse", "auction", "co", "kr"])
-        path = "/".join(["", "search"])
-        url = f"https://{host}{path}?keyword={q}"
-        html = _fetch_text(url)
-        if not html:
-            return True
-        return "component--no_result" not in html and "검색결과가 없습니다" not in html
-
-    if market == "emart":
-        host = ".".join(["emart", "ssg", "com"])
-        path = "/".join(["", "search.ssg"])
-        url = f"https://{host}{path}?target=all&query={q}"
-        html = _fetch_text(url)
-        if not html:
-            return True
-        return "csrch_none" not in html and "검색결과가 없습니다" not in html
-
-    if market == "coupang":
-        host = ".".join(["www", "coupang", "com"])
-        path = "/".join(["", "np", "search"])
-        url = f"https://{host}{path}?q={q}"
-        html = _fetch_text(url)
-        if not html:
-            return True
-        return "no-result" not in html and "검색결과가 없습니다" not in html
-
-    return True
+def _build_search_variants(keyword: str) -> list[str]:
+    clean = keyword.replace("스키부츠", "").strip()
+    parts = clean.split()
+    variants = [clean]
+    if parts:
+        up_brand = parts[0].upper()
+        if up_brand in BRAND_EN_TO_KO:
+            ko_variant = " ".join([BRAND_EN_TO_KO[up_brand]] + parts[1:])
+            variants.append(ko_variant)
+    if len(parts) >= 3:
+        variants.append(" ".join(parts[:3]))
+    return list(dict.fromkeys(variants))
 
 
-def _to_english_keyword(keyword: str) -> str:
-    result = keyword
-    for ko, en in BRAND_KO_TO_EN.items():
-        if ko in result:
-            result = result.replace(ko, en)
-    return result
+def _check_single_market(market: str, variants: list[str]) -> bool:
+    for term in variants:
+        q = urllib.parse.quote(f"{term} 스키부츠")
+        if market == "gmarket":
+            host = ".".join(["m", "gmarket", "co", "kr"])
+            path = "/".join(["", "n", "search"])
+            html = _fetch_text(f"https://{host}{path}?keyword={q}")
+            if html and ("item_info" in html or "goodsCode" in html or "box__item-container" in html):
+                if "box__no-result" not in html and "검색결과가 없습니다" not in html:
+                    return True
+
+        elif market == "auction":
+            host = ".".join(["m", "auction", "co", "kr"])
+            path = "/".join(["", "n", "search"])
+            html = _fetch_text(f"https://{host}{path}?keyword={q}")
+            if html and ("item_info" in html or "itemno" in html or "component--item" in html):
+                if "component--no_result" not in html and "검색결과가 없습니다" not in html:
+                    return True
+
+        elif market == "emart":
+            host = ".".join(["m", "ssg", "com"])
+            path = "/".join(["", "search.ssg"])
+            html = _fetch_text(f"https://{host}{path}?target=all&query={q}")
+            if html and ("itemId" in html or "cunit_info" in html or "tmpl_itemlist" in html):
+                if "csrch_none" not in html and "검색결과가 없습니다" not in html:
+                    return True
+
+        elif market == "coupang":
+            host = ".".join(["www", "coupang", "com"])
+            path = "/".join(["", "np", "search"])
+            html = _fetch_text(f"https://{host}{path}?q={q}")
+            if html and ("search-product" in html or "product-item" in html):
+                if "no-result" not in html and "검색결과가 없습니다" not in html:
+                    return True
+
+    return False
 
 
 @app.get("/")
@@ -115,24 +121,23 @@ def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
 
 
+@app.get("/api/boots")
+def get_boots_db():
+    if not BOOTS_DB_PATH.exists():
+        return []
+    with open(BOOTS_DB_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
+    variants = _build_search_variants(keyword)
     markets = ["gmarket", "auction", "emart", "coupang"]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {m: pool.submit(_check_single_market, m, keyword) for m in markets}
+        futures = {m: pool.submit(_check_single_market, m, variants) for m in markets}
         available = [m for m in markets if futures[m].result()]
 
-    if not available:
-        en_kw = _to_english_keyword(keyword)
-        if en_kw != keyword:
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                futures = {m: pool.submit(_check_single_market, m, en_kw) for m in markets}
-                available = [m for m in markets if futures[m].result()]
-
-    if not available:
-        available = ["gmarket", "auction", "emart", "coupang"]
-
-    return {"keyword": keyword, "markets": available}
+    return {"keyword": keyword, "variants": variants, "markets": available}
 
 
 @app.post("/api/v1/recommend")

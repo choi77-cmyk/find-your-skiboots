@@ -515,39 +515,30 @@
   </div>
   <script>
     const LP_AFFILIATE_ID = "A100711742";
+    const LP_SSG_MERCHANT = "ssg";
 
     let currentLevel = "beginner";
     let allMatchedBoots = [];
     let visibleCount = 5;
+    let bootsDB = [];
 
-    let bootsDB = [
-      { brand: "아토믹", model: "호크스 마그나 90", flex: 90, last: 102, gender: "male", tag: "남성 입문 베스트" },
-      { brand: "아토믹", model: "호크스 마그나 85 W", flex: 85, last: 102, gender: "female", tag: "여성 입문 베스트" },
-      { brand: "헤드", model: "엣지 LYT 80", flex: 80, last: 102, gender: "unisex", tag: "가성비 렌탈 졸업" },
-      { brand: "노르디카", model: "크루즈 80", flex: 80, last: 104, gender: "unisex", tag: "초와이드 발볼 추천" },
-      { brand: "랑게", model: "LX 100 HV", flex: 100, last: 102, gender: "male", tag: "중급 업그레이드 추천" },
-      { brand: "아토믹", model: "호크스 프라임 95 W", flex: 95, last: 100, gender: "female", tag: "여성 중상급 추천" }
-    ];
-
-    Promise.any([
-      fetch("/static/boots.json").then((r) => (r.ok ? r.json() : Promise.reject())),
-      fetch("/boots.json").then((r) => (r.ok ? r.json() : Promise.reject()))
-    ])
+    fetch("/api/boots")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
-        const list = Array.isArray(data) ? data : (data.boots || data.items || []);
+        const list = Array.isArray(data) ? data : (data.boots || []);
         if (list.length > 0) {
           bootsDB = list
             .map((item) => ({
-              brand: item.brand || item.제조사 || "",
-              model: item.model || item.name || item.모델명 || "",
-              flex: Number(item.flex || item.플렉스 || 90),
-              last: Number(item.last || item.last_265 || item.발볼 || 102),
-              gender: String(item.gender || item.성별 || "unisex").toLowerCase(),
-              tag: item.tag || item.level || "스펙 검증 추천 모델"
+              brand: item.brand || "",
+              model: item.model || "",
+              flex: Number(item.flex || 90),
+              last: Number(item.last_265 || item.last || 100),
+              gender: String(item.gender || "unisex").toLowerCase(),
+              instep: String(item.instep || "normal").toLowerCase()
             }))
             .filter((b) => {
               const br = b.brand.toLowerCase();
-              return !br.includes("살로몬") && !br.includes("salomon") && Boolean(b.model);
+              return !br.includes("salomon") && !br.includes("살로몬") && Boolean(b.model);
             });
         }
       })
@@ -576,10 +567,10 @@
         const acPath = ["", "search"].join("/");
         targetUrl = "https://" + acHost + acPath + "?keyword=" + q + "&s=1";
       } else if (market === "emart") {
-        lpMerchant = "emart";
-        const emHost = ["emart", "ssg", "com"].join(".");
-        const emPath = ["", "search.ssg"].join("/");
-        targetUrl = "https://" + emHost + emPath + "?target=all&query=" + q;
+        lpMerchant = LP_SSG_MERCHANT;
+        const ssgHost = ["www", "ssg", "com"].join(".");
+        const ssgPath = ["", "search.ssg"].join("/");
+        targetUrl = "https://" + ssgHost + ssgPath + "?target=all&query=" + q;
       }
 
       const lpParams = [
@@ -602,7 +593,7 @@
       const labelMap = {
         beginner: "⚡ 초급: 이번 주 스키장 출발!",
         intermediate: "🏂 중급: 렌탈 부츠 졸업!",
-        advanced: "⛷️ 고급: 실력 업그레이드!"
+        advanced: "⛷️ 고급: 실력 업그레이드!",
       };
       document.getElementById("form-mode-label").textContent = labelMap[level];
 
@@ -709,13 +700,13 @@
     const MARKET_META = {
       gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
       auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "이마트몰 확인 👉", cls: "btn-emart" },
+      emart:   { label: "SSG·이마트몰 👉", cls: "btn-emart" },
       coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
     };
 
     function renderMarketButtonsHtml(markets, keyword) {
       if (!markets || markets.length === 0) {
-        return `<div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:#94a3b8; background:var(--navy-bg); border-radius:8px;">⏳ 현재 국내 4대 몰 실시간 재고 없음 (아래 다른 추천 모델을 확인하세요)</div>`;
+        return `<div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:#94a3b8; background:var(--navy-bg); border-radius:8px;">⏳ 현재 국내 4대 몰 실시간 판매 상품 없음 (아래 다른 추천 모델을 확인하세요)</div>`;
       }
       return markets
         .map((m) => {
@@ -744,7 +735,7 @@
               <div class="boot-name">${boot.brand} ${boot.model}</div>
               <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
               <div id="market-btns-${idx}" class="shop-btn-grid">
-                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 실시간 재고 조회 중...</div>
+                <div style="grid-column: 1 / -1; text-align:center; padding:10px; font-size:0.84rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 실제 판매 여부 조회 중...</div>
               </div>
             </div>`;
         })
@@ -763,7 +754,7 @@
           .catch(() => {
             const box = document.getElementById(`market-btns-${idx}`);
             if (box) {
-              box.innerHTML = renderMarketButtonsHtml(["gmarket", "auction", "emart", "coupang"], searchKeyword);
+              box.innerHTML = renderMarketButtonsHtml([], searchKeyword);
             }
           });
       });
@@ -793,24 +784,26 @@
       const mondo = document.getElementById("mondo").value;
       const targetLast = parseInt(document.getElementById("last").value, 10);
       const targetFlex = parseInt(document.getElementById("flex").value, 10);
-      const instepVal = document.getElementById("instep").value;
+      const instepEl = document.getElementById("instep");
+      const instepVal = instepEl ? instepEl.value : "normal";
 
       allMatchedBoots = bootsDB
         .filter((b) => {
           const br = (b.brand || "").toLowerCase();
           if (br.includes("살로몬") || br.includes("salomon")) return false;
           const g = (b.gender || "unisex").toLowerCase();
-          if (gender === "female") return g === "female" || g === "unisex" || g === "여성" || g === "공용";
-          return g === "male" || g === "unisex" || g === "남성" || g === "공용";
+          if (gender === "female") return g === "female" || g === "unisex";
+          return g === "male" || g === "unisex";
         })
         .map((boot) => {
           const bLast = Number(boot.last || 100);
           const bFlex = Number(boot.flex || 90);
+          const bInstep = String(boot.instep || "normal").toLowerCase();
           const lastDiff = Math.abs(bLast - targetLast);
           const flexDiff = Math.abs(bFlex - targetFlex);
           const sLast = Math.max(0, 35 - lastDiff * 7.5);
           const sFlex = Math.max(0, 25 - flexDiff * 1.1);
-          const sInstep = (instepVal === "high" && bLast >= 102) || (instepVal === "low" && bLast <= 98) || (instepVal === "normal" && bLast === 100) ? 15 : 11.5;
+          const sInstep = bInstep === instepVal ? 15 : 11.5;
           const sHeel = currentLevel === "advanced" ? (bLast <= 100 ? 15 : 11) : 14;
           const sEnergy = lastDiff <= 2 && flexDiff <= 10 ? 9.5 : 7.5;
           const total = Math.min(99.5, Math.max(60.0, sLast + sFlex + sInstep + sHeel + sEnergy));
@@ -854,10 +847,7 @@
           .then((data) => {
             const box = document.getElementById(`bundle-btns-${idx}`);
             if (box) {
-              const markets = (data.markets && data.markets.length > 0)
-                ? data.markets
-                : ["gmarket", "auction", "emart", "coupang"];
-              box.innerHTML = renderMarketButtonsHtml(markets, item.keyword);
+              box.innerHTML = renderMarketButtonsHtml(data.markets || [], item.keyword);
             }
           })
           .catch(() => {});
