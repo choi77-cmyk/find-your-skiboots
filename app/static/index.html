@@ -598,13 +598,16 @@
       })
       .catch(() => {});
 
+    const LP_AFFILIATE_ID = "A100711742";
+    const COUPANG_LPTAG = "AF5086507";
+
     function makeMarketAffiliateUrl(market, keyword) {
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const cpHost = ["www", "coupang", "com"].join(".");
-        const cpPath = ["", "np", "search"].join("/");
-        return "https://" + cpHost + cpPath + "?q=" + q;
+        const cpHost = ["m", "coupang", "com"].join(".");
+        const cpPath = ["", "nm", "search"].join("/");
+        return "https://" + cpHost + cpPath + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
       }
 
       const lpHost = ["click", "linkprice", "com"].join(".");
@@ -621,8 +624,8 @@
         const acPath = ["", "search"].join("/");
         targetUrl = "https://" + acHost + acPath + "?keyword=" + q + "&s=1";
       } else if (market === "emart") {
-        lpMerchant = LP_SSG_MERCHANT;
-        const ssgHost = ["www", "ssg", "com"].join(".");
+        lpMerchant = "ssg";
+        const ssgHost = ["m", "ssg", "com"].join(".");
         const ssgPath = ["", "search.ssg"].join("/");
         targetUrl = "https://" + ssgHost + ssgPath + "?target=all&query=" + q;
       }
@@ -638,6 +641,7 @@
 
       return "https://" + lpHost + lpPath + "?" + lpParams;
     }
+
 
     function selectLevel(level) {
       currentLevel = level;

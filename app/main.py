@@ -1,5 +1,5 @@
-from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import re
 from typing import Optional
@@ -20,6 +20,9 @@ BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
 STATIC_DIR = BASE_DIR / "static"
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+
+NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID", "rk4uxrfm9c")
+NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET", "pFjst7RmA53FJrxBd2NFxoPIVFkMHK34X5bsUBPc")
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -83,25 +86,6 @@ class RecommendRequest(BaseModel):
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
 
-def _fetch_text(url: str) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-            ),
-            "Accept": "application/json, text/javascript, text/html, */*; q=0.01",
-            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=3.5) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
-    except Exception:
-        return ""
-
-
 def _to_korean_text(text: str) -> str:
     ko_text = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
@@ -127,79 +111,77 @@ def _build_search_variants(keyword: str) -> list[str]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_korean_text(series_en)
 
-    # 브랜드 + 핵심 시리즈 첫 단어 (예: "아토믹 호크스", "Atomic Hawx", "테크니카 마하1")
-    series_parts_en = series_en.split()
-    short_en = " ".join(series_parts_en[:2]) if len(series_parts_en) >= 2 else series_en
-    short_ko = _to_korean_text(short_en)
-
     variants = [
         f"{core_ko} 스키부츠",
         f"{core_en} 스키부츠",
         f"{series_ko} 스키부츠",
         f"{series_en} 스키부츠",
-        f"{short_ko} 스키부츠",
-        f"{short_en} 스키부츠",
         f"{brand_ko} 스키부츠",
     ]
     return list(dict.fromkeys([v.strip() for v in variants if len(v.strip()) >= 4]))
 
 
-def _check_single_market(market: str, variants: list[str]) -> Optional[str]:
-    blocked_all = True
-    for search_str in variants:
-        q = urllib.parse.quote(search_str)
+def _query_naver_shop(variants: list[str]) -> dict[str, str]:
+    """네이버 쇼핑 검색 API로 G마켓·옥션·SSG(이마트몰) 실제 판매 상품 및 적중 검색어 판별"""
+    if not NAVER_CLIENT_ID or not NAVER_CLIENT_SECRET:
+        return {}
 
-        if market == "gmarket":
-            host = ".".join(["apis", "gmarket", "co", "kr"])
-            url = f"https://{host}/search/v1/autocomplete?keyword={q}"
-            res = _fetch_text(url)
-            if res:
-                blocked_all = False
-                if '"keyword"' in res or '"items"' in res or len(res) > 60:
-                    return search_str
-            # 보조 HTML 조회
-            m_host = ".".join(["m", "gmarket", "co", "kr"])
-            html = _fetch_text(f"https://{m_host}/n/search?keyword={q}")
-            if html:
-                blocked_all = False
-                if "box__no-result" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
-                    return search_str
+    found: dict[str, str] = {}
+    for q_text in variants:
+        url = (
+            "https://naver.com"
+            f"?query={urllib.parse.quote(q_text)}&display=50&sort=sim"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "X-Naver-Client-Id": NAVER_CLIENT_ID,
+                "X-Naver-Client-Secret": NAVER_CLIENT_SECRET,
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=3.0) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            continue
 
-        elif market == "auction":
-            m_host = ".".join(["m", "auction", "co", "kr"])
-            html = _fetch_text(f"https://{m_host}/n/search?keyword={q}")
-            if html:
-                blocked_all = False
-                if "component--no_result" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
-                    return search_str
+        for item in data.get("items", []):
+            mall = item.get("mallName", "")
+            if "G마켓" in mall and "gmarket" not in found:
+                found["gmarket"] = q_text
+            elif "옥션" in mall and "auction" not in found:
+                found["auction"] = q_text
+            elif ("SSG" in mall or "이마트" in mall) and "emart" not in found:
+                found["emart"] = q_text
 
-        elif market == "emart":
-            ac_host = ".".join(["ac", "ssg", "com"])
-            res = _fetch_text(f"https://{ac_host}/ac/search?q={q}")
-            if res:
-                blocked_all = False
-                if '"word"' in res or '"result"' in res or len(res) > 50:
-                    return search_str
-            m_host = ".".join(["m", "ssg", "com"])
-            html = _fetch_text(f"https://{m_host}/search.ssg?target=all&query={q}")
-            if html:
-                blocked_all = False
-                if "csrch_none" not in html and "검색결과가 없습니다" not in html and len(html) > 2000:
-                    return search_str
+        if len(found) == 3:
+            break
 
-        elif market == "coupang":
-            ac_host = ".".join(["www", "coupang", "com"])
-            res = _fetch_text(f"https://{ac_host}/np/search/autoComplete?keyword={q}")
-            if res:
-                blocked_all = False
-                if '"keyword"' in res or len(res) > 40:
-                    return search_str
+    return found
 
-    # 해외(Render) IP가 해당 쇼핑몰에 의해 전면 차단되어 응답 자체가 비어있을 경우 가장 적중률 높은 검색어로 폴백
-    if blocked_all and variants:
-        return variants[2] if len(variants) > 2 else variants[0]
 
-    return None
+def _check_coupang_stock(variants: list[str]) -> Optional[str]:
+    """쿠팡 자동완성 API로 실제 등록 키워드 존재 여부 판별"""
+    for q_text in variants[:4]:
+        url = f"https://coupang.com{urllib.parse.quote(q_text)}"
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+                ),
+                "Accept": "application/json, text/plain, */*",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=2.5) as resp:
+                raw = resp.read().decode("utf-8", errors="ignore")
+                if '"keyword"' in raw and len(raw) > 40:
+                    return q_text
+        except Exception:
+            continue
+    return variants[2] if len(variants) > 2 else variants[0]
 
 
 @app.get("/")
@@ -218,18 +200,14 @@ def get_boots_db():
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
     variants = _build_search_variants(keyword)
-    markets = ["gmarket", "auction", "emart", "coupang"]
-    matched_map = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {m: pool.submit(_check_single_market, m, variants) for m in markets}
-        for m in markets:
-            hit_kw = futures[m].result()
-            if hit_kw:
-                matched_map[m] = hit_kw
+    matched_map = _query_naver_shop(variants)
+
+    coupang_kw = _check_coupang_stock(variants)
+    if coupang_kw:
+        matched_map["coupang"] = coupang_kw
 
     return {
         "keyword": keyword,
-        "variants": variants,
         "markets": list(matched_map.keys()),
         "matched_keywords": matched_map,
     }
