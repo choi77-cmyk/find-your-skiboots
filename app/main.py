@@ -162,8 +162,9 @@ def debug_naver_insight():
     return _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
 
 @app.get("/api/stock")
-def check_market_stock(keyword: str):
-    # 액세서리(양말·인솔·가방)는 쇼핑인사이트 부츠 카테고리 검증 없이 바로 검색어 연결
+def check_market_stock(keyword: str, size: Optional[str] = None):
+    size_str = size.strip() if size else ""
+
     if "스키부츠" not in keyword:
         return {
             "keyword": keyword,
@@ -175,9 +176,15 @@ def check_market_stock(keyword: str):
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
 
-    # 쇼핑인사이트에서 실제 클릭량이 확인된 가장 구체적 키워드 선택
-    chosen = active_list[0] if active_list else (candidates[2] if len(candidates) > 2 else candidates[0])
-    final_kw = chosen if "스키부츠" in chosen else f"{chosen} 스키부츠"
+    # 쇼핑 인사이트에서 실제 클릭량이 검증된 가장 구체적인 모델명 선택
+    chosen = active_list[0] if active_list else (candidates[0] if candidates else keyword)
+    base_model = chosen.replace("스키부츠", "").strip()
+
+    # 추천 사이즈(예: 255)가 있으면 모델명 뒤에 결합하여 정확한 사이즈 재고 페이지로 유도
+    if size_str:
+        final_kw = f"{base_model} {size_str} 스키부츠"
+    else:
+        final_kw = f"{base_model} 스키부츠"
 
     return {
         "keyword": keyword,

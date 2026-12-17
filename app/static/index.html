@@ -609,9 +609,9 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["m", "coupang", "com"].join(".");
-        const p = ["", "nm", "search"].join("/");
-        return "https://" + h + p + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
+        const h = ["www", "coupang", "com"].join(".");
+        const p = ["", "np", "search"].join("/");
+        return "https://" + h + p + "?component=&q=" + q + "&channel=user&lptag=" + COUPANG_LPTAG;
       }
 
       const lpH = ["click", "linkprice", "com"].join(".");
@@ -629,7 +629,7 @@
         targetUrl = "https://" + h + p + "?keyword=" + q + "&s=1";
       } else if (market === "emart") {
         merchant = "ssg";
-        const h = ["m", "ssg", "com"].join(".");
+        const h = ["www", "ssg", "com"].join(".");
         const p = ["", "search.ssg"].join("/");
         targetUrl = "https://" + h + p + "?target=all&query=" + q;
       }
@@ -807,9 +807,11 @@
       slice.forEach((boot, idx) => {
         const enFullName = `${boot.brand} ${boot.model}`;
         const koFullName = translateToKorean(enFullName);
-        const fallbackKw = `${koFullName} 스키부츠`;
+        const fallbackKw = `${koFullName} ${mondo} 스키부츠`;
+        const apiQuery = "/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`)
+          + "&size=" + encodeURIComponent(mondo);
 
-        fetch("/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`))
+        fetch(apiQuery)
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
