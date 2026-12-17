@@ -27,57 +27,26 @@ NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET", "pFjst7RmA53FJrxBd2NFxoPI
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 EN_TO_KO_DICT = {
-    "Atomic": "아토믹",
-    "Head": "헤드",
-    "Nordica": "노르디카",
-    "Lange": "랑게",
-    "Tecnica": "테크니카",
-    "Rossignol": "로시뇰",
-    "Dalbello": "달벨로",
-    "Fischer": "피셔",
-    "K2": "케이투",
-    "Hawx Ultra": "호크스 울트라",
-    "Hawx Prime": "호크스 프라임",
-    "Hawx Magna": "호크스 마그나",
-    "Hawx": "호크스",
-    "Redster": "레드스터",
-    "Mach1": "마하1",
-    "Mach Sport": "마하 스포츠",
-    "Mach": "마하",
-    "Shadow": "섀도우",
-    "Promachine": "프로머신",
-    "Speedmachine": "스피드머신",
-    "Sportmachine": "스포츠머신",
-    "Dobermann": "도베르만",
-    "Formula": "포뮬라",
-    "Edge LYT": "엣지 LYT",
-    "Edge": "엣지",
-    "Raptor": "랩터",
-    "Kaliber": "칼리버",
-    "Hi-Speed": "하이스피드",
-    "Vizion": "비전",
-    "Pure Pro": "퓨어 프로",
-    "Pure Comfort": "퓨어 컴포트",
-    "Veloce": "벨로체",
-    "Panterra": "판테라",
-    "Cabrio": "카브리오",
-    "Recon": "리콘",
-    "Anthem": "앤섬",
-    "Mindbender": "마인드벤더",
-    "Revolve": "리볼브",
-    "Method": "메소드",
-    "RC4 The Curv": "RC4 더 커브",
-    "RC4 Podium": "RC4 포디움",
-    "RC One": "RC 원",
-    "Ranger": "레인저",
-    "Cruise": "크루즈",
-    "Aspire": "어스파이어",
-    "Concept": "컨셉",
+    "Atomic": "아토믹", "Head": "헤드", "Nordica": "노르디카",
+    "Lange": "랑게", "Tecnica": "테크니카", "Rossignol": "로시뇰",
+    "Dalbello": "달벨로", "Fischer": "피셔", "K2": "케이투",
+    "Hawx Ultra": "호크스 울트라", "Hawx Prime": "호크스 프라임",
+    "Hawx Magna": "호크스 마그나", "Hawx": "호크스",
+    "Redster": "레드스터", "Mach1": "마하1", "Mach Sport": "마하 스포츠",
+    "Mach": "마하", "Shadow": "섀도우", "Promachine": "프로머신",
+    "Speedmachine": "스피드머신", "Sportmachine": "스포츠머신",
+    "Dobermann": "도베르만", "Formula": "포뮬라", "Edge": "엣지",
+    "Raptor": "랩터", "Kaliber": "칼리버", "Hi-Speed": "하이스피드",
+    "Vizion": "비전", "Pure Pro": "퓨어 프로", "Pure Comfort": "퓨어 컴포트",
+    "Veloce": "벨로체", "Panterra": "판테라", "Cabrio": "카브리오",
+    "Recon": "리콘", "Anthem": "앤섬", "Mindbender": "마인드벤더",
+    "Revolve": "리볼브", "Method": "메소드", "Ranger": "레인저",
+    "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
 
 class RecommendRequest(BaseModel):
-    gender: str = Field(..., description="성별 (male / female)")
+    gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
     forefoot_width_mm: Optional[float] = Field(None, ge=70.0, le=130.0)
     instep_height_mm: Optional[float] = Field(None, ge=40.0, le=95.0)
@@ -86,102 +55,96 @@ class RecommendRequest(BaseModel):
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
 
-def _to_korean_text(text: str) -> str:
-    ko_text = text
+def _to_ko(text: str) -> str:
+    res = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
-        ko_text = ko_text.replace(en, ko)
-    return ko_text
+        res = res.replace(en, ko)
+    return res
 
 
-def _strip_variant_tokens(text: str) -> str:
-    cleaned = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", cleaned).strip()
+def _clean_tokens(text: str) -> str:
+    s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", s).strip()
 
 
-def _build_search_variants(keyword: str) -> list[str]:
+def _build_queries(keyword: str) -> tuple[list[str], list[str]]:
     clean = keyword.replace("스키부츠", "").strip()
     parts = clean.split()
     brand_en = parts[0] if parts else ""
-    brand_ko = _to_korean_text(brand_en)
+    brand_ko = _to_ko(brand_en)
 
-    core_en = _strip_variant_tokens(clean)
-    core_ko = _to_korean_text(core_en)
+    core_en = _clean_tokens(clean)
+    core_ko = _to_ko(core_en)
 
     series_en = re.sub(r"\b\d{2,3}\b", "", core_en).strip()
     series_en = re.sub(r"\s+", " ", series_en)
-    series_ko = _to_korean_text(series_en)
+    series_ko = _to_ko(series_en)
 
-    variants = [
+    # 상품 제목 검증용 필수 키워드 (브랜드 한글 또는 영문)
+    must_tokens = [t.lower() for t in [brand_en, brand_ko] if len(t) >= 2]
+
+    queries = [
         f"{core_ko} 스키부츠",
         f"{core_en} 스키부츠",
         f"{series_ko} 스키부츠",
         f"{series_en} 스키부츠",
-        f"{brand_ko} 스키부츠",
     ]
-    return list(dict.fromkeys([v.strip() for v in variants if len(v.strip()) >= 4]))
+    return list(dict.fromkeys([q.strip() for q in queries if len(q.strip()) >= 4])), must_tokens
 
 
-def _query_naver_shop(variants: list[str]) -> dict[str, str]:
-    """네이버 쇼핑 검색 API로 G마켓·옥션·SSG(이마트몰) 실제 판매 상품 및 적중 검색어 판별"""
-    if not NAVER_CLIENT_ID or not NAVER_CLIENT_SECRET:
-        return {}
+def _find_verified_products(keyword: str) -> dict[str, dict]:
+    """네이버 쇼핑 API에서 실제 판매 중인 G마켓·옥션·SSG 개별 상품 직결 링크 추출"""
+    queries, must_tokens = _build_queries(keyword)
+    found: dict[str, dict] = {}
 
-    found: dict[str, str] = {}
-    for q_text in variants:
-        url = (
+    for q_text in queries:
+        api_url = (
             "https://naver.com"
             f"?query={urllib.parse.quote(q_text)}&display=50&sort=sim"
         )
         req = urllib.request.Request(
-            url,
+            api_url,
             headers={
                 "X-Naver-Client-Id": NAVER_CLIENT_ID,
                 "X-Naver-Client-Secret": NAVER_CLIENT_SECRET,
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=3.0) as resp:
+            with urllib.request.urlopen(req, timeout=3.5) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
         except Exception:
             continue
 
         for item in data.get("items", []):
+            raw_title = re.sub(r"<[^>]+>", "", item.get("title", ""))
+            title_lower = raw_title.lower()
+            # 1) 다른 브랜드 엉뚱한 상품 제외
+            if must_tokens and not any(tok in title_lower for tok in must_tokens):
+                continue
+            # 2) 액세서리(가방/양말/깔창) 제외 (단, 부츠 검색일 때만)
+            if "스키부츠" in q_text and any(x in raw_title for x in ["가방", "백팩", "양말", "깔창", "인솔", "히터"]):
+                continue
+
             mall = item.get("mallName", "")
+            link = item.get("link", "")
+            price = item.get("lprice", "")
+            if not link:
+                continue
+
             if "G마켓" in mall and "gmarket" not in found:
-                found["gmarket"] = q_text
+                found["gmarket"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
             elif "옥션" in mall and "auction" not in found:
-                found["auction"] = q_text
+                found["auction"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
             elif ("SSG" in mall or "이마트" in mall) and "emart" not in found:
-                found["emart"] = q_text
+                found["emart"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
 
         if len(found) == 3:
             break
 
+    # 쿠팡은 시리즈 핵심 검색어로 모바일 검색 링크 제공
+    series_q = queries[2] if len(queries) > 2 else queries[0]
+    found["coupang"] = {"url": "", "title": series_q, "price": "", "query": series_q}
     return found
-
-
-def _check_coupang_stock(variants: list[str]) -> Optional[str]:
-    """쿠팡 자동완성 API로 실제 등록 키워드 존재 여부 판별"""
-    for q_text in variants[:4]:
-        url = f"https://coupang.com{urllib.parse.quote(q_text)}"
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": (
-                    "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
-                ),
-                "Accept": "application/json, text/plain, */*",
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=2.5) as resp:
-                raw = resp.read().decode("utf-8", errors="ignore")
-                if '"keyword"' in raw and len(raw) > 40:
-                    return q_text
-        except Exception:
-            continue
-    return variants[2] if len(variants) > 2 else variants[0]
 
 
 @app.get("/")
@@ -199,17 +162,11 @@ def get_boots_db():
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    variants = _build_search_variants(keyword)
-    matched_map = _query_naver_shop(variants)
-
-    coupang_kw = _check_coupang_stock(variants)
-    if coupang_kw:
-        matched_map["coupang"] = coupang_kw
-
+    items = _find_verified_products(keyword)
     return {
         "keyword": keyword,
-        "markets": list(matched_map.keys()),
-        "matched_keywords": matched_map,
+        "markets": list(items.keys()),
+        "items": items,
     }
 
 
@@ -238,10 +195,7 @@ def api_recommend(req: RecommendRequest):
         else []
     )
 
-    return {
-        "anatomy_summary": anatomy_summary,
-        "top_recommendations": recommendations,
-    }
+    return {"anatomy_summary": anatomy_summary, "top_recommendations": recommendations}
 
 
 @app.get("/static/logo.jpg")
