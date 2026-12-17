@@ -21,8 +21,8 @@ ROOT_DIR = BASE_DIR.parent
 STATIC_DIR = BASE_DIR / "static"
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 
-NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID", "rk4uxrfm9c")
-NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET", "pFjst7RmA53FJrxBd2NFxoPIVFkMHK34X5bsUBPc")
+NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID", "")
+NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET", "")
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
