@@ -571,7 +571,7 @@
     const MARKET_META = {
       gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
       auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "SSG·이마트몰 👉", cls: "btn-emart" },
+      emart:   { label: "이마트몰 최저가 👉", cls: "btn-emart" },
       coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
     };
 
@@ -609,34 +609,34 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["m", "coupang", "com"].join(".");
-        const p = ["", "nm", "search"].join("/");
-        return "https://" + h + p + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
+        const h = ["www", "coupang", "com"].join(".");
+        const p = ["", "np", "search"].join("/");
+        return "https://" + h + p + "?component=&q=" + q + "&channel=user";
+      }
+
+      if (market === "emart") {
+        // 이마트몰 전용 도메인(https://ssg.com) 표준 검색 직결
+        const h = ["emart", "ssg", "com"].join(".");
+        const p = ["", "search.ssg"].join("/");
+        return "https://" + h + p + "?target=all&query=" + q;
       }
 
       const lpH = ["click", "linkprice", "com"].join(".");
       const lpP = ["", "click.php"].join("/");
       let targetUrl = "";
-      let merchant = market;
 
       if (market === "gmarket") {
-        // 카테고리 강제 제한(&f=c:...) 제거 -> 전체 상품 정상 노출
         const h = ["www", "gmarket", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
         targetUrl = "https://" + h + p + "?keyword=" + q;
       } else if (market === "auction") {
-        const h = ["browse", "auction", "co", "kr"].join(".");
-        const p = ["", "search"].join("/");
+        const h = ["www", "auction", "co", "kr"].join(".");
+        const p = ["", "n", "search"].join("/");
         targetUrl = "https://" + h + p + "?keyword=" + q;
-      } else if (market === "emart") {
-        merchant = "ssg";
-        const h = ["www", "ssg", "com"].join(".");
-        const p = ["", "search.ssg"].join("/");
-        targetUrl = "https://" + h + p + "?target=all&query=" + q;
       }
 
       const params = [
-        "m=" + merchant,
+        "m=" + market,
         "a=" + LP_AFFILIATE_ID,
         "l=9999",
         "l_cd1=3",

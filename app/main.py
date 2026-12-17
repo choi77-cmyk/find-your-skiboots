@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -94,7 +94,7 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
     if not cid or not csec:
         return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
 
-    end_dt = datetime.utcnow().date() - timedelta(days=1)
+    end_dt = datetime.now(timezone.utc).date() - timedelta(days=1)
     start_dt = end_dt - timedelta(days=120)
 
     kw_groups = [
@@ -174,9 +174,17 @@ def check_market_stock(keyword: str):
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
 
-    # 쇼핑 인사이트에서 실제 클릭량이 검증된 가장 구체적인 모델명 선택
-    chosen = active_list[0] if active_list else (candidates[0] if candidates else keyword)
-    base_model = chosen.replace("스키부츠", "").strip()
+    # 쇼핑 인사이트에서 실제 클릭량이 확인된 키워드 우선 사용, 없으면 정제된 시리즈명 사용
+    if active_list:
+        chosen = active_list[0]
+    elif len(candidates) > 2:
+        chosen = candidates[2]
+    else:
+        chosen = candidates[0] if candidates else keyword
+
+    # 쇼핑몰 검색 누락을 유발하는 영문 약어(LYT, GW, TD 등) 추가 정제
+    cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
+    base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
     final_kw = f"{base_model} 스키부츠"
 
     return {
