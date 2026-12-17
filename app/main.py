@@ -98,10 +98,13 @@ def _find_verified_products(keyword: str) -> dict[str, dict]:
     found: dict[str, dict] = {}
 
     for q_text in queries:
+        naver_host = ".".join(["openapi", "naver", "com"])
+        naver_path = "/".join(["", "v1", "search", "shop.json"])
         api_url = (
-            "https://naver.com"
+            f"https://{naver_host}{naver_path}"
             f"?query={urllib.parse.quote(q_text)}&display=50&sort=sim"
         )
+
         req = urllib.request.Request(
             api_url,
             headers={
