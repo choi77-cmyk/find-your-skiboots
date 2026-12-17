@@ -1,11 +1,13 @@
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
 import re
 from typing import Optional
+import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.error
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -21,8 +23,8 @@ ROOT_DIR = BASE_DIR.parent
 STATIC_DIR = BASE_DIR / "static"
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 
-NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID", "")
-NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET", "")
+# 네이버 쇼핑 정식 카테고리 코드: 스포츠/레저 > 스키/보드 > 스키장비 > 부츠
+SKI_BOOTS_CAT_ID = "50002872"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -44,7 +46,6 @@ EN_TO_KO_DICT = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
-
 class RecommendRequest(BaseModel):
     gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
@@ -54,20 +55,17 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
-
 def _to_ko(text: str) -> str:
     res = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
         res = res.replace(en, ko)
     return res
 
-
 def _clean_tokens(text: str) -> str:
     s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
 
-
-def _build_queries(keyword: str) -> tuple[list[str], list[str]]:
+def _build_insight_candidates(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
     parts = clean.split()
     brand_en = parts[0] if parts else ""
@@ -80,80 +78,76 @@ def _build_queries(keyword: str) -> tuple[list[str], list[str]]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_ko(series_en)
 
-    # 상품 제목 검증용 필수 키워드 (브랜드 한글 또는 영문)
-    must_tokens = [t.lower() for t in [brand_en, brand_ko] if len(t) >= 2]
-
-    queries = [
-        f"{core_ko} 스키부츠",
-        f"{core_en} 스키부츠",
-        f"{series_ko} 스키부츠",
-        f"{series_en} 스키부츠",
+    # 쇼핑인사이트는 최대 5개 키워드 그룹 동시 비교 가능
+    raw_list = [
+        core_ko,
+        core_en,
+        series_ko,
+        series_en,
+        f"{brand_ko} 스키부츠" if brand_ko else clean,
     ]
-    return list(dict.fromkeys([q.strip() for q in queries if len(q.strip()) >= 4])), must_tokens
+    return list(dict.fromkeys([x.strip() for x in raw_list if len(x.strip()) >= 2]))[:5]
 
+def _call_shopping_insight(candidates: list[str]) -> dict:
+    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
+    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
+        return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
 
-def _find_verified_products(keyword: str) -> dict[str, dict]:
-    """네이버 쇼핑 API에서 실제 판매 중인 G마켓·옥션·SSG 개별 상품 직결 링크 추출"""
-    queries, must_tokens = _build_queries(keyword)
-    found: dict[str, dict] = {}
+    end_dt = datetime.utcnow().date() - timedelta(days=1)
+    start_dt = end_dt - timedelta(days=120)
 
-    for q_text in queries:
-        naver_host = ".".join(["openapi", "naver", "com"])
-        naver_path = "/".join(["", "v1", "search", "shop.json"])
-        api_url = (
-            f"https://{naver_host}{naver_path}"
-            f"?query={urllib.parse.quote(q_text)}&display=50&sort=sim"
-        )
+    kw_groups = [
+        {"name": f"k{idx}", "param": [term]}
+        for idx, term in enumerate(candidates)
+    ]
+    payload = {
+        "startDate": start_dt.strftime("%Y-%m-%d"),
+        "endDate": end_dt.strftime("%Y-%m-%d"),
+        "timeUnit": "month",
+        "category": SKI_BOOTS_CAT_ID,
+        "keyword": kw_groups,
+    }
 
-        req = urllib.request.Request(
-            api_url,
-            headers={
-                "X-Naver-Client-Id": NAVER_CLIENT_ID,
-                "X-Naver-Client-Secret": NAVER_CLIENT_SECRET,
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=3.5) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except Exception:
-            continue
+    host = ".".join(["openapi", "naver", "com"])
+    path = "/".join(["", "v1", "datalab", "shopping", "category", "keywords"])
+    url = f"https://{host}{path}"
 
-        for item in data.get("items", []):
-            raw_title = re.sub(r"<[^>]+>", "", item.get("title", ""))
-            title_lower = raw_title.lower()
-            # 1) 다른 브랜드 엉뚱한 상품 제외
-            if must_tokens and not any(tok in title_lower for tok in must_tokens):
-                continue
-            # 2) 액세서리(가방/양말/깔창) 제외 (단, 부츠 검색일 때만)
-            if "스키부츠" in q_text and any(x in raw_title for x in ["가방", "백팩", "양말", "깔창", "인솔", "히터"]):
-                continue
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "X-Naver-Client-Id": cid,
+            "X-Naver-Client-Secret": csec,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
 
-            mall = item.get("mallName", "")
-            link = item.get("link", "")
-            price = item.get("lprice", "")
-            if not link:
-                continue
+    try:
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return {
+            "ok": False,
+            "error": f"HTTP_{e.code}",
+            "detail": e.read().decode("utf-8", errors="ignore"),
+            "active_keywords": [],
+        }
+    except Exception as e:
+        return {"ok": False, "error": str(e), "active_keywords": []}
 
-            if "G마켓" in mall and "gmarket" not in found:
-                found["gmarket"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
-            elif "옥션" in mall and "auction" not in found:
-                found["auction"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
-            elif ("SSG" in mall or "이마트" in mall) and "emart" not in found:
-                found["emart"] = {"url": link, "title": raw_title, "price": price, "query": q_text}
+    active = []
+    for res in body.get("results", []):
+        ratios = [float(d.get("ratio", 0)) for d in res.get("data", [])]
+        if sum(ratios) > 0 and res.get("keywords"):
+            active.append(res["keywords"][0])
 
-        if len(found) == 3:
-            break
-
-    # 쿠팡은 시리즈 핵심 검색어로 모바일 검색 링크 제공
-    series_q = queries[2] if len(queries) > 2 else queries[0]
-    found["coupang"] = {"url": "", "title": series_q, "price": "", "query": series_q}
-    return found
-
+    return {"ok": True, "active_keywords": active, "raw": body}
 
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
-
 
 @app.get("/api/boots")
 def get_boots_db():
@@ -163,52 +157,33 @@ def get_boots_db():
         return json.load(f)
 
 @app.get("/api/debug-naver")
-def debug_naver_api():
-    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
-    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
-    if not cid or not csec:
-        return {
-            "status": "ENV_MISSING",
-            "has_id": bool(cid),
-            "has_secret": bool(csec),
-            "msg": "Render Environment 탭에 NAVER_CLIENT_ID 또는 NAVER_CLIENT_SECRET이 등록되지 않았습니다."
-        }
-
-    naver_host = ".".join(["openapi", "naver", "com"])
-    naver_path = "/".join(["", "v1", "search", "shop.json"])
-    test_url = f"https://{naver_host}{naver_path}?query={urllib.parse.quote('아토믹 스키부츠')}&display=5"
-    req = urllib.request.Request(
-        test_url,
-        headers={
-            "X-Naver-Client-Id": cid,
-            "X-Naver-Client-Secret": csec,
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=5.0) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            return {
-                "status": "SUCCESS",
-                "total_found": body.get("total", 0),
-                "sample_items": [
-                    {"mall": i.get("mallName"), "title": i.get("title"), "link": i.get("link")}
-                    for i in body.get("items", [])[:3]
-                ],
-            }
-    except urllib.error.HTTPError as e:
-        return {"status": "HTTP_ERROR", "code": e.code, "reason": e.read().decode("utf-8", errors="ignore")}
-    except Exception as e:
-        return {"status": "ERROR", "detail": str(e)}
+def debug_naver_insight():
+    return _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    items = _find_verified_products(keyword)
+    # 액세서리(양말·인솔·가방)는 쇼핑인사이트 부츠 카테고리 검증 없이 바로 검색어 연결
+    if "스키부츠" not in keyword:
+        return {
+            "keyword": keyword,
+            "best_keyword": keyword,
+            "markets": ["gmarket", "auction", "emart", "coupang"],
+        }
+
+    candidates = _build_insight_candidates(keyword)
+    insight = _call_shopping_insight(candidates)
+    active_list = insight.get("active_keywords", [])
+
+    # 쇼핑인사이트에서 실제 클릭량이 확인된 가장 구체적 키워드 선택
+    chosen = active_list[0] if active_list else (candidates[2] if len(candidates) > 2 else candidates[0])
+    final_kw = chosen if "스키부츠" in chosen else f"{chosen} 스키부츠"
+
     return {
         "keyword": keyword,
-        "markets": list(items.keys()),
-        "items": items,
+        "best_keyword": final_kw,
+        "verified_by_insight": bool(active_list),
+        "markets": ["gmarket", "auction", "emart", "coupang"],
     }
-
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):
@@ -236,7 +211,6 @@ def api_recommend(req: RecommendRequest):
     )
 
     return {"anatomy_summary": anatomy_summary, "top_recommendations": recommendations}
-
 
 @app.get("/static/logo.jpg")
 async def get_logo():
