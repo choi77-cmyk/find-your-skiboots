@@ -109,9 +109,9 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
         "keyword": kw_groups,
     }
 
-    # 네이버 클라우드 플랫폼(NCP) API Gateway 엔드포인트 및 인증 헤더
-    host = ".".join(["naveropenapi", "apigw", "ntruss", "com"])
-    path = "/".join(["", "datalab", "v1", "shopping", "category", "keywords"])
+    # 네이버 클라우드 플랫폼 NAVER API HUB 공식 쇼핑 인사이트 엔드포인트
+    host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
+    path = "/".join(["", "shopping", "v1", "category", "keywords"])
     url = f"https://{host}{path}"
 
     req = urllib.request.Request(
