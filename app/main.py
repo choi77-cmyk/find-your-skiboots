@@ -162,7 +162,9 @@ def debug_naver_insight():
     return _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
 
 @app.get("/api/stock")
-def check_market_stock(keyword: str):
+def check_market_stock(keyword: str, size: Optional[str] = None):
+    size_str = re.sub(r"[^0-9]", "", size or "")
+
     if "스키부츠" not in keyword:
         return {
             "keyword": keyword,
@@ -174,7 +176,6 @@ def check_market_stock(keyword: str):
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
 
-    # 쇼핑 인사이트에서 실제 클릭량이 확인된 키워드 우선 사용, 없으면 정제된 시리즈명 사용
     if active_list:
         chosen = active_list[0]
     elif len(candidates) > 2:
@@ -182,10 +183,11 @@ def check_market_stock(keyword: str):
     else:
         chosen = candidates[0] if candidates else keyword
 
-    # 쇼핑몰 검색 누락을 유발하는 영문 약어(LYT, GW, TD 등) 추가 정제
     cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
     base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
-    final_kw = f"{base_model} 스키부츠"
+
+    # 추천 사이즈(예: 255)가 전달되면 모델명 뒤에 결합해 해당 사이즈 재고 상품을 우선 조회
+    final_kw = f"{base_model} {size_str} 스키부츠" if size_str else f"{base_model} 스키부츠"
 
     return {
         "keyword": keyword,

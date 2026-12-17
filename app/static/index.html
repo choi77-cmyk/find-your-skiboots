@@ -609,9 +609,9 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["m", "coupang", "com"].join(".");
-        const p = ["", "nm", "search"].join("/");
-        return "https://" + h + p + "?q=" + q;
+        const h = ["www", "coupang", "com"].join(".");
+        const p = ["", "np", "search"].join("/");
+        return "https://" + h + p + "?component=&q=" + q + "&channel=user";
       }
 
       if (market === "emart") {
@@ -648,10 +648,18 @@
 
     function openCoupangClean(e, targetUrl) {
       e.preventDefault();
-      const win = window.open("", "_blank");
+      const win = window.open("about:blank", "_blank");
       if (win) {
         win.opener = null;
-        win.location.replace(targetUrl);
+        const safeUrl = targetUrl.replace(/"/g, "&quot;");
+        win.document.open();
+        win.document.write(
+          '<!DOCTYPE html><html><head>' +
+          '<meta name="referrer" content="never">' +
+          '<meta http-equiv="refresh" content="0;url=' + safeUrl + '">' +
+          '</head><body>쿠팡으로 안전하게 이동 중...</body></html>'
+        );
+        win.document.close();
       } else {
         window.location.href = targetUrl;
       }
@@ -821,8 +829,9 @@
       slice.forEach((boot, idx) => {
         const enFullName = `${boot.brand} ${boot.model}`;
         const koFullName = translateToKorean(enFullName);
-        const fallbackKw = `${koFullName} 스키부츠`;
-        const apiQuery = "/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`);
+        const fallbackKw = `${koFullName} ${mondo} 스키부츠`;
+        const apiQuery = "/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`)
+          + "&size=" + encodeURIComponent(mondo);
 
         fetch(apiQuery)
           .then((r) => (r.ok ? r.json() : Promise.reject()))
