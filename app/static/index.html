@@ -609,8 +609,8 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["www", "coupang", "com"].join(".");
-        const p = ["", "np", "search"].join("/");
+        const h = ["m", "coupang", "com"].join(".");
+        const p = ["", "nm", "search"].join("/");
         return "https://" + h + p + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
       }
 
@@ -620,19 +620,17 @@
       let merchant = market;
 
       if (market === "gmarket") {
-        // G마켓 스키부츠 정식 카테고리(300028542) 필터 적용
+        // 카테고리 강제 제한(&f=c:...) 제거 -> 전체 상품 정상 노출
         const h = ["www", "gmarket", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
-        targetUrl = "https://" + h + p + "?keyword=" + q + "&f=c:300028542";
+        targetUrl = "https://" + h + p + "?keyword=" + q;
       } else if (market === "auction") {
-        // 옥션 스키부츠 정식 카테고리 필터 적용
         const h = ["browse", "auction", "co", "kr"].join(".");
         const p = ["", "search"].join("/");
-        targetUrl = "https://" + h + p + "?keyword=" + q + "&s=1";
+        targetUrl = "https://" + h + p + "?keyword=" + q;
       } else if (market === "emart") {
-        // 링크프라이스 이마트몰 정식 머천트 코드(emartmall) + 표준 검색 경로
-        merchant = "emartmall";
-        const h = ["emart", "ssg", "com"].join(".");
+        merchant = "ssg";
+        const h = ["www", "ssg", "com"].join(".");
         const p = ["", "search.ssg"].join("/");
         targetUrl = "https://" + h + p + "?target=all&query=" + q;
       }
