@@ -5,7 +5,7 @@ import re
 from typing import Optional
 import urllib.parse
 import urllib.request
-
+import urllib.error
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -162,6 +162,43 @@ def get_boots_db():
     with open(BOOTS_DB_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
+@app.get("/api/debug-naver")
+def debug_naver_api():
+    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
+    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
+        return {
+            "status": "ENV_MISSING",
+            "has_id": bool(cid),
+            "has_secret": bool(csec),
+            "msg": "Render Environment 탭에 NAVER_CLIENT_ID 또는 NAVER_CLIENT_SECRET이 등록되지 않았습니다."
+        }
+
+    naver_host = ".".join(["openapi", "naver", "com"])
+    naver_path = "/".join(["", "v1", "search", "shop.json"])
+    test_url = f"https://{naver_host}{naver_path}?query={urllib.parse.quote('아토믹 스키부츠')}&display=5"
+    req = urllib.request.Request(
+        test_url,
+        headers={
+            "X-Naver-Client-Id": cid,
+            "X-Naver-Client-Secret": csec,
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5.0) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            return {
+                "status": "SUCCESS",
+                "total_found": body.get("total", 0),
+                "sample_items": [
+                    {"mall": i.get("mallName"), "title": i.get("title"), "link": i.get("link")}
+                    for i in body.get("items", [])[:3]
+                ],
+            }
+    except urllib.error.HTTPError as e:
+        return {"status": "HTTP_ERROR", "code": e.code, "reason": e.read().decode("utf-8", errors="ignore")}
+    except Exception as e:
+        return {"status": "ERROR", "detail": str(e)}
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
