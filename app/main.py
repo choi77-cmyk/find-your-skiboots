@@ -109,16 +109,17 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
         "keyword": kw_groups,
     }
 
-    host = ".".join(["openapi", "naver", "com"])
-    path = "/".join(["", "v1", "datalab", "shopping", "category", "keywords"])
+    # 네이버 클라우드 플랫폼(NCP) API Gateway 엔드포인트 및 인증 헤더
+    host = ".".join(["naveropenapi", "apigw", "ntruss", "com"])
+    path = "/".join(["", "datalab", "v1", "shopping", "category", "keywords"])
     url = f"https://{host}{path}"
 
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
         headers={
-            "X-Naver-Client-Id": cid,
-            "X-Naver-Client-Secret": csec,
+            "X-NCP-APIGW-API-KEY-ID": cid,
+            "X-NCP-APIGW-API-KEY": csec,
             "Content-Type": "application/json",
         },
         method="POST",
