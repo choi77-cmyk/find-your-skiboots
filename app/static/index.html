@@ -609,13 +609,12 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["www", "coupang", "com"].join(".");
-        const p = ["", "np", "search"].join("/");
-        return "https://" + h + p + "?component=&q=" + q + "&channel=user";
+        const h = ["m", "coupang", "com"].join(".");
+        const p = ["", "nm", "search"].join("/");
+        return "https://" + h + p + "?q=" + q;
       }
 
       if (market === "emart") {
-        // 이마트몰 전용 도메인(https://ssg.com) 표준 검색 직결
         const h = ["emart", "ssg", "com"].join(".");
         const p = ["", "search.ssg"].join("/");
         return "https://" + h + p + "?target=all&query=" + q;
@@ -647,9 +646,15 @@
       return "https://" + lpH + lpP + "?" + params;
     }
 
-    function openShopLink(e, url) {
+    function openCoupangClean(e, targetUrl) {
       e.preventDefault();
-      window.open(url, "_blank", "noopener,noreferrer");
+      const win = window.open("", "_blank");
+      if (win) {
+        win.opener = null;
+        win.location.replace(targetUrl);
+      } else {
+        window.location.href = targetUrl;
+      }
     }
 
     function selectLevel(level) {
@@ -771,7 +776,10 @@
           const meta = MARKET_META[m];
           if (!meta) return "";
           const url = makeMarketAffiliateUrl(m, bestKeyword);
-          return `<a href="${url}" onclick="openShopLink(event, this.href)" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+          if (m === "coupang") {
+            return `<a href="${url}" onclick="openCoupangClean(event, this.href)" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+          }
+          return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
         })
         .join("");
     }
