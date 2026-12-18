@@ -20,6 +20,7 @@ app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+SKI_BOOTS_CAT_ID = "50002872"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -41,7 +42,6 @@ EN_TO_KO_DICT = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
-
 class RecommendRequest(BaseModel):
     gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
@@ -51,28 +51,27 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
-
 def _to_ko(text: str) -> str:
     res = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
         res = res.replace(en, ko)
     return res
 
-
 def _clean_tokens(text: str) -> str:
     s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
-
 
 def _clean_search_kw(raw: str) -> str:
     c = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", raw, flags=re.IGNORECASE)
     b = re.sub(r"\s+", " ", c.replace("스키부츠", "")).strip()
     return f"{b} 스키부츠"
 
-
-def _build_search_steps(keyword: str) -> list[str]:
-    """1단계: 세부 모델명(한글) -> 2단계: 세부 모델명(영문) -> 3단계: 시리즈명(한글)"""
+def _build_insight_candidates(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
+    parts = clean.split()
+    brand_en = parts[0] if parts else ""
+    brand_ko = _to_ko(brand_en)
+
     core_en = _clean_tokens(clean)
     core_ko = _to_ko(core_en)
 
@@ -80,53 +79,72 @@ def _build_search_steps(keyword: str) -> list[str]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_ko(series_en)
 
-    raw_steps = [
-        _clean_search_kw(core_ko),
-        _clean_search_kw(core_en),
-        _clean_search_kw(series_ko),
+    raw_list = [
+        core_ko,
+        core_en,
+        series_ko,
+        series_en,
+        f"{brand_ko} 스키부츠" if brand_ko else clean,
     ]
-    return list(dict.fromkeys([s for s in raw_steps if len(s) > 5]))
+    return list(dict.fromkeys([x.strip() for x in raw_list if len(x.strip()) >= 2]))[:5]
 
-
-def _search_naver_shop(query: str) -> dict:
-    """네이버 쇼핑 검색 오픈 API 호출"""
+def _call_shopping_insight(candidates: list[str]) -> dict:
+    """기존 Render 환경변수(10자 ID / 40자 Secret)로 NAVER API HUB 호출"""
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
     csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not csec:
-        return {"ok": False, "error": "ENV_MISSING", "total": 0, "items": []}
+        return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
 
-    q = urllib.parse.quote(query)
-    host = ".".join(["openapi", "naver", "com"])
-    path = "/".join(["", "v1", "search", "shop.json"])
-    url = f"https://{host}{path}?query={q}&display=30&sort=sim"
+    end_dt = datetime.now(timezone.utc).date() - timedelta(days=1)
+    start_dt = end_dt - timedelta(days=365)
+
+    kw_groups = [
+        {"name": f"k{idx}", "param": [term]}
+        for idx, term in enumerate(candidates)
+    ]
+    payload = {
+        "startDate": start_dt.strftime("%Y-%m-%d"),
+        "endDate": end_dt.strftime("%Y-%m-%d"),
+        "timeUnit": "month",
+        "category": SKI_BOOTS_CAT_ID,
+        "keyword": kw_groups,
+    }
+
+    host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
+    path = "/".join(["", "shopping", "v1", "category", "keywords"])
+    url = f"https://{host}{path}"
 
     req = urllib.request.Request(
         url,
+        data=json.dumps(payload).encode("utf-8"),
         headers={
-            "X-Naver-Client-Id": cid,
-            "X-Naver-Client-Secret": csec,
+            "X-NCP-APIGW-API-KEY-ID": cid,
+            "X-NCP-APIGW-API-KEY": csec,
+            "Content-Type": "application/json",
         },
-        method="GET",
+        method="POST",
     )
+
     try:
-        with urllib.request.urlopen(req, timeout=3.0) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return {
-                "ok": True,
-                "total": int(data.get("total", 0)),
-                "items": data.get("items", []),
-            }
+        with urllib.request.urlopen(req, timeout=3.5) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return {
             "ok": False,
             "error": f"HTTP_{e.code}",
             "detail": e.read().decode("utf-8", errors="ignore"),
-            "total": 0,
-            "items": [],
+            "active_keywords": [],
         }
     except Exception as e:
-        return {"ok": False, "error": str(e), "total": 0, "items": []}
+        return {"ok": False, "error": str(e), "active_keywords": []}
 
+    active = []
+    for res in body.get("results", []):
+        ratios = [float(d.get("ratio", 0)) for d in res.get("data", [])]
+        if sum(ratios) > 0 and res.get("keywords"):
+            active.append(res["keywords"][0])
+
+    return {"ok": True, "active_keywords": active}
 
 def _extract_item_dict(item) -> dict:
     if isinstance(item, dict):
@@ -137,59 +155,41 @@ def _extract_item_dict(item) -> dict:
         return item.dict()
     return dict(vars(item))
 
-
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
 
-
 @app.get("/api/debug-naver")
-def debug_naver_shop():
+def debug_naver_hub():
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
     csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
-    res = _search_naver_shop("아토믹 호크스 스키부츠")
+    res = _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
     return {
         "ok": res["ok"],
-        "total": res["total"],
+        "active_keywords": res.get("active_keywords", []),
         "error": res.get("error"),
         "detail": res.get("detail", ""),
         "id_len": len(cid),
         "secret_len": len(csec),
-        "sample_malls": [it.get("mallName") for it in res.get("items", [])[:5]],
     }
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
+    all_markets = ["gmarket", "auction", "emart", "coupang"]
     if "스키부츠" not in keyword:
         return {
             "keyword": keyword,
             "in_stock": True,
             "best_keyword": keyword,
-            "markets": ["gmarket", "auction", "emart", "coupang"],
+            "markets": all_markets,
         }
 
-    step_queries = _build_search_steps(keyword)
-    found_items = []
-    chosen_kw = step_queries[0] if step_queries else keyword
-    api_worked = False
+    candidates = _build_insight_candidates(keyword)
+    insight = _call_shopping_insight(candidates)
+    active_list = insight.get("active_keywords", [])
 
-    for q_text in step_queries:
-        res = _search_naver_shop(q_text)
-        if res["ok"]:
-            api_worked = True
-            # 스키부츠 실제 상품만 필터링 (단순 액세서리·가방 제외)
-            valid_items = [
-                it for it in res["items"]
-                if "가방" not in str(it.get("title", ""))
-                and "백팩" not in str(it.get("title", ""))
-                and "양말" not in str(it.get("title", ""))
-            ]
-            if res["total"] > 0 and valid_items:
-                found_items = valid_items
-                chosen_kw = q_text
-                break
-
-    if api_worked and not found_items:
+    # API 정상 작동 시 실제 국내 검색·거래 이력이 전혀 없는 단종/미수입 모델 제외
+    if insight.get("ok") and not active_list:
         return {
             "keyword": keyword,
             "in_stock": False,
@@ -197,38 +197,16 @@ def check_market_stock(keyword: str):
             "markets": [],
         }
 
-    if not api_worked:
-        return {
-            "keyword": keyword,
-            "in_stock": True,
-            "best_keyword": chosen_kw,
-            "markets": ["gmarket", "auction", "emart", "coupang"],
-        }
-
-    # 실제 검색된 상품들의 판매처(mallName)를 분석해 입점 쇼핑몰 매칭
-    malls_text = " ".join(str(it.get("mallName", "")) for it in found_items).lower()
-    valid_markets = []
-    if "g마켓" in malls_text or "지마켓" in malls_text:
-        valid_markets.append("gmarket")
-    if "옥션" in malls_text:
-        valid_markets.append("auction")
-    if "이마트" in malls_text or "ssg" in malls_text or "신세계" in malls_text:
-        valid_markets.append("emart")
-    if "쿠팡" in malls_text:
-        valid_markets.append("coupang")
-
-    # 네이버 쇼핑에 실제 판매 상품은 있으나 입점 몰이 스마트스토어/네이버페이 위주인 경우
-    # 쿠팡 및 오픈마켓 검색으로 연결되도록 기본 4대 몰 활성화
-    if not valid_markets:
-        valid_markets = ["gmarket", "auction", "emart", "coupang"]
+    # 거래가 확인된 키워드 중 가장 구체적인 모델명/시리즈명 선택
+    raw_best = active_list[0] if active_list else (candidates[0] if candidates else keyword)
+    best_kw = _clean_search_kw(raw_best)
 
     return {
         "keyword": keyword,
         "in_stock": True,
-        "best_keyword": chosen_kw,
-        "markets": valid_markets,
+        "best_keyword": best_kw,
+        "markets": all_markets,
     }
-
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):
@@ -279,7 +257,6 @@ def api_recommend(req: RecommendRequest):
         "anatomy_summary": anatomy_summary,
         "top_recommendations": filtered_recs[:10],
     }
-
 
 @app.get("/static/logo.jpg")
 async def get_logo():
