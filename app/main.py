@@ -1,4 +1,5 @@
-from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,6 @@ app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-SKI_BOOTS_CAT_ID = "50002872"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -42,6 +42,16 @@ EN_TO_KO_DICT = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
+MARKET_DOMAINS = {
+    "gmarket": "gmarket.co.kr",
+    "auction": "auction.co.kr",
+    "emart": "ssg.com",
+    "coupang": "coupang.com",
+}
+
+_STOCK_CACHE: dict[str, tuple[float, dict]] = {}
+
+
 class RecommendRequest(BaseModel):
     gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
@@ -51,26 +61,30 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
+
 def _to_ko(text: str) -> str:
     res = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
         res = res.replace(en, ko)
     return res
 
+
 def _clean_tokens(text: str) -> str:
     s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
+
 
 def _clean_search_kw(raw: str) -> str:
     c = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", raw, flags=re.IGNORECASE)
     b = re.sub(r"\s+", " ", c.replace("스키부츠", "")).strip()
     return f"{b} 스키부츠"
 
-def _build_insight_candidates(keyword: str) -> list[str]:
+
+def _build_search_steps(keyword: str) -> list[str]:
+    """1단계: 세부 모델명(한글) -> 2단계: 시리즈명(한글) -> 3단계: 브랜드명(한글)"""
     clean = keyword.replace("스키부츠", "").strip()
     parts = clean.split()
-    brand_en = parts[0] if parts else ""
-    brand_ko = _to_ko(brand_en)
+    brand_ko = _to_ko(parts[0]) if parts else ""
 
     core_en = _clean_tokens(clean)
     core_ko = _to_ko(core_en)
@@ -79,72 +93,61 @@ def _build_insight_candidates(keyword: str) -> list[str]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_ko(series_en)
 
-    raw_list = [
-        core_ko,
-        core_en,
-        series_ko,
-        series_en,
-        f"{brand_ko} 스키부츠" if brand_ko else clean,
+    raw_steps = [
+        _clean_search_kw(core_ko),
+        _clean_search_kw(series_ko),
+        f"{brand_ko} 스키부츠" if brand_ko else "",
     ]
-    return list(dict.fromkeys([x.strip() for x in raw_list if len(x.strip()) >= 2]))[:5]
+    return list(dict.fromkeys([s for s in raw_steps if len(s) > 5]))
 
-def _call_shopping_insight(candidates: list[str]) -> dict:
-    """기존 Render 환경변수(10자 ID / 40자 Secret)로 NAVER API HUB 호출"""
+
+def _call_ncp_webkr(query: str, display: int = 10) -> dict:
+    """NAVER API HUB(10자/40자 키) 웹문서 검색 API 호출"""
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
     csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not csec:
-        return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
+        return {"ok": False, "error": "ENV_MISSING", "total": 0, "items": []}
 
-    end_dt = datetime.now(timezone.utc).date() - timedelta(days=1)
-    start_dt = end_dt - timedelta(days=365)
-
-    kw_groups = [
-        {"name": f"k{idx}", "param": [term]}
-        for idx, term in enumerate(candidates)
-    ]
-    payload = {
-        "startDate": start_dt.strftime("%Y-%m-%d"),
-        "endDate": end_dt.strftime("%Y-%m-%d"),
-        "timeUnit": "month",
-        "category": SKI_BOOTS_CAT_ID,
-        "keyword": kw_groups,
-    }
-
+    q = urllib.parse.quote(query)
     host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
-    path = "/".join(["", "shopping", "v1", "category", "keywords"])
-    url = f"https://{host}{path}"
+    path = "/".join(["", "naver-search", "v1", "webkr.json"])
+    url = f"https://{host}{path}?query={q}&display={display}"
 
     req = urllib.request.Request(
         url,
-        data=json.dumps(payload).encode("utf-8"),
         headers={
             "X-NCP-APIGW-API-KEY-ID": cid,
             "X-NCP-APIGW-API-KEY": csec,
-            "Content-Type": "application/json",
         },
-        method="POST",
+        method="GET",
     )
-
     try:
-        with urllib.request.urlopen(req, timeout=3.5) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=3.0) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return {
+                "ok": True,
+                "total": int(data.get("total", 0)),
+                "items": data.get("items", []),
+            }
     except urllib.error.HTTPError as e:
         return {
             "ok": False,
             "error": f"HTTP_{e.code}",
             "detail": e.read().decode("utf-8", errors="ignore"),
-            "active_keywords": [],
+            "total": 0,
+            "items": [],
         }
     except Exception as e:
-        return {"ok": False, "error": str(e), "active_keywords": []}
+        return {"ok": False, "error": str(e), "total": 0, "items": []}
 
-    active = []
-    for res in body.get("results", []):
-        ratios = [float(d.get("ratio", 0)) for d in res.get("data", [])]
-        if sum(ratios) > 0 and res.get("keywords"):
-            active.append(res["keywords"][0])
 
-    return {"ok": True, "active_keywords": active}
+def _check_single_market_webkr(market: str, kw: str) -> bool:
+    domain = MARKET_DOMAINS[market]
+    res = _call_ncp_webkr(f"{kw} site:{domain}", display=5)
+    if not res.get("ok"):
+        return True
+    return res.get("total", 0) > 0 and len(res.get("items", [])) > 0
+
 
 def _extract_item_dict(item) -> dict:
     if isinstance(item, dict):
@@ -155,41 +158,23 @@ def _extract_item_dict(item) -> dict:
         return item.dict()
     return dict(vars(item))
 
+
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
 
+
 @app.get("/api/debug-naver")
-def debug_naver_hub():
-    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
-    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
-    res = _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
+def debug_naver_webkr():
+    """NAVER API HUB 웹문서 검색 API 정상 작동 확인용"""
+    res = _call_ncp_webkr("아토믹 호크스 스키부츠 site:gmarket.co.kr", display=5)
     return {
         "ok": res["ok"],
-        "active_keywords": res.get("active_keywords", []),
+        "total": res["total"],
         "error": res.get("error"),
         "detail": res.get("detail", ""),
-        "id_len": len(cid),
-        "secret_len": len(csec),
+        "sample_titles": [it.get("title", "")[:40] for it in res.get("items", [])[:3]],
     }
-
-_BRAND_CACHE: dict[str, tuple[float, bool]] = {}
-
-
-def _is_brand_active(brand_kw: str) -> bool:
-    """브랜드 대표 키워드로 국내 스키부츠 카테고리 거래 여부를 확인하고 6시간 캐싱"""
-    now_ts = datetime.now(timezone.utc).timestamp()
-    cached = _BRAND_CACHE.get(brand_kw)
-    if cached and (now_ts - cached[0]) < 21600:
-        return cached[1]
-
-    res = _call_shopping_insight([brand_kw])
-    if not res.get("ok"):
-        return True
-
-    is_active = len(res.get("active_keywords", [])) > 0
-    _BRAND_CACHE[brand_kw] = (now_ts, is_active)
-    return is_active
 
 
 @app.get("/api/stock")
@@ -203,32 +188,59 @@ def check_market_stock(keyword: str):
             "markets": all_markets,
         }
 
-    candidates = _build_insight_candidates(keyword)
-    brand_kw = candidates[-1] if candidates else "스키부츠"
+    now_ts = datetime.now(timezone.utc).timestamp()
+    cached = _STOCK_CACHE.get(keyword)
+    if cached and (now_ts - cached[0]) < 10800:
+        return cached[1]
 
-    if not _is_brand_active(brand_kw):
-        return {
+    steps = _build_search_steps(keyword)
+    valid_markets = []
+    chosen_kw = steps[0] if steps else keyword
+
+    # 1단계(세부 모델명) -> 2단계(시리즈명) 순으로 4대 몰 실제 색인 상품 유무 병렬 검증
+    for q_text in steps[:2]:
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            futures = {
+                m: executor.submit(_check_single_market_webkr, m, q_text)
+                for m in all_markets
+            }
+            found = [m for m in all_markets if futures[m].result()]
+        if found:
+            valid_markets = found
+            chosen_kw = q_text
+            break
+
+    # 세부 모델·시리즈 모두 0건이면 브랜드 단위로 한 번 더 확인 후 안전 연결
+    if not valid_markets and len(steps) >= 3:
+        brand_kw = steps[2]
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            futures = {
+                m: executor.submit(_check_single_market_webkr, m, brand_kw)
+                for m in all_markets
+            }
+            found = [m for m in all_markets if futures[m].result()]
+        if found:
+            valid_markets = found
+            chosen_kw = steps[1] if len(steps) > 1 else brand_kw
+
+    if not valid_markets:
+        result = {
             "keyword": keyword,
             "in_stock": False,
             "best_keyword": "",
             "markets": [],
         }
+    else:
+        result = {
+            "keyword": keyword,
+            "in_stock": True,
+            "best_keyword": chosen_kw,
+            "markets": valid_markets,
+        }
 
-    # 세부 플렉스 숫자(90, 100 등)가 붙어 쇼핑몰 검색이 0건이 되는 것을 막기 위해
-    # 시리즈명(candidates[2])을 최우선 검색어로 사용
-    raw_best = (
-        candidates[2]
-        if len(candidates) > 2
-        else (candidates[0] if candidates else keyword)
-    )
-    best_kw = _clean_search_kw(raw_best)
+    _STOCK_CACHE[keyword] = (now_ts, result)
+    return result
 
-    return {
-        "keyword": keyword,
-        "in_stock": True,
-        "best_keyword": best_kw,
-        "markets": all_markets,
-    }
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):
@@ -279,6 +291,7 @@ def api_recommend(req: RecommendRequest):
         "anatomy_summary": anatomy_summary,
         "top_recommendations": filtered_recs[:10],
     }
+
 
 @app.get("/static/logo.jpg")
 async def get_logo():
