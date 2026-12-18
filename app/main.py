@@ -166,8 +166,9 @@ def _call_shopping_insight(terms: list[str]) -> dict:
             active.append(res["keywords"][0])
 
     return {"ok": True, "active_keywords": active}
+
 def _call_ncp_webkr(query: str, display: int = 5) -> dict:
-    """2. NAVER API HUB 웹문서 검색 API 호출"""
+    """2. NAVER API HUB 웹문서 검색 API 정식 경로 호출"""
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
     csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not csec:
@@ -175,8 +176,8 @@ def _call_ncp_webkr(query: str, display: int = 5) -> dict:
 
     q = urllib.parse.quote(query)
     host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
-    path = "/".join(["", "naver-search", "v1", "webkr.json"])
-    url = f"https://{host}{path}?query={q}&display={display}"
+    path = "/".join(["", "search", "v1", "webkr"])
+    url = f"https://{host}{path}?query={q}&display={display}&format=json"
 
     req = urllib.request.Request(
         url,
@@ -204,6 +205,7 @@ def _call_ncp_webkr(query: str, display: int = 5) -> dict:
         }
     except Exception as e:
         return {"ok": False, "error": str(e), "total": 0, "items": []}
+
 
 
 def _check_market_webkr(market: str, kw: str) -> bool:
