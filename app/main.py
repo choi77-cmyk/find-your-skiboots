@@ -7,14 +7,13 @@ from typing import Optional
 import urllib.error
 import urllib.parse
 import urllib.request
-
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-
 from app.matching import recommender
 from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
+
 
 app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
@@ -184,6 +183,40 @@ MAJOR_KR_BRANDS = (
     "로시뇰", "달벨로", "피셔", "케이투",
 )
 
+from concurrent.futures import ThreadPoolExecutor
+
+def _has_real_items(market: str, query: str) -> bool:
+    """각 쇼핑몰 검색 결과 페이지에 실제 상품이 1건 이상 있는지 사전 검증"""
+    q = urllib.parse.quote(query)
+    if market == "gmarket":
+        url = f"https://gmarket.co.kr{q}"
+        no_result_signs = ["검색결과가 없습니다", "검색 결과가 없습니다", "일치하는 상품이 없습니다"]
+    elif market == "auction":
+        url = f"https://auction.co.kr{q}"
+        no_result_signs = ["검색결과가 없습니다", "검색 결과가 없습니다", "일치하는 상품이 없습니다"]
+    elif market == "emart":
+        url = f"https://ssg.com{q}"
+        no_result_signs = ["검색결과가 없습니다", "검색 결과가 없습니다", "일치하는 상품이 없습니다"]
+    else:
+        return True
+
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "ko-KR,ko;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=2.5) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+            return not any(sign in html for sign in no_result_signs)
+    except Exception:
+        return True
+
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
     if "스키부츠" not in keyword:
@@ -197,10 +230,44 @@ def check_market_stock(keyword: str):
     candidates = _build_insight_candidates(keyword)
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
-    is_major = any(b in keyword.lower() for b in MAJOR_KR_BRANDS)
 
-    # 국내 미수입 비주류 브랜드이면서 1년 치(겨울 성수기 포함) 클릭량도 0인 경우만 재고 없음 처리
-    if insight.get("ok") and not active_list and not is_major:
+    # 1순위: 세부 모델명 / 2순위: 시리즈명(플렉스 숫자 제외)
+    first_raw = active_list[0] if active_list else candidates[0]
+    second_raw = candidates[2] if len(candidates) > 2 else first_raw
+
+    def _clean_kw(raw: str) -> str:
+        c = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", raw, flags=re.IGNORECASE)
+        b = re.sub(r"\s+", " ", c.replace("스키부츠", "")).strip()
+        return f"{b} 스키부츠"
+
+    primary_kw = _clean_kw(first_raw)
+    fallback_kw = _clean_kw(second_raw)
+
+    check_markets = ["gmarket", "auction", "emart"]
+    valid_markets = []
+
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        futures = {m: executor.submit(_has_real_items, m, primary_kw) for m in check_markets}
+        for m, fut in futures.items():
+            if fut.result():
+                valid_markets.append(m)
+
+    chosen_kw = primary_kw
+
+    # 세부 모델명으로 3대 몰 모두 0건이면 시리즈명(fallback_kw)으로 자동 한 단계 넓혀서 재검증
+    if not valid_markets and fallback_kw != primary_kw:
+        chosen_kw = fallback_kw
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            futures = {m: executor.submit(_has_real_items, m, fallback_kw) for m in check_markets}
+            for m, fut in futures.items():
+                if fut.result():
+                    valid_markets.append(m)
+
+    # 쇼핑인사이트에서 최근 거래가 확인되었거나 실제 몰에 상품이 있으면 쿠팡 버튼도 함께 노출
+    if valid_markets or active_list:
+        valid_markets.append("coupang")
+
+    if not valid_markets:
         return {
             "keyword": keyword,
             "in_stock": False,
@@ -208,23 +275,11 @@ def check_market_stock(keyword: str):
             "markets": [],
         }
 
-    # 1년 성수기 데이터에서 검증된 키워드 우선 사용, 없으면 시리즈명(candidates[2]) 사용
-    if active_list:
-        chosen = active_list[0]
-    elif len(candidates) > 2:
-        chosen = candidates[2]
-    else:
-        chosen = candidates[0] if candidates else keyword
-
-    cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
-    base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
-    final_kw = f"{base_model} 스키부츠"
-
     return {
         "keyword": keyword,
         "in_stock": True,
-        "best_keyword": final_kw,
-        "markets": ["gmarket", "auction", "emart", "coupang"],
+        "best_keyword": chosen_kw,
+        "markets": valid_markets,
     }
 
 @app.post("/api/v1/recommend")
@@ -269,7 +324,6 @@ def api_recommend(req: RecommendRequest):
         filtered_recs.append(item)
 
     return {"anatomy_summary": anatomy_summary, "top_recommendations": filtered_recs[:10]}
-
 
 @app.get("/static/logo.jpg")
 async def get_logo():
