@@ -609,9 +609,7 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        const h = ["www", "coupang", "com"].join(".");
-        const p = ["", "np", "search"].join("/");
-        return "https://" + h + p + "?component=&q=" + q + "&channel=user";
+        return COUPANG_OFFICIAL_URL;
       }
 
       if (market === "emart") {
@@ -646,23 +644,17 @@
       return "https://" + lpH + lpP + "?" + params;
     }
 
-    function openCoupangClean(e, targetUrl) {
+    const COUPANG_HOST = ["link", "coupang", "com"].join(".");
+    const COUPANG_PATH = ["", "a", "jzVc4FDx4m"].join("/");
+    const COUPANG_OFFICIAL_URL = "https://" + COUPANG_HOST + COUPANG_PATH;
+
+    function openCoupangWithCopy(e, keyword) {
       e.preventDefault();
-      const win = window.open("about:blank", "_blank");
-      if (win) {
-        win.opener = null;
-        const safeUrl = targetUrl.replace(/"/g, "&quot;");
-        win.document.open();
-        win.document.write(
-          '<!DOCTYPE html><html><head>' +
-          '<meta name="referrer" content="never">' +
-          '<meta http-equiv="refresh" content="0;url=' + safeUrl + '">' +
-          '</head><body>쿠팡으로 안전하게 이동 중...</body></html>'
-        );
-        win.document.close();
-      } else {
-        window.location.href = targetUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(keyword).catch(() => {});
       }
+      alert("[" + keyword + "] 검색어가 복사되었습니다.\n열리는 쿠팡 검색창에 붙여넣기 해주세요!");
+      window.open(COUPANG_OFFICIAL_URL, "_blank", "noopener,noreferrer");
     }
 
     function selectLevel(level) {
@@ -783,10 +775,11 @@
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          const url = makeMarketAffiliateUrl(m, bestKeyword);
           if (m === "coupang") {
-            return `<a href="${url}" onclick="openCoupangClean(event, this.href)" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+            const safeKw = bestKeyword.replace(/'/g, "\\'");
+            return `<a href="${COUPANG_OFFICIAL_URL}" onclick="openCoupangWithCopy(event, '${safeKw}')" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
           }
+          const url = makeMarketAffiliateUrl(m, bestKeyword);
           return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
         })
         .join("");
