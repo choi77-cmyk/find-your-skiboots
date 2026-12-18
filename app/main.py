@@ -183,6 +183,7 @@ def check_market_stock(keyword: str):
     if "스키부츠" not in keyword:
         return {
             "keyword": keyword,
+            "in_stock": True,
             "best_keyword": keyword,
             "markets": ["gmarket", "auction", "emart", "coupang"],
         }
@@ -191,7 +192,17 @@ def check_market_stock(keyword: str):
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
 
-    chosen = active_list[0] if active_list else (candidates[0] if candidates else keyword)
+    # 1. API 통신 자체가 정상이고, 5개 후보군 모두 최근 거래/클릭량이 0인 경우 -> 국내 미유통/품절 판정
+    if insight.get("ok") and not active_list:
+        return {
+            "keyword": keyword,
+            "in_stock": False,
+            "best_keyword": "",
+            "markets": [],
+        }
+
+    # 2. 실제 클릭량이 확인된 가장 구체적인 키워드 선택 (API 일시 오류 시에만 기본 후보 사용)
+    chosen = active_list[0] if active_list else (candidates[2] if len(candidates) > 2 else candidates[0])
 
     cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
     base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
@@ -199,11 +210,10 @@ def check_market_stock(keyword: str):
 
     return {
         "keyword": keyword,
+        "in_stock": True,
         "best_keyword": final_kw,
-        "verified_by_insight": bool(active_list),
         "markets": ["gmarket", "auction", "emart", "coupang"],
     }
-
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):

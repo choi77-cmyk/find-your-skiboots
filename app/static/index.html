@@ -849,11 +849,19 @@
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
-            if (box) {
-              const mkts = data.markets || defaultMkts;
-              const bestKw = data.best_keyword || fallbackKw;
-              box.innerHTML = renderMarketButtonsHtml(mkts, bestKw);
+            if (!box) return;
+
+            if (data.in_stock === false) {
+              box.innerHTML = `
+                <div style="grid-column:1/-1;text-align:center;padding:12px;border-radius:8px;background:rgba(255,99,99,0.12);color:#ff8a8a;font-size:0.85rem;font-weight:600;">
+                  ⚠️ 현재 국내 4대 몰 유통 재고 없음 (오프라인 전문샵 문의 권장)
+                </div>`;
+              return;
             }
+
+            const mkts = data.markets || defaultMkts;
+            const bestKw = data.best_keyword || fallbackKw;
+            box.innerHTML = renderMarketButtonsHtml(mkts, bestKw);
           })
           .catch(() => {
             const box = document.getElementById(`market-btns-${idx}`);
