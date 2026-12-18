@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -21,6 +21,7 @@ app = FastAPI(title="FIND_YOUR_SKIBOOTS API")
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+SKI_BOOTS_CAT_ID = "50002872"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -64,24 +65,26 @@ class RecommendRequest(BaseModel):
 
 def _to_ko(text: str) -> str:
     res = text
-    for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
+    items = sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True)
+    for en, ko in items:
         res = res.replace(en, ko)
     return res
 
 
 def _clean_tokens(text: str) -> str:
-    s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
+    pat = r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b"
+    s = re.sub(pat, "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
 
 
 def _clean_search_kw(raw: str) -> str:
-    c = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", raw, flags=re.IGNORECASE)
+    pat = r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b"
+    c = re.sub(pat, "", raw, flags=re.IGNORECASE)
     b = re.sub(r"\s+", " ", c.replace("스키부츠", "")).strip()
     return f"{b} 스키부츠"
 
 
-def _build_search_steps(keyword: str) -> list[str]:
-    """1단계: 세부 모델명(한글) -> 2단계: 시리즈명(한글) -> 3단계: 브랜드명(한글)"""
+def _build_candidates(keyword: str) -> dict:
     clean = keyword.replace("스키부츠", "").strip()
     parts = clean.split()
     brand_ko = _to_ko(parts[0]) if parts else ""
@@ -93,16 +96,78 @@ def _build_search_steps(keyword: str) -> list[str]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_ko(series_en)
 
-    raw_steps = [
-        _clean_search_kw(core_ko),
-        _clean_search_kw(series_ko),
-        f"{brand_ko} 스키부츠" if brand_ko else "",
-    ]
-    return list(dict.fromkeys([s for s in raw_steps if len(s) > 5]))
+    detail_kw = _clean_search_kw(core_ko)
+    series_kw = _clean_search_kw(series_ko)
+    brand_kw = f"{brand_ko} 스키부츠" if brand_ko else detail_kw
+
+    raw_terms = [core_ko, series_ko, series_en, brand_kw]
+    insight_terms = list(dict.fromkeys([
+        t for t in raw_terms if len(t.strip()) >= 2
+    ]))[:5]
+
+    return {
+        "detail_kw": detail_kw,
+        "series_kw": series_kw,
+        "brand_kw": brand_kw,
+        "insight_terms": insight_terms,
+    }
 
 
-def _call_ncp_webkr(query: str, display: int = 10) -> dict:
-    """NAVER API HUB(10자/40자 키) 웹문서 검색 API 호출"""
+def _call_shopping_insight(terms: list[str]) -> dict:
+    """1. NAVER API HUB 쇼핑인사이트 API 호출"""
+    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
+    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
+        return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
+
+    end_dt = datetime.now(timezone.utc).date() - timedelta(days=1)
+    start_dt = end_dt - timedelta(days=365)
+
+    kw_groups = [{"name": f"k{i}", "param": [t]} for i, t in enumerate(terms)]
+    payload = {
+        "startDate": start_dt.strftime("%Y-%m-%d"),
+        "endDate": end_dt.strftime("%Y-%m-%d"),
+        "timeUnit": "month",
+        "category": SKI_BOOTS_CAT_ID,
+        "keyword": kw_groups,
+    }
+
+    host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
+    path = "/".join(["", "shopping", "v1", "category", "keywords"])
+    url = f"https://{host}{path}"
+
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "X-NCP-APIGW-API-KEY-ID": cid,
+            "X-NCP-APIGW-API-KEY": csec,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=3.0) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return {
+            "ok": False,
+            "error": f"HTTP_{e.code}",
+            "detail": e.read().decode("utf-8", errors="ignore"),
+            "active_keywords": [],
+        }
+    except Exception as e:
+        return {"ok": False, "error": str(e), "active_keywords": []}
+
+    active = []
+    for res in body.get("results", []):
+        ratios = [float(d.get("ratio", 0)) for d in res.get("data", [])]
+        if sum(ratios) > 0 and res.get("keywords"):
+            active.append(res["keywords"][0])
+
+    return {"ok": True, "active_keywords": active}
+def _call_ncp_webkr(query: str, display: int = 5) -> dict:
+    """2. NAVER API HUB 웹문서 검색 API 호출"""
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
     csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not csec:
@@ -141,7 +206,7 @@ def _call_ncp_webkr(query: str, display: int = 10) -> dict:
         return {"ok": False, "error": str(e), "total": 0, "items": []}
 
 
-def _check_single_market_webkr(market: str, kw: str) -> bool:
+def _check_market_webkr(market: str, kw: str) -> bool:
     domain = MARKET_DOMAINS[market]
     res = _call_ncp_webkr(f"{kw} site:{domain}", display=5)
     if not res.get("ok"):
@@ -165,15 +230,25 @@ def serve_index():
 
 
 @app.get("/api/debug-naver")
-def debug_naver_webkr():
-    """NAVER API HUB 웹문서 검색 API 정상 작동 확인용"""
-    res = _call_ncp_webkr("아토믹 호크스 스키부츠 site:gmarket.co.kr", display=5)
+def debug_both_naver_apis():
+    """쇼핑인사이트와 웹문서 검색 API 2종 동시 정상 작동 진단"""
+    insight_res = _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠"])
+    webkr_res = _call_ncp_webkr("아토믹 호크스 스키부츠 site:gmarket.co.kr", display=3)
+    samples = [it.get("title", "")[:40] for it in webkr_res.get("items", [])]
     return {
-        "ok": res["ok"],
-        "total": res["total"],
-        "error": res.get("error"),
-        "detail": res.get("detail", ""),
-        "sample_titles": [it.get("title", "")[:40] for it in res.get("items", [])[:3]],
+        "shopping_insight": {
+            "ok": insight_res["ok"],
+            "active_keywords": insight_res.get("active_keywords", []),
+            "error": insight_res.get("error"),
+            "detail": insight_res.get("detail", ""),
+        },
+        "web_search": {
+            "ok": webkr_res["ok"],
+            "total": webkr_res["total"],
+            "error": webkr_res.get("error"),
+            "detail": webkr_res.get("detail", ""),
+            "sample_titles": samples,
+        },
     }
 
 
@@ -193,15 +268,32 @@ def check_market_stock(keyword: str):
     if cached and (now_ts - cached[0]) < 10800:
         return cached[1]
 
-    steps = _build_search_steps(keyword)
-    valid_markets = []
-    chosen_kw = steps[0] if steps else keyword
+    info = _build_candidates(keyword)
+    detail_kw = info["detail_kw"]
+    series_kw = info["series_kw"]
+    brand_kw = info["brand_kw"]
 
-    # 1단계(세부 모델명) -> 2단계(시리즈명) 순으로 4대 몰 실제 색인 상품 유무 병렬 검증
-    for q_text in steps[:2]:
+    # 1단계: 쇼핑인사이트로 국내 스키부츠 카테고리 내 거래 이력 확인
+    insight = _call_shopping_insight(info["insight_terms"])
+    active_list = insight.get("active_keywords", [])
+    if insight.get("ok") and not active_list:
+        result = {
+            "keyword": keyword,
+            "in_stock": False,
+            "best_keyword": "",
+            "markets": [],
+        }
+        _STOCK_CACHE[keyword] = (now_ts, result)
+        return result
+
+    # 2단계: 웹문서 검색으로 4대 쇼핑몰별 실제 상품 페이지 존재 여부 병렬 검증
+    valid_markets = []
+    chosen_kw = detail_kw
+
+    for q_text in list(dict.fromkeys([detail_kw, series_kw])):
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {
-                m: executor.submit(_check_single_market_webkr, m, q_text)
+                m: executor.submit(_check_market_webkr, m, q_text)
                 for m in all_markets
             }
             found = [m for m in all_markets if futures[m].result()]
@@ -210,34 +302,23 @@ def check_market_stock(keyword: str):
             chosen_kw = q_text
             break
 
-    # 세부 모델·시리즈 모두 0건이면 브랜드 단위로 한 번 더 확인 후 안전 연결
-    if not valid_markets and len(steps) >= 3:
-        brand_kw = steps[2]
+    # 세부 모델/시리즈가 웹문서에서 0건이라도 쇼핑인사이트 거래가 확인된 브랜드면 시리즈명으로 안전 연결
+    if not valid_markets and active_list:
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {
-                m: executor.submit(_check_single_market_webkr, m, brand_kw)
+                m: executor.submit(_check_market_webkr, m, brand_kw)
                 for m in all_markets
             }
             found = [m for m in all_markets if futures[m].result()]
-        if found:
-            valid_markets = found
-            chosen_kw = steps[1] if len(steps) > 1 else brand_kw
+        valid_markets = found if found else all_markets
+        chosen_kw = series_kw
 
-    if not valid_markets:
-        result = {
-            "keyword": keyword,
-            "in_stock": False,
-            "best_keyword": "",
-            "markets": [],
-        }
-    else:
-        result = {
-            "keyword": keyword,
-            "in_stock": True,
-            "best_keyword": chosen_kw,
-            "markets": valid_markets,
-        }
-
+    result = {
+        "keyword": keyword,
+        "in_stock": len(valid_markets) > 0,
+        "best_keyword": chosen_kw if valid_markets else "",
+        "markets": valid_markets,
+    }
     _STOCK_CACHE[keyword] = (now_ts, result)
     return result
 
