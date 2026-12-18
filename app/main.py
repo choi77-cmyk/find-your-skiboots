@@ -173,6 +173,25 @@ def debug_naver_hub():
         "secret_len": len(csec),
     }
 
+_BRAND_CACHE: dict[str, tuple[float, bool]] = {}
+
+
+def _is_brand_active(brand_kw: str) -> bool:
+    """브랜드 대표 키워드로 국내 스키부츠 카테고리 거래 여부를 확인하고 6시간 캐싱"""
+    now_ts = datetime.now(timezone.utc).timestamp()
+    cached = _BRAND_CACHE.get(brand_kw)
+    if cached and (now_ts - cached[0]) < 21600:
+        return cached[1]
+
+    res = _call_shopping_insight([brand_kw])
+    if not res.get("ok"):
+        return True
+
+    is_active = len(res.get("active_keywords", [])) > 0
+    _BRAND_CACHE[brand_kw] = (now_ts, is_active)
+    return is_active
+
+
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
     all_markets = ["gmarket", "auction", "emart", "coupang"]
@@ -185,11 +204,9 @@ def check_market_stock(keyword: str):
         }
 
     candidates = _build_insight_candidates(keyword)
-    insight = _call_shopping_insight(candidates)
-    active_list = insight.get("active_keywords", [])
+    brand_kw = candidates[-1] if candidates else "스키부츠"
 
-    # API 정상 작동 시 실제 국내 검색·거래 이력이 전혀 없는 단종/미수입 모델 제외
-    if insight.get("ok") and not active_list:
+    if not _is_brand_active(brand_kw):
         return {
             "keyword": keyword,
             "in_stock": False,
@@ -197,8 +214,13 @@ def check_market_stock(keyword: str):
             "markets": [],
         }
 
-    # 거래가 확인된 키워드 중 가장 구체적인 모델명/시리즈명 선택
-    raw_best = active_list[0] if active_list else (candidates[0] if candidates else keyword)
+    # 세부 플렉스 숫자(90, 100 등)가 붙어 쇼핑몰 검색이 0건이 되는 것을 막기 위해
+    # 시리즈명(candidates[2])을 최우선 검색어로 사용
+    raw_best = (
+        candidates[2]
+        if len(candidates) > 2
+        else (candidates[0] if candidates else keyword)
+    )
     best_kw = _clean_search_kw(raw_best)
 
     return {
