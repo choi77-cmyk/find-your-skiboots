@@ -99,7 +99,7 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
         return {"ok": False, "error": "ENV_MISSING", "active_keywords": []}
 
     end_dt = datetime.now(timezone.utc).date() - timedelta(days=1)
-    start_dt = end_dt - timedelta(days=120)
+    start_dt = end_dt - timedelta(days=365)
 
     kw_groups = [
         {"name": f"k{idx}", "param": [term]}
@@ -177,6 +177,12 @@ def get_boots_db():
 def debug_naver_insight():
     return _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
 
+MAJOR_KR_BRANDS = (
+    "atomic", "head", "nordica", "lange", "tecnica",
+    "rossignol", "dalbello", "fischer", "k2",
+    "아토믹", "헤드", "노르디카", "랑게", "테크니카",
+    "로시뇰", "달벨로", "피셔", "케이투",
+)
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
@@ -191,9 +197,10 @@ def check_market_stock(keyword: str):
     candidates = _build_insight_candidates(keyword)
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
+    is_major = any(b in keyword.lower() for b in MAJOR_KR_BRANDS)
 
-    # 1. API 통신 자체가 정상이고, 5개 후보군 모두 최근 거래/클릭량이 0인 경우 -> 국내 미유통/품절 판정
-    if insight.get("ok") and not active_list:
+    # 국내 미수입 비주류 브랜드이면서 1년 치(겨울 성수기 포함) 클릭량도 0인 경우만 재고 없음 처리
+    if insight.get("ok") and not active_list and not is_major:
         return {
             "keyword": keyword,
             "in_stock": False,
@@ -201,8 +208,13 @@ def check_market_stock(keyword: str):
             "markets": [],
         }
 
-    # 2. 실제 클릭량이 확인된 가장 구체적인 키워드 선택 (API 일시 오류 시에만 기본 후보 사용)
-    chosen = active_list[0] if active_list else (candidates[2] if len(candidates) > 2 else candidates[0])
+    # 1년 성수기 데이터에서 검증된 키워드 우선 사용, 없으면 시리즈명(candidates[2]) 사용
+    if active_list:
+        chosen = active_list[0]
+    elif len(candidates) > 2:
+        chosen = candidates[2]
+    else:
+        chosen = candidates[0] if candidates else keyword
 
     cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
     base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
