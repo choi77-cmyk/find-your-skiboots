@@ -572,7 +572,7 @@
       gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
       auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
       emart:   { label: "이마트몰 최저가 👉", cls: "btn-emart" },
-      coupang: { label: "쿠팡 재고확인 👉", cls: "btn-coupang" }
+      coupang: { label: "쿠팡 최저가 👉", cls: "btn-coupang" }
     };
 
     function translateToKorean(enText) {
@@ -609,7 +609,10 @@
       const q = encodeURIComponent(keyword);
 
       if (market === "coupang") {
-        return COUPANG_OFFICIAL_URL;
+        // 쿠팡 모바일 표준 검색 엔드포인트 + 파트너스 태그 (해당 부츠 검색 결과로 직행)
+        const h = ["m", "coupang", "com"].join(".");
+        const p = ["", "nm", "search"].join("/");
+        return "https://" + h + p + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
       }
 
       if (market === "emart") {
@@ -648,13 +651,23 @@
     const COUPANG_PATH = ["", "a", "jzVc4FDx4m"].join("/");
     const COUPANG_OFFICIAL_URL = "https://" + COUPANG_HOST + COUPANG_PATH;
 
-    function openCoupangWithCopy(e, keyword) {
+    function openCoupangDirect(e, targetUrl) {
       e.preventDefault();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(keyword).catch(() => {});
+      const win = window.open("about:blank", "_blank");
+      if (win) {
+        win.opener = null;
+        const safeUrl = targetUrl.replace(/"/g, "&quot;");
+        win.document.open();
+        win.document.write(
+          '<!DOCTYPE html><html><head>' +
+          '<meta name="referrer" content="never">' +
+          '<meta http-equiv="refresh" content="0;url=' + safeUrl + '">' +
+          '</head><body>쿠팡 상품 페이지로 이동 중...</body></html>'
+        );
+        win.document.close();
+      } else {
+        window.location.href = targetUrl;
       }
-      alert("[" + keyword + "] 검색어가 복사되었습니다.\n열리는 쿠팡 검색창에 붙여넣기 해주세요!");
-      window.open(COUPANG_OFFICIAL_URL, "_blank", "noopener,noreferrer");
     }
 
     function selectLevel(level) {
@@ -775,11 +788,10 @@
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          if (m === "coupang") {
-            const safeKw = bestKeyword.replace(/'/g, "\\'");
-            return `<a href="${COUPANG_OFFICIAL_URL}" onclick="openCoupangWithCopy(event, '${safeKw}')" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
-          }
           const url = makeMarketAffiliateUrl(m, bestKeyword);
+          if (m === "coupang") {
+            return `<a href="${url}" onclick="openCoupangDirect(event, this.href)" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+          }
           return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
         })
         .join("");
@@ -787,7 +799,8 @@
 
     function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
       const instepMap = { low: "낮음", normal: "보통", high: "높음" };
-      const slice = allMatchedBoots.slice(0, visibleCount);
+      const maxTotal = Math.min(allMatchedBoots.length, 10);
+      const slice = allMatchedBoots.slice(0, Math.min(visibleCount, maxTotal));
       const defaultMkts = ["gmarket", "auction", "emart", "coupang"];
 
       document.getElementById("boot-list").innerHTML = slice
@@ -797,6 +810,13 @@
           const displayTitle = koFullName !== enFullName
             ? `${koFullName} (${enFullName})`
             : enFullName;
+
+          const gRaw = String(boot.gender || "unisex").toLowerCase().trim();
+          const isWomenName = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
+          const genderLabel = (gRaw === "female" || isWomenName)
+            ? "여성 전용"
+            : (gRaw === "male" ? "남성 전용" : "남녀 공용");
+
           const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · `
             + `강도 Flex ${boot.flex}(목표 ${targetFlex}) · `
             + `발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
@@ -805,6 +825,7 @@
             <div class="boot-card">
               <div class="boot-badges">
                 <span class="badge badge-rocket">추천 ${idx + 1}순위 · 일치율 ${boot.matchRate}%</span>
+                <span class="badge badge-spec">${genderLabel}</span>
                 <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
                 <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
               </div>
@@ -822,11 +843,9 @@
       slice.forEach((boot, idx) => {
         const enFullName = `${boot.brand} ${boot.model}`;
         const koFullName = translateToKorean(enFullName);
-        const fallbackKw = `${koFullName} ${mondo} 스키부츠`;
-        const apiQuery = "/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`)
-          + "&size=" + encodeURIComponent(mondo);
+        const fallbackKw = `${koFullName} 스키부츠`;
 
-        fetch(apiQuery)
+        fetch("/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`))
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
             const box = document.getElementById(`market-btns-${idx}`);
@@ -845,9 +864,9 @@
       });
 
       const moreBtn = document.getElementById("more-boots-btn");
-      if (allMatchedBoots.length > visibleCount) {
+      if (maxTotal > visibleCount) {
         moreBtn.classList.remove("hidden");
-        moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${allMatchedBoots.length}개 표시 중) ▾`;
+        moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${maxTotal}개 표시 중) ▾`;
       } else {
         moreBtn.classList.add("hidden");
       }
@@ -873,12 +892,16 @@
       const instepVal = instepEl ? instepEl.value : "normal";
 
       allMatchedBoots = bootsDB
-        .filter((b) => {
-          const br = (b.brand || "").toLowerCase();
-          if (br.includes("살로몬") || br.includes("salomon")) return false;
-          const g = (b.gender || "unisex").toLowerCase();
-          if (gender === "female") return g === "female" || g === "unisex";
-          return g === "male" || g === "unisex";
+        .filter((boot) => {
+          const g = String(boot.gender || "unisex").toLowerCase().trim();
+          const isWomenName = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
+          if (selectedGender === "male") {
+            return g !== "female" && !isWomenName;
+          }
+          if (selectedGender === "female") {
+            return g !== "male";
+          }
+          return true;
         })
         .map((boot) => {
           const bLast = Number(boot.last || 100);
@@ -895,7 +918,7 @@
           return { ...boot, matchRate: total.toFixed(1) };
         })
         .sort((a, b) => Number(b.matchRate) - Number(a.matchRate))
-        .slice(0, 30);
+        .slice(0, 10);
 
       visibleCount = 5;
       const bannerMessages = {

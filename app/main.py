@@ -46,6 +46,7 @@ EN_TO_KO_DICT = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
+
 class RecommendRequest(BaseModel):
     gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
@@ -55,15 +56,18 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
+
 def _to_ko(text: str) -> str:
     res = text
     for en, ko in sorted(EN_TO_KO_DICT.items(), key=lambda x: len(x[0]), reverse=True):
         res = res.replace(en, ko)
     return res
 
+
 def _clean_tokens(text: str) -> str:
     s = re.sub(r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B)\b", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
+
 
 def _build_insight_candidates(keyword: str) -> list[str]:
     clean = keyword.replace("스키부츠", "").strip()
@@ -78,7 +82,6 @@ def _build_insight_candidates(keyword: str) -> list[str]:
     series_en = re.sub(r"\s+", " ", series_en)
     series_ko = _to_ko(series_en)
 
-    # 쇼핑인사이트는 최대 5개 키워드 그룹 동시 비교 가능
     raw_list = [
         core_ko,
         core_en,
@@ -87,6 +90,7 @@ def _build_insight_candidates(keyword: str) -> list[str]:
         f"{brand_ko} 스키부츠" if brand_ko else clean,
     ]
     return list(dict.fromkeys([x.strip() for x in raw_list if len(x.strip()) >= 2]))[:5]
+
 
 def _call_shopping_insight(candidates: list[str]) -> dict:
     cid = os.getenv("NAVER_CLIENT_ID", "").strip()
@@ -109,7 +113,6 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
         "keyword": kw_groups,
     }
 
-    # 네이버 클라우드 플랫폼 NAVER API HUB 공식 쇼핑 인사이트 엔드포인트
     host = ".".join(["naverapihub", "apigw", "ntruss", "com"])
     path = "/".join(["", "shopping", "v1", "category", "keywords"])
     url = f"https://{host}{path}"
@@ -146,9 +149,21 @@ def _call_shopping_insight(candidates: list[str]) -> dict:
 
     return {"ok": True, "active_keywords": active, "raw": body}
 
+
+def _extract_item_dict(item) -> dict:
+    if isinstance(item, dict):
+        return item
+    if hasattr(item, "model_dump"):
+        return item.model_dump()
+    if hasattr(item, "dict"):
+        return item.dict()
+    return dict(vars(item))
+
+
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
+
 
 @app.get("/api/boots")
 def get_boots_db():
@@ -157,14 +172,14 @@ def get_boots_db():
     with open(BOOTS_DB_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
+
 @app.get("/api/debug-naver")
 def debug_naver_insight():
     return _call_shopping_insight(["아토믹 호크스", "아토믹 스키부츠", "노르디카 스키부츠"])
 
-@app.get("/api/stock")
-def check_market_stock(keyword: str, size: Optional[str] = None):
-    size_str = re.sub(r"[^0-9]", "", size or "")
 
+@app.get("/api/stock")
+def check_market_stock(keyword: str):
     if "스키부츠" not in keyword:
         return {
             "keyword": keyword,
@@ -176,18 +191,11 @@ def check_market_stock(keyword: str, size: Optional[str] = None):
     insight = _call_shopping_insight(candidates)
     active_list = insight.get("active_keywords", [])
 
-    if active_list:
-        chosen = active_list[0]
-    elif len(candidates) > 2:
-        chosen = candidates[2]
-    else:
-        chosen = candidates[0] if candidates else keyword
+    chosen = active_list[0] if active_list else (candidates[0] if candidates else keyword)
 
     cleaned = re.sub(r"\b(LYT|GW|TD|BOA|CR|RS|PRO)\b", "", chosen, flags=re.IGNORECASE)
     base_model = re.sub(r"\s+", " ", cleaned.replace("스키부츠", "")).strip()
-
-    # 추천 사이즈(예: 255)가 전달되면 모델명 뒤에 결합해 해당 사이즈 재고 상품을 우선 조회
-    final_kw = f"{base_model} {size_str} 스키부츠" if size_str else f"{base_model} 스키부츠"
+    final_kw = f"{base_model} 스키부츠"
 
     return {
         "keyword": keyword,
@@ -195,6 +203,7 @@ def check_market_stock(keyword: str, size: Optional[str] = None):
         "verified_by_insight": bool(active_list),
         "markets": ["gmarket", "auction", "emart", "coupang"],
     }
+
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):
@@ -210,7 +219,7 @@ def api_recommend(req: RecommendRequest):
     )
 
     rec_func = getattr(recommender, "recommend_boots", None) or getattr(recommender, "recommend", None)
-    recommendations = (
+    raw_recs = (
         rec_func(
             anatomy=anatomy_summary,
             skill_level=req.skill_level,
@@ -221,7 +230,24 @@ def api_recommend(req: RecommendRequest):
         else []
     )
 
-    return {"anatomy_summary": anatomy_summary, "top_recommendations": recommendations}
+    opposite = "female" if req.gender == "male" else "male"
+    filtered_recs = []
+    for raw_item in raw_recs:
+        item = _extract_item_dict(raw_item)
+        item_gender = str(item.get("gender", "unisex")).lower().strip()
+        model_name = str(item.get("model", ""))
+        is_women_model = bool(re.search(r"(\bW\b|\bWMN\b|\bWOMENS?\b|여성)", model_name, re.IGNORECASE))
+
+        if item_gender == opposite:
+            continue
+        if req.gender == "male" and is_women_model:
+            continue
+        if req.gender == "female" and item_gender == "male":
+            continue
+        filtered_recs.append(item)
+
+    return {"anatomy_summary": anatomy_summary, "top_recommendations": filtered_recs[:10]}
+
 
 @app.get("/static/logo.jpg")
 async def get_logo():
