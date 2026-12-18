@@ -145,15 +145,18 @@ def serve_index():
 
 @app.get("/api/debug-naver")
 def debug_naver_shop():
-    """Render 배포 후 네이버 쇼핑 API 키 정상 작동 확인용 엔드포인트"""
+    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
+    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
     res = _search_naver_shop("아토믹 호크스 스키부츠")
     return {
         "ok": res["ok"],
         "total": res["total"],
         "error": res.get("error"),
+        "detail": res.get("detail", ""),
+        "id_len": len(cid),
+        "secret_len": len(csec),
         "sample_malls": [it.get("mallName") for it in res.get("items", [])[:5]],
     }
-
 
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
