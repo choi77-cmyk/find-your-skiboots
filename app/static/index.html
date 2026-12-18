@@ -895,10 +895,10 @@
         .filter((boot) => {
           const g = String(boot.gender || "unisex").toLowerCase().trim();
           const isWomenName = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
-          if (selectedGender === "male") {
+          if (gender === "male") {
             return g !== "female" && !isWomenName;
           }
-          if (selectedGender === "female") {
+          if (gender === "female") {
             return g !== "male";
           }
           return true;
