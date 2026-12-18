@@ -115,7 +115,11 @@ def recommend_boots(
     norm = normalize_user_anatomy(anatomy, user_tier=skill_level)
 
     gender = norm["gender"]
-    gender_boots = [b for b in all_boots if b.get("gender") == gender]
+    gender_boots = [
+        b for b in all_boots
+        if b.get("gender") == gender
+        and "salomon" not in str(b.get("brand", "")).lower()
+    ]
 
     target_last = norm["equivalent_last_265"]
     foot_len = norm["measured_length_mm"]
@@ -233,6 +237,7 @@ def recommend_boots(
         scored_list.append({
             "brand": boot["brand"],
             "model": boot["model"],
+            "gender": boot.get("gender", gender),
             "recommended_size_mm": norm["recommended_mondopoint"],
             "calculated_last_mm": target_last,
             "calculated_instep": user_instep,
@@ -243,4 +248,5 @@ def recommend_boots(
         })
 
     scored_list.sort(key=lambda x: x["match_rate_percent"], reverse=True)
-    return scored_list[:5]
+    return scored_list[:10]
+

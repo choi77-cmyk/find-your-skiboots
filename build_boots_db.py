@@ -151,12 +151,15 @@ def generate_400_boots():
     assert len(female_boots) == 200, f"여성용 개수 오류: {len(female_boots)}"
 
     final_db = male_boots + female_boots
-    out_path = Path(__file__).resolve().parent / "data" / "boots_db.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(final_db, f, ensure_ascii=False, indent=2)
+
+    for target in ("data/boots_db.json", "app/static/boots.json"):
+        out_path = Path(__file__).resolve().parent / target
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(final_db, f, ensure_ascii=False, indent=2)
 
     print(f"✅ 생성 완료: 남성 {len(male_boots)}개 + 여성 {len(female_boots)}개 = 총 {len(final_db)}개")
+
 
 
 if __name__ == "__main__":

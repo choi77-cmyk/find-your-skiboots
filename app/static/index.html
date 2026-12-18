@@ -520,7 +520,6 @@
     let currentLevel = "beginner";
     let allMatchedBoots = [];
     let visibleCount = 5;
-    let bootsDB = [];
 
     const EN_TO_KO_MAP = [
       ["Hawx Ultra", "호크스 울트라"],
@@ -569,417 +568,517 @@
     ];
 
     const MARKET_META = {
-      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket" },
-      auction: { label: "옥션 최저가 👉", cls: "btn-auction" },
-      emart:   { label: "이마트몰 최저가 👉", cls: "btn-emart" },
-      coupang: { label: "쿠팡 최저가 👉", cls: "btn-coupang" }
+      gmarket: {
+        label: "G마켓 최저가 👉",
+        cls: "btn-gmarket"
+      },
+      auction: {
+        label: "옥션 최저가 👉",
+        cls: "btn-auction"
+      },
+      emart: {
+        label: "이마트몰 최저가 👉",
+        cls: "btn-emart"
+      },
+      coupang: {
+        label: "쿠팡 최저가 👉",
+        cls: "btn-coupang"
+      }
     };
 
     function translateToKorean(enText) {
-      let result = String(enText || "");
+      let res = String(enText || "");
       for (const [en, ko] of EN_TO_KO_MAP) {
-        result = result.split(en).join(ko);
+        res = res.split(en).join(ko);
       }
-      return result;
+      return res;
     }
 
-    fetch("/api/boots")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data) => {
-        const list = Array.isArray(data) ? data : (data.boots || []);
-        if (list.length > 0) {
-          bootsDB = list
-            .map((item) => ({
-              brand: item.brand || "",
-              model: item.model || "",
-              flex: Number(item.flex || 90),
-              last: Number(item.last_265 || item.last || 100),
-              gender: String(item.gender || "unisex").toLowerCase(),
-              instep: String(item.instep || "normal").toLowerCase()
-            }))
-            .filter((b) => {
-              const br = b.brand.toLowerCase();
-              return !br.includes("salomon") && !br.includes("살로몬") && Boolean(b.model);
-            });
-        }
-      })
-      .catch(() => {});
-
-    function makeMarketAffiliateUrl(market, keyword) {
-      const q = encodeURIComponent(keyword);
-
+    function makeMarketAffiliateUrl(market, kw) {
+      const q = encodeURIComponent(kw);
       if (market === "coupang") {
-        // 쿠팡 모바일 표준 검색 엔드포인트 + 파트너스 태그 (해당 부츠 검색 결과로 직행)
         const h = ["m", "coupang", "com"].join(".");
         const p = ["", "nm", "search"].join("/");
-        return "https://" + h + p + "?q=" + q + "&lptag=" + COUPANG_LPTAG;
+        return (
+          "https://" + h + p + "?q=" + q +
+          "&lptag=" + COUPANG_LPTAG
+        );
       }
-
       if (market === "emart") {
         const h = ["emart", "ssg", "com"].join(".");
         const p = ["", "search.ssg"].join("/");
-        return "https://" + h + p + "?target=all&query=" + q;
+        return (
+          "https://" + h + p + "?target=all&query=" + q
+        );
       }
-
       const lpH = ["click", "linkprice", "com"].join(".");
       const lpP = ["", "click.php"].join("/");
-      let targetUrl = "";
-
+      let target = "";
       if (market === "gmarket") {
         const h = ["www", "gmarket", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
-        targetUrl = "https://" + h + p + "?keyword=" + q;
+        target = "https://" + h + p + "?keyword=" + q;
       } else if (market === "auction") {
         const h = ["www", "auction", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
-        targetUrl = "https://" + h + p + "?keyword=" + q;
+        target = "https://" + h + p + "?keyword=" + q;
       }
-
       const params = [
         "m=" + market,
         "a=" + LP_AFFILIATE_ID,
         "l=9999",
         "l_cd1=3",
         "l_cd2=0",
-        "tu=" + encodeURIComponent(targetUrl)
+        "tu=" + encodeURIComponent(target)
       ].join("&");
-
       return "https://" + lpH + lpP + "?" + params;
     }
-
-    const COUPANG_HOST = ["link", "coupang", "com"].join(".");
-    const COUPANG_PATH = ["", "a", "jzVc4FDx4m"].join("/");
-    const COUPANG_OFFICIAL_URL = "https://" + COUPANG_HOST + COUPANG_PATH;
 
     function openCoupangDirect(e, targetUrl) {
       e.preventDefault();
       const win = window.open("about:blank", "_blank");
       if (win) {
         win.opener = null;
-        const safeUrl = targetUrl.replace(/"/g, "&quot;");
+        const safe = targetUrl.replace(/"/g, "&quot;");
+        const doc =
+          "<!DOCTYPE html><html><head>" +
+          "<meta name='referrer' content='never'>" +
+          "<meta http-equiv='refresh' content='0;url=" +
+          safe + "'>" +
+          "</head><body>쿠팡 이동 중...</body></html>";
         win.document.open();
-        win.document.write(
-          '<!DOCTYPE html><html><head>' +
-          '<meta name="referrer" content="never">' +
-          '<meta http-equiv="refresh" content="0;url=' + safeUrl + '">' +
-          '</head><body>쿠팡 상품 페이지로 이동 중...</body></html>'
-        );
+        win.document.write(doc);
         win.document.close();
       } else {
         window.location.href = targetUrl;
       }
     }
-
     function selectLevel(level) {
       currentLevel = level;
-      document.getElementById("step-select").classList.add("hidden");
-      document.getElementById("step-form").classList.remove("hidden");
+      const sSel = document.getElementById("step-select");
+      const sFrm = document.getElementById("step-form");
+      sSel.classList.add("hidden");
+      sFrm.classList.remove("hidden");
 
-      const labelMap = {
+      const labels = {
         beginner: "⚡ 초급: 이번 주 스키장 출발!",
         intermediate: "🏂 중급: 렌탈 부츠 졸업!",
         advanced: "⛷️ 고급: 실력 업그레이드!"
       };
-      document.getElementById("form-mode-label").textContent = labelMap[level];
+      const mEl = document.getElementById("form-mode-label");
+      mEl.textContent = labels[level];
 
-      const customFields = document.getElementById("custom-fields");
-      const fieldInstep = document.getElementById("field-instep");
-      const fieldFlex = document.getElementById("field-flex");
-      const shoeReq = document.getElementById("shoe-req");
+      const custom = document.getElementById("custom-fields");
+      const instep = document.getElementById("field-instep");
+      const flex = document.getElementById("field-flex");
+      const req = document.getElementById("shoe-req");
 
       if (level === "beginner") {
-        customFields.classList.add("hidden");
-        shoeReq.classList.remove("hidden");
+        custom.classList.add("hidden");
+        req.classList.remove("hidden");
       } else if (level === "intermediate") {
-        customFields.classList.remove("hidden");
-        fieldInstep.classList.add("hidden");
-        fieldFlex.classList.add("hidden");
-        shoeReq.classList.remove("hidden");
+        custom.classList.remove("hidden");
+        instep.classList.add("hidden");
+        flex.classList.add("hidden");
+        req.classList.remove("hidden");
       } else {
-        customFields.classList.remove("hidden");
-        fieldInstep.classList.remove("hidden");
-        fieldFlex.classList.remove("hidden");
-        shoeReq.classList.add("hidden");
+        custom.classList.remove("hidden");
+        instep.classList.remove("hidden");
+        flex.classList.remove("hidden");
+        req.classList.add("hidden");
       }
       recalculateSpecs();
     }
 
     function goBack() {
-      document.getElementById("step-form").classList.add("hidden");
-      document.getElementById("step-result").classList.add("hidden");
-      document.getElementById("step-select").classList.remove("hidden");
+      const f = document.getElementById("step-form");
+      const r = document.getElementById("step-result");
+      const s = document.getElementById("step-select");
+      f.classList.add("hidden");
+      r.classList.add("hidden");
+      s.classList.remove("hidden");
     }
 
     function editInputs() {
-      document.getElementById("step-result").classList.add("hidden");
-      document.getElementById("step-form").classList.remove("hidden");
+      const r = document.getElementById("step-result");
+      const f = document.getElementById("step-form");
+      r.classList.add("hidden");
+      f.classList.remove("hidden");
     }
 
     function recalculateSpecs() {
-      const shoeSize = parseInt(document.getElementById("shoeSize").value, 10) || 260;
-      const targetMondo = Math.max(215, Math.min(280, shoeSize - 10));
-      document.getElementById("mondo").value = String(targetMondo);
+      const el = document.getElementById("shoeSize");
+      const shoe = parseInt(el.value, 10) || 260;
+      const mondo = Math.max(215, Math.min(280, shoe - 10));
+      document.getElementById("mondo").value = String(mondo);
       recalculateFromMondo();
     }
 
     function recalculateFromMondo() {
-      const gender = document.querySelector('input[name="gender"]:checked').value;
-      const defaultWeight = gender === "female" ? 56 : 72;
-      const weight = parseFloat(document.getElementById("weight").value) || defaultWeight;
-      const mondo = parseInt(document.getElementById("mondo").value, 10) || 250;
+      const gEl = document.querySelector(
+        "input[name='gender']:checked"
+      );
+      const gender = gEl ? gEl.value : "male";
+      const defW = gender === "female" ? 56 : 72;
+      const wVal = document.getElementById("weight").value;
+      const weight = parseFloat(wVal) || defW;
+      const mVal = document.getElementById("mondo").value;
+      const mondo = parseInt(mVal, 10) || 250;
 
-      const refMondo = gender === "female" ? 240 : 265;
-      const rawEstWidth = (gender === "female" ? 97.5 : 102.0) + (mondo - refMondo) * 0.22;
-      const eqLast265 = rawEstWidth - (mondo - 265) * 0.2;
+      const refM = gender === "female" ? 240 : 265;
+      const baseW = gender === "female" ? 97.5 : 102.0;
+      const rawW = baseW + (mondo - refM) * 0.22;
+      const eqLast = rawW - (mondo - 265) * 0.2;
 
       let autoLast = "100";
       if (currentLevel === "beginner") {
         autoLast = mondo <= 230 ? "100" : "102";
       } else if (currentLevel === "intermediate") {
-        autoLast = eqLast265 >= 101.2 ? "102" : eqLast265 <= 98.8 ? "98" : "100";
+        autoLast =
+          eqLast >= 101.2 ? "102" :
+          eqLast <= 98.8 ? "98" : "100";
       } else {
-        autoLast = eqLast265 >= 102.2 ? "102" : eqLast265 <= 99.5 ? "98" : "100";
+        autoLast =
+          eqLast >= 102.2 ? "102" :
+          eqLast <= 99.5 ? "98" : "100";
       }
       document.getElementById("last").value = autoLast;
 
-      const expectedWeight = (mondo - 100) * (gender === "female" ? 0.4 : 0.45);
-      const volumeRatio = weight - expectedWeight;
+      const ratio = gender === "female" ? 0.4 : 0.45;
+      const expW = (mondo - 100) * ratio;
+      const diff = weight - expW;
       let autoInstep = "normal";
-      if (volumeRatio >= 8) autoInstep = "high";
-      else if (volumeRatio <= -8) autoInstep = "low";
+      if (diff >= 8) autoInstep = "high";
+      else if (diff <= -8) autoInstep = "low";
       document.getElementById("instep").value = autoInstep;
 
       const baseMap = gender === "female"
         ? { beginner: 68, intermediate: 86, advanced: 98 }
         : { beginner: 82, intermediate: 102, advanced: 118 };
 
-      const baseFlex = baseMap[currentLevel] || 90;
-      const weightAdj = (weight - defaultWeight) * 0.45;
-      const leverageAdj = (mondo - refMondo) * 0.15;
-      const rawFlex = Math.round(baseFlex + weightAdj + leverageAdj);
+      const baseF = baseMap[currentLevel] || 90;
+      const wAdj = (weight - defW) * 0.45;
+      const lAdj = (mondo - refM) * 0.15;
+      const rawF = Math.round(baseF + wAdj + lAdj);
 
-      const flexSelect = document.getElementById("flex");
-      if (rawFlex >= 115) flexSelect.value = "120";
-      else if (rawFlex >= 105) flexSelect.value = "110";
-      else if (rawFlex >= 95) flexSelect.value = "100";
-      else if (rawFlex >= 85) flexSelect.value = "90";
-      else flexSelect.value = "80";
+      const fSel = document.getElementById("flex");
+      if (rawF >= 115) fSel.value = "120";
+      else if (rawF >= 105) fSel.value = "110";
+      else if (rawF >= 95) fSel.value = "100";
+      else if (rawF >= 85) fSel.value = "90";
+      else fSel.value = "80";
 
-      syncSummaryText(rawFlex);
+      syncSummaryText(rawF);
     }
 
     function syncSummaryText(exactFlex) {
       const mondo = document.getElementById("mondo").value;
       const last = document.getElementById("last").value;
-      const instepVal = document.getElementById("instep").value;
-      const flex = exactFlex || document.getElementById("flex").value;
+      const instep = document.getElementById("instep").value;
+      const flex =
+        exactFlex || document.getElementById("flex").value;
 
-      const instepMap = { low: "낮음", normal: "보통", high: "높음" };
-      const lastLabel = last === "98" ? "98mm (LV)" : last === "102" ? "102mm+ (HV)" : "100mm (MV)";
+      const iMap = { low: "낮음", normal: "보통", high: "높음" };
+      const lTxt =
+        last === "98" ? "98mm (LV)" :
+        last === "102" ? "102mm+ (HV)" : "100mm (MV)";
 
-      document.getElementById("disp-mondo").textContent = `${mondo} mm`;
-      document.getElementById("disp-last").textContent = lastLabel;
-      document.getElementById("disp-instep").textContent = instepMap[instepVal];
-      document.getElementById("disp-flex").textContent = `Flex ${flex}`;
+      document.getElementById("disp-mondo").textContent =
+        mondo + " mm";
+      document.getElementById("disp-last").textContent = lTxt;
+      document.getElementById("disp-instep").textContent =
+        iMap[instep];
+      document.getElementById("disp-flex").textContent =
+        "Flex " + flex;
     }
-
-    function renderMarketButtonsHtml(markets, bestKeyword) {
+    function renderMarketButtonsHtml(markets, bestKw) {
       return markets
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          const url = makeMarketAffiliateUrl(m, bestKeyword);
+          const url = makeMarketAffiliateUrl(m, bestKw);
           if (m === "coupang") {
-            return `<a href="${url}" onclick="openCoupangDirect(event, this.href)" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+            return (
+              "<a href='" + url + "' " +
+              "onclick='openCoupangDirect(event, this.href)' " +
+              "rel='noreferrer noopener' " +
+              "class='shop-btn " + meta.cls + "'>" +
+              meta.label + "</a>"
+            );
           }
-          return `<a href="${url}" target="_blank" rel="noreferrer noopener" class="shop-btn ${meta.cls}">${meta.label}</a>`;
+          return (
+            "<a href='" + url + "' target='_blank' " +
+            "rel='noreferrer noopener' " +
+            "class='shop-btn " + meta.cls + "'>" +
+            meta.label + "</a>"
+          );
         })
         .join("");
     }
 
-    function renderBootCards(mondo, targetLast, targetFlex, instepVal) {
-      const instepMap = { low: "낮음", normal: "보통", high: "높음" };
-      const maxTotal = Math.min(allMatchedBoots.length, 10);
-      const slice = allMatchedBoots.slice(0, Math.min(visibleCount, maxTotal));
-      const defaultMkts = ["gmarket", "auction", "emart", "coupang"];
+    function renderBootCards(mondo) {
+      const maxT = Math.min(allMatchedBoots.length, 10);
+      const cnt = Math.min(visibleCount, maxT);
+      const slice = allMatchedBoots.slice(0, cnt);
+      const defMkts = ["gmarket", "auction", "emart", "coupang"];
 
-      document.getElementById("boot-list").innerHTML = slice
+      const listHtml = slice
         .map((boot, idx) => {
-          const enFullName = `${boot.brand} ${boot.model}`;
-          const koFullName = translateToKorean(enFullName);
-          const displayTitle = koFullName !== enFullName
-            ? `${koFullName} (${enFullName})`
-            : enFullName;
+          const en = boot.brand + " " + boot.model;
+          const ko = translateToKorean(en);
+          const title = ko !== en ? ko + " (" + en + ")" : en;
 
-          const gRaw = String(boot.gender || "unisex").toLowerCase().trim();
-          const isWomenName = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
-          const genderLabel = (gRaw === "female" || isWomenName)
-            ? "여성 전용"
-            : (gRaw === "male" ? "남성 전용" : "남녀 공용");
+          const gRaw = String(boot.gender || "unisex")
+            .toLowerCase().trim();
+          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(
+            String(boot.model || "")
+          );
+          const gLabel =
+            gRaw === "female" || isW ? "여성 전용" :
+            gRaw === "male" ? "남성 전용" : "남녀 공용";
 
-          const fitNote = `발볼 ${boot.last}mm(목표 ${targetLast}mm) · `
-            + `강도 Flex ${boot.flex}(목표 ${targetFlex}) · `
-            + `발등(${instepMap[instepVal]}) ${boot.matchRate}% 일치`;
+          const sz = boot.recommended_size_mm || mondo;
+          const reasons = (boot.match_reasons || [])
+            .map(
+              (r) =>
+                "<div style='margin-top:4px;'>• <strong>" +
+                r.title + ":</strong> " + r.detail + "</div>"
+            )
+            .join("");
 
-          return `
-            <div class="boot-card">
-              <div class="boot-badges">
-                <span class="badge badge-rocket">추천 ${idx + 1}순위 · 일치율 ${boot.matchRate}%</span>
-                <span class="badge badge-spec">${genderLabel}</span>
-                <span class="badge badge-spec">추천 치수: ${mondo}mm</span>
-                <span class="badge badge-spec">플렉스 ${boot.flex} / 발볼 ${boot.last}mm</span>
-              </div>
-              <div class="boot-name">${displayTitle}</div>
-              <div class="boot-tip">✔ ${fitNote} (이동 후 '${mondo}' 옵션을 선택하세요)</div>
-              <div id="market-btns-${idx}" class="shop-btn-grid">
-                <div style="grid-column:1/-1;text-align:center;padding:10px;font-size:0.84rem;color:var(--ice-blue);">
-                  ⏳ 4대 쇼핑몰 최적 검색어 조회 중...
-                </div>
-              </div>
-            </div>`;
+          return (
+            "<div class='boot-card'>" +
+            "<div class='boot-badges'>" +
+            "<span class='badge badge-rocket'>추천 " +
+            (idx + 1) + "순위 · 일치율 " +
+            boot.match_rate_percent + "%</span>" +
+            "<span class='badge badge-spec'>" +
+            gLabel + "</span>" +
+            "<span class='badge badge-spec'>추천 치수: " +
+            sz + "mm</span>" +
+            "<span class='badge badge-spec'>" +
+            boot.spec_summary + "</span></div>" +
+            "<div class='boot-name'>" + title + "</div>" +
+            "<div class='boot-tip'>✔ 이동 후 '" +
+            sz + "' 옵션을 선택하세요" + reasons + "</div>" +
+            "<div id='market-btns-" + idx +
+            "' class='shop-btn-grid'>" +
+            "<div style='grid-column:1/-1;text-align:center;" +
+            "padding:10px;font-size:0.84rem;" +
+            "color:var(--ice-blue);'>" +
+            "⏳ 4대 쇼핑몰 실제 유통 재고 조회 중...</div>" +
+            "</div></div>"
+          );
         })
         .join("");
 
-      slice.forEach((boot, idx) => {
-        const enFullName = `${boot.brand} ${boot.model}`;
-        const koFullName = translateToKorean(enFullName);
-        const fallbackKw = `${koFullName} 스키부츠`;
+      document.getElementById("boot-list").innerHTML = listHtml;
 
-        fetch("/api/stock?keyword=" + encodeURIComponent(`${enFullName} 스키부츠`))
+      slice.forEach((boot, idx) => {
+        const en = boot.brand + " " + boot.model;
+        const ko = translateToKorean(en);
+        const fbKw = ko + " 스키부츠";
+        const q = encodeURIComponent(en + " 스키부츠");
+
+        fetch("/api/stock?keyword=" + q)
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((data) => {
-            const box = document.getElementById(`market-btns-${idx}`);
+            const box = document.getElementById(
+              "market-btns-" + idx
+            );
             if (!box) return;
-
             if (data.in_stock === false) {
-              box.innerHTML = `
-                <div style="grid-column:1/-1;text-align:center;padding:12px;border-radius:8px;background:rgba(255,99,99,0.12);color:#ff8a8a;font-size:0.85rem;font-weight:600;">
-                  ⚠️ 현재 국내 4대 몰 유통 재고 없음 (오프라인 전문샵 문의 권장)
-                </div>`;
+              box.innerHTML =
+                "<div style='grid-column:1/-1;" +
+                "text-align:center;padding:12px;" +
+                "border-radius:8px;color:#ff8a8a;" +
+                "background:rgba(255,99,99,0.12);" +
+                "font-size:0.85rem;font-weight:600;'>" +
+                "⚠️ 현재 국내 4대 몰 유통 재고 없음</div>";
               return;
             }
-
-            const mkts = data.markets || defaultMkts;
-            const bestKw = data.best_keyword || fallbackKw;
-            box.innerHTML = renderMarketButtonsHtml(mkts, bestKw);
+            const mkts = data.markets || defMkts;
+            const bKw = data.best_keyword || fbKw;
+            box.innerHTML = renderMarketButtonsHtml(mkts, bKw);
           })
           .catch(() => {
-            const box = document.getElementById(`market-btns-${idx}`);
+            const box = document.getElementById(
+              "market-btns-" + idx
+            );
             if (box) {
-              box.innerHTML = renderMarketButtonsHtml(defaultMkts, fallbackKw);
+              box.innerHTML = renderMarketButtonsHtml(
+                defMkts, fbKw
+              );
             }
           });
       });
 
       const moreBtn = document.getElementById("more-boots-btn");
-      if (maxTotal > visibleCount) {
+      if (maxT > visibleCount) {
         moreBtn.classList.remove("hidden");
-        moreBtn.textContent = `추천 부츠 모델 더보기 (${visibleCount}/${maxTotal}개 표시 중) ▾`;
+        moreBtn.textContent =
+          "추천 부츠 모델 더보기 (" +
+          visibleCount + "/" + maxT + "개 표시 중) ▾";
       } else {
         moreBtn.classList.add("hidden");
       }
     }
 
     function showMoreBoots() {
-      visibleCount += 5;
-      renderBootCards(
-        document.getElementById("mondo").value,
-        parseInt(document.getElementById("last").value, 10),
-        parseInt(document.getElementById("flex").value, 10),
-        document.getElementById("instep").value
+      visibleCount = Math.min(
+        visibleCount + 5, 10, allMatchedBoots.length
       );
+      renderBootCards(document.getElementById("mondo").value);
     }
 
-    function handleRecommend(e) {
+    async function handleRecommend(e) {
       e.preventDefault();
-      const gender = document.querySelector('input[name="gender"]:checked').value;
-      const mondo = document.getElementById("mondo").value;
-      const targetLast = parseInt(document.getElementById("last").value, 10);
-      const targetFlex = parseInt(document.getElementById("flex").value, 10);
-      const instepEl = document.getElementById("instep");
-      const instepVal = instepEl ? instepEl.value : "normal";
+      const gEl = document.querySelector(
+        "input[name='gender']:checked"
+      );
+      const gender = gEl ? gEl.value : "male";
+      const defW = gender === "female" ? 56 : 72;
+      const wVal = document.getElementById("weight").value;
+      const weightKg = parseFloat(wVal) || defW;
+      const mondo = parseInt(
+        document.getElementById("mondo").value, 10
+      );
+      const tLast = parseInt(
+        document.getElementById("last").value, 10
+      );
+      const tFlex = parseInt(
+        document.getElementById("flex").value, 10
+      );
+      const instepVal = document.getElementById("instep").value;
 
-      allMatchedBoots = bootsDB
-        .filter((boot) => {
-          const g = String(boot.gender || "unisex").toLowerCase().trim();
-          const isWomenName = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
-          if (gender === "male") {
-            return g !== "female" && !isWomenName;
-          }
-          if (gender === "female") {
-            return g !== "male";
-          }
-          return true;
-        })
-        .map((boot) => {
-          const bLast = Number(boot.last || 100);
-          const bFlex = Number(boot.flex || 90);
-          const bInstep = String(boot.instep || "normal").toLowerCase();
-          const lastDiff = Math.abs(bLast - targetLast);
-          const flexDiff = Math.abs(bFlex - targetFlex);
-          const sLast = Math.max(0, 35 - lastDiff * 7.5);
-          const sFlex = Math.max(0, 25 - flexDiff * 1.1);
-          const sInstep = bInstep === instepVal ? 15 : 11.5;
-          const sHeel = currentLevel === "advanced" ? (bLast <= 100 ? 15 : 11) : 14;
-          const sEnergy = lastDiff <= 2 && flexDiff <= 10 ? 9.5 : 7.5;
-          const total = Math.min(99.5, Math.max(60.0, sLast + sFlex + sInstep + sHeel + sEnergy));
-          return { ...boot, matchRate: total.toFixed(1) };
-        })
-        .sort((a, b) => Number(b.matchRate) - Number(a.matchRate))
-        .slice(0, 10);
-
-      visibleCount = 5;
-      const bannerMessages = {
-        beginner: `<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 데이터 분석 결과 추천 사이즈 <strong>${mondo}mm</strong>가 가장 잘 맞습니다.`,
-        intermediate: `<strong>🏂 렌탈 부츠 졸업 가이드:</strong> 총 <strong>${bootsDB.length}개</strong> 모델 중 <strong>${mondo}mm / 발볼 ${targetLast}mm / 플렉스 ${targetFlex}</strong> 기준 검증된 마이부츠입니다.`,
-        advanced: `<strong>⛷️ 정밀 스펙 매칭 결과:</strong> 설정하신 <strong>몬도 ${mondo}mm · 라스트 ${targetLast}mm · 플렉스 ${targetFlex}</strong> 스펙에 가장 근접한 라인업입니다.`
+      const iHMap = {
+        low: Math.round(mondo * 0.215 * 10) / 10,
+        normal: Math.round(mondo * 0.235 * 10) / 10,
+        high: Math.round(mondo * 0.252 * 10) / 10
       };
-      document.getElementById("result-banner").innerHTML = bannerMessages[currentLevel];
+      const calcW = tLast + ((mondo - 265) / 5) * 1.2;
 
-      renderBootCards(mondo, targetLast, targetFlex, instepVal);
+      const payload = {
+        gender: gender,
+        foot_length_mm: mondo,
+        forefoot_width_mm:
+          currentLevel === "beginner" ? null : calcW,
+        instep_height_mm:
+          currentLevel === "advanced" ? iHMap[instepVal] : null,
+        preferred_flex:
+          currentLevel === "advanced" ? tFlex : null,
+        skill_level: currentLevel,
+        weight_kg: weightKg
+      };
 
-      const bundles = [
-        { title: "스키 전용 압박 양말", desc: "발 시림·물집 방지 필수템", keyword: "스키 양말" },
-        { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", keyword: "스키 부츠 인솔" },
-        { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
-      ];
+      try {
+        const res = await fetch("/api/v1/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("서버 오류");
 
-      document.getElementById("bundle-list").innerHTML = bundles
-        .map((item, idx) => `
-          <div class="bundle-item">
-            <div class="bundle-info">
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-            <div id="bundle-btns-${idx}" class="shop-btn-grid">
-              <div style="grid-column: 1 / -1; text-align:center; padding:8px; font-size:0.82rem; color:var(--ice-blue);">⏳ 4대 쇼핑몰 재고 조회 중...</div>
-            </div>
-          </div>`)
-        .join("");
+        const data = await res.json();
+        const recs = data.top_recommendations || [];
+        allMatchedBoots = recs.slice(0, 10);
+        visibleCount = 5;
 
-      bundles.forEach((item, idx) => {
-        const defaultMkts = ["gmarket", "auction", "emart", "coupang"];
-        fetch("/api/stock?keyword=" + encodeURIComponent(item.keyword))
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((data) => {
-            const box = document.getElementById(`bundle-btns-${idx}`);
-            if (box) {
-              const mkts = data.markets || defaultMkts;
-              const bestKw = data.best_keyword || item.keyword;
-              box.innerHTML = renderMarketButtonsHtml(mkts, bestKw);
-            }
-          })
-          .catch(() => {
-            const box = document.getElementById(`bundle-btns-${idx}`);
-            if (box) {
-              box.innerHTML = renderMarketButtonsHtml(defaultMkts, item.keyword);
-            }
-          });
-      });
+        const sum = data.anatomy_summary || {};
+        const recM = sum.recommended_mondopoint || mondo;
+        const banners = {
+          beginner:
+            "<strong>⚡ 이번 주 스키장 출발 가이드:</strong> " +
+            "360개 스펙 분석 결과 <strong>" + recM +
+            "mm</strong>가 가장 잘 맞습니다.",
+          intermediate:
+            "<strong>🏂 렌탈 부츠 졸업 가이드:</strong> " +
+            "<strong>" + recM + "mm / 발볼 " + tLast +
+            "mm / 플렉스 " + tFlex + "</strong> 추천 모델입니다.",
+          advanced:
+            "<strong>⛷️ 정밀 스펙 매칭 결과:</strong> " +
+            "<strong>몬도 " + recM + "mm · 라스트 " +
+            tLast + "mm · 플렉스 " + tFlex +
+            "</strong> 맞춤 라인업입니다."
+        };
+        document.getElementById("result-banner").innerHTML =
+          banners[currentLevel];
 
-      document.getElementById("step-form").classList.add("hidden");
-      document.getElementById("step-result").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+        renderBootCards(recM);
+
+        const bundles = [
+          {
+            title: "스키 전용 압박 양말",
+            desc: "발 시림·물집 방지 필수템",
+            keyword: "스키 양말"
+          },
+          {
+            title: "스키 부츠 전용 인솔 · 깔창",
+            desc: "발바닥 통증 및 아치 지지",
+            keyword: "스키 부츠 인솔"
+          },
+          {
+            title: "스키 부츠 백팩 · 장비 가방",
+            desc: "개인 마이부츠 보관·이동 가방",
+            keyword: "스키 부츠 가방"
+          }
+        ];
+
+        const bListHtml = bundles
+          .map(
+            (item, idx) =>
+              "<div class='bundle-item'>" +
+              "<div class='bundle-info'><h4>" +
+              item.title + "</h4><p>" +
+              item.desc + "</p></div>" +
+              "<div id='bundle-btns-" + idx +
+              "' class='shop-btn-grid'>" +
+              "<div style='grid-column:1/-1;text-align:center;" +
+              "padding:8px;font-size:0.82rem;" +
+              "color:var(--ice-blue);'>" +
+              "⏳ 4대 쇼핑몰 재고 조회 중...</div>" +
+              "</div></div>"
+          )
+          .join("");
+        document.getElementById("bundle-list").innerHTML =
+          bListHtml;
+
+        const defMkts = ["gmarket", "auction", "emart", "coupang"];
+        bundles.forEach((item, idx) => {
+          const q = encodeURIComponent(item.keyword);
+          fetch("/api/stock?keyword=" + q)
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((sData) => {
+              const box = document.getElementById(
+                "bundle-btns-" + idx
+              );
+              if (box) {
+                const mkts = sData.markets || defMkts;
+                const bKw = sData.best_keyword || item.keyword;
+                box.innerHTML = renderMarketButtonsHtml(
+                  mkts, bKw
+                );
+              }
+            })
+            .catch(() => {
+              const box = document.getElementById(
+                "bundle-btns-" + idx
+              );
+              if (box) {
+                box.innerHTML = renderMarketButtonsHtml(
+                  defMkts, item.keyword
+                );
+              }
+            });
+        });
+
+        document.getElementById("step-form").classList.add("hidden");
+        const rSec = document.getElementById("step-result");
+        rSec.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        alert("부츠 추천 분석 중 오류가 발생했습니다.");
+      }
     }
   </script>
 </body>
