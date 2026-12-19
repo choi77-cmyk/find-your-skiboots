@@ -1,11 +1,11 @@
 from datetime import datetime, timezone
+import http.cookiejar
 import json
 from pathlib import Path
 import re
 import time
 import urllib.parse
-
-from playwright.sync_api import sync_playwright
+import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
@@ -29,6 +29,20 @@ EN_TO_KO = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
+MOBILE_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) "
+        "Version/17.5 Mobile/15E148 Safari/604.1"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ko-KR,ko;q=0.9",
+}
+
+COOKIE_JAR = http.cookiejar.CookieJar()
+OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(COOKIE_JAR))
+
+
 def to_ko_query(brand: str, model: str) -> tuple[str, str]:
     raw = f"{brand} {model}"
     cleaned = re.sub(
@@ -45,129 +59,145 @@ def to_ko_query(brand: str, model: str) -> tuple[str, str]:
     series = re.sub(r"\s+", " ", series)
     return f"{ko} 스키부츠", f"{series} 스키부츠"
 
-def check_gmarket_pw(page, query: str) -> dict | None:
-    q = urllib.parse.quote(query)
-    url = f"https://gmarket.co.kr{q}"
-    try:
-        page.goto(url, wait_until="domcontentloaded", timeout=12000)
-        page.wait_for_timeout(1200)
-        if "검색결과가 없습니다" in page.content():
-            return None
-        loc = page.locator('a[href*="item.gmarket.co.kr/Item?goodscode="]').first
-        if loc.count() == 0:
-            return None
-        href = loc.get_attribute("href") or ""
-        return {"url": href.split("&")[0], "price": 0}
-    except Exception:
-        return None
 
-def check_auction_pw(page, query: str) -> dict | None:
-    q = urllib.parse.quote(query)
-    url = f"https://auction.co.kr{q}"
-    try:
-        page.goto(url, wait_until="domcontentloaded", timeout=12000)
-        page.wait_for_timeout(1200)
-        if "검색결과가 없습니다" in page.content():
-            return None
-        loc = page.locator('a[href*="DetailView.aspx?itemno="]').first
-        if loc.count() == 0:
-            return None
-        href = loc.get_attribute("href") or ""
-        return {"url": href.split("&")[0], "price": 0}
-    except Exception:
-        return None
+def load_boots_list() -> list[dict]:
+    if not BOOTS_DB_PATH.exists():
+        print(f"[ERROR] File not found: {BOOTS_DB_PATH}")
+        return []
+    raw_data = json.loads(BOOTS_DB_PATH.read_text(encoding="utf-8"))
+    if isinstance(raw_data, list):
+        return raw_data
+    if isinstance(raw_data, dict):
+        for key in ("boots", "items", "data", "models"):
+            if isinstance(raw_data.get(key), list):
+                return raw_data[key]
+    return []
 
-def check_emart_pw(page, query: str) -> dict | None:
-    q = urllib.parse.quote(query)
-    url = f"https://ssg.com{q}"
+
+def fetch_mobile_html(url: str, referer: str = "") -> str:
+    headers = dict(MOBILE_HEADERS)
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=12000)
-        page.wait_for_timeout(1200)
-        if "검색결과가 없습니다" in page.content():
-            return None
-        loc = page.locator('a[href*="/item/itemView.ssg?itemId="]').first
-        if loc.count() == 0:
-            return None
-        href = loc.get_attribute("href") or ""
-        full_url = href if href.startswith("http") else f"https://ssg.com{href}"
-        return {"url": full_url.split("&")[0], "price": 0}
+        with OPENER.open(req, timeout=8.0) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
     except Exception:
+        return ""
+
+
+def check_gmarket(query: str) -> dict | None:
+    q = urllib.parse.quote(query)
+    html = fetch_mobile_html(
+        f"https://gmarket.co.kr{q}",
+        referer="https://gmarket.co.kr",
+    )
+    if not html or "검색결과가 없습니다" in html:
         return None
+    m = re.search(r"goodscode=(\d{8,12})", html)
+    if not m:
+        return None
+    code = m.group(1)
+    return {
+        "url": f"https://gmarket.co.kr{code}",
+        "price": 0,
+    }
+
+
+def check_auction(query: str) -> dict | None:
+    q = urllib.parse.quote(query)
+    html = fetch_mobile_html(
+        f"https://auction.co.kr{q}",
+        referer="https://auction.co.kr",
+    )
+    if not html or "검색결과가 없습니다" in html:
+        return None
+    m = re.search(r"itemno=([A-Z0-9]{8,12})", html, re.IGNORECASE)
+    if not m:
+        return None
+    code = m.group(1).upper()
+    return {
+        "url": f"https://auction.co.kr{code}",
+        "price": 0,
+    }
+
+
+def check_emart(query: str) -> dict | None:
+    q = urllib.parse.quote(query)
+    html = fetch_mobile_html(
+        f"https://ssg.com{q}",
+        referer="https://ssg.com",
+    )
+    if not html or "검색결과가 없습니다" in html:
+        return None
+    m = re.search(r"itemId=(\d{10,15})", html)
+    if not m:
+        return None
+    code = m.group(1)
+    return {
+        "url": f"https://ssg.com{code}",
+        "price": 0,
+    }
+
 
 def main():
-    if not BOOTS_DB_PATH.exists():
-        print("boots_db.json not found")
+    boots = load_boots_list()
+    if not boots:
+        print("[ERROR] No boot records loaded.")
         return
 
-    boots = json.loads(BOOTS_DB_PATH.read_text(encoding="utf-8"))
     series_cache: dict[str, dict] = {}
     stock_db: dict[str, dict] = {}
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
-        )
-        context = browser.new_context(
-            locale="ko-KR",
-            timezone_id="Asia/Seoul",
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/126.0.0.0 Safari/537.36"
-            ),
-        )
-        context.add_init_script(
-            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
-        )
-        page = context.new_page()
+    for b in boots:
+        if not isinstance(b, dict):
+            continue
+        brand = str(b.get("brand", "")).strip()
+        model = str(b.get("model", "")).strip()
+        if not brand or not model:
+            continue
 
-        for b in boots:
-            brand = str(b.get("brand", "")).strip()
-            model = str(b.get("model", "")).strip()
-            if not brand or not model:
-                continue
+        key = f"{brand} {model}"
+        detail_q, series_q = to_ko_query(brand, model)
 
-            key = f"{brand} {model}"
-            detail_q, series_q = to_ko_query(brand, model)
+        if series_q not in series_cache:
+            markets = {}
+            chosen_q = detail_q
 
-            if series_q not in series_cache:
-                markets = {}
-                chosen_q = detail_q
-
-                for q_try in list(dict.fromkeys([detail_q, series_q])):
-                    gm = check_gmarket_pw(page, q_try)
-                    au = check_auction_pw(page, q_try)
-                    em = check_emart_pw(page, q_try)
-                    if gm:
-                        markets["gmarket"] = gm
-                    if au:
-                        markets["auction"] = au
-                    if em:
-                        markets["emart"] = em
-                    if markets:
-                        chosen_q = q_try
-                        break
-
+            for q_try in list(dict.fromkeys([detail_q, series_q])):
+                gm = check_gmarket(q_try)
+                au = check_auction(q_try)
+                em = check_emart(q_try)
+                if gm:
+                    markets["gmarket"] = gm
+                if au:
+                    markets["auction"] = au
+                if em:
+                    markets["emart"] = em
                 if markets:
-                    cq = urllib.parse.quote(chosen_q)
-                    markets["coupang"] = {
-                        "url": f"https://coupang.com{cq}",
-                        "price": 0,
-                    }
+                    chosen_q = q_try
+                    break
+                time.sleep(0.25)
 
-                series_cache[series_q] = {
-                    "in_stock": len(markets) > 0,
-                    "best_keyword": chosen_q if markets else "",
-                    "min_price": 0,
-                    "markets": markets,
+            if markets:
+                cq = urllib.parse.quote(chosen_q)
+                markets["coupang"] = {
+                    "url": f"https://coupang.com{cq}",
+                    "price": 0,
                 }
-                time.sleep(0.5)
 
-            stock_db[key] = series_cache[series_q]
+            series_cache[series_q] = {
+                "in_stock": len(markets) > 0,
+                "best_keyword": chosen_q if markets else "",
+                "min_price": 0,
+                "markets": markets,
+            }
+            print(f"[DONE] {series_q} -> {list(markets.keys())}")
+            time.sleep(0.25)
 
-        browser.close()
+        stock_db[key] = series_cache[series_q]
 
+    OUT_STOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "total_models": len(stock_db),
@@ -177,7 +207,8 @@ def main():
         json.dumps(output, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"Saved {len(stock_db)} models to {OUT_STOCK_PATH}")
+    print(f"[SUCCESS] Saved {len(stock_db)} models to {OUT_STOCK_PATH}")
+
 
 if __name__ == "__main__":
     main()
