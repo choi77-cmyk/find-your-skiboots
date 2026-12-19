@@ -20,6 +20,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
       - name: Run stock & deep-link crawler
         run: python scripts/crawl_stock.py
 

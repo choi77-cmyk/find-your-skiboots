@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 import time
 import urllib.parse
-import urllib.request
+
+from playwright.sync_api import sync_playwright
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
@@ -28,15 +29,6 @@ EN_TO_KO = {
     "Cruise": "크루즈", "Aspire": "어스파이어", "Concept": "컨셉",
 }
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/126.0.0.0 Safari/537.36"
-    ),
-    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
-}
-
 def to_ko_query(brand: str, model: str) -> tuple[str, str]:
     raw = f"{brand} {model}"
     cleaned = re.sub(
@@ -53,59 +45,54 @@ def to_ko_query(brand: str, model: str) -> tuple[str, str]:
     series = re.sub(r"\s+", " ", series)
     return f"{ko} 스키부츠", f"{series} 스키부츠"
 
-def fetch_html(url: str) -> str:
-    req = urllib.request.Request(url, headers=HEADERS)
+def check_gmarket_pw(page, query: str) -> dict | None:
+    q = urllib.parse.quote(query)
+    url = f"https://gmarket.co.kr{q}"
     try:
-        with urllib.request.urlopen(req, timeout=8.0) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
+        page.goto(url, wait_until="domcontentloaded", timeout=12000)
+        page.wait_for_timeout(1200)
+        if "검색결과가 없습니다" in page.content():
+            return None
+        loc = page.locator('a[href*="item.gmarket.co.kr/Item?goodscode="]').first
+        if loc.count() == 0:
+            return None
+        href = loc.get_attribute("href") or ""
+        return {"url": href.split("&")[0], "price": 0}
     except Exception:
-        return ""
+        return None
 
-def scrape_gmarket(query: str) -> dict | None:
+def check_auction_pw(page, query: str) -> dict | None:
     q = urllib.parse.quote(query)
-    html = fetch_html(f"https://gmarket.co.kr{q}")
-    if not html or "검색결과가 없습니다" in html:
+    url = f"https://auction.co.kr{q}"
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=12000)
+        page.wait_for_timeout(1200)
+        if "검색결과가 없습니다" in page.content():
+            return None
+        loc = page.locator('a[href*="DetailView.aspx?itemno="]').first
+        if loc.count() == 0:
+            return None
+        href = loc.get_attribute("href") or ""
+        return {"url": href.split("&")[0], "price": 0}
+    except Exception:
         return None
-    m = re.search(
-        r'href="(https?://item\.gmarket\.co\.kr/Item\?goodscode=\d+[^"]*)"',
-        html,
-    )
-    if not m:
-        return None
-    p = re.search(r'"price"\s*:\s*"?(\d{5,7})"?', html)
-    price = int(p.group(1)) if p else 0
-    return {"url": m.group(1).split("&amp;")[0], "price": price}
 
-def scrape_auction(query: str) -> dict | None:
+def check_emart_pw(page, query: str) -> dict | None:
     q = urllib.parse.quote(query)
-    html = fetch_html(f"https://auction.co.kr{q}")
-    if not html or "검색결과가 없습니다" in html:
+    url = f"https://ssg.com{q}"
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=12000)
+        page.wait_for_timeout(1200)
+        if "검색결과가 없습니다" in page.content():
+            return None
+        loc = page.locator('a[href*="/item/itemView.ssg?itemId="]').first
+        if loc.count() == 0:
+            return None
+        href = loc.get_attribute("href") or ""
+        full_url = href if href.startswith("http") else f"https://ssg.com{href}"
+        return {"url": full_url.split("&")[0], "price": 0}
+    except Exception:
         return None
-    m = re.search(
-        r'href="(https?://itempage3\.auction\.co\.kr/DetailView\.aspx\?itemno=[A-Z0-9]+[^"]*)"',
-        html,
-        re.IGNORECASE,
-    )
-    if not m:
-        return None
-    p = re.search(r'"price"\s*:\s*"?(\d{5,7})"?', html)
-    price = int(p.group(1)) if p else 0
-    return {"url": m.group(1).split("&amp;")[0], "price": price}
-
-def scrape_emart(query: str) -> dict | None:
-    q = urllib.parse.quote(query)
-    html = fetch_html(f"https://ssg.com{q}")
-    if not html or "검색결과가 없습니다" in html:
-        return None
-    m = re.search(
-        r'href="(/item/itemView\.ssg\?itemId=\d+[^"]*)"',
-        html,
-    )
-    if not m:
-        return None
-    p = re.search(r'class="ssg_price"[^>]*>([\d,]+)', html)
-    price = int(p.group(1).replace(",", "")) if p else 0
-    return {"url": "https://ssg.com" + m.group(1).split("&amp;")[0], "price": price}
 
 def main():
     if not BOOTS_DB_PATH.exists():
@@ -116,52 +103,70 @@ def main():
     series_cache: dict[str, dict] = {}
     stock_db: dict[str, dict] = {}
 
-    for b in boots:
-        brand = str(b.get("brand", "")).strip()
-        model = str(b.get("model", "")).strip()
-        if not brand or not model:
-            continue
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
+        context = browser.new_context(
+            locale="ko-KR",
+            timezone_id="Asia/Seoul",
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/126.0.0.0 Safari/537.36"
+            ),
+        )
+        context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
+        )
+        page = context.new_page()
 
-        key = f"{brand} {model}"
-        detail_q, series_q = to_ko_query(brand, model)
+        for b in boots:
+            brand = str(b.get("brand", "")).strip()
+            model = str(b.get("model", "")).strip()
+            if not brand or not model:
+                continue
 
-        if series_q not in series_cache:
-            markets = {}
-            chosen_q = detail_q
+            key = f"{brand} {model}"
+            detail_q, series_q = to_ko_query(brand, model)
 
-            for q_try in list(dict.fromkeys([detail_q, series_q])):
-                gm = scrape_gmarket(q_try)
-                au = scrape_auction(q_try)
-                em = scrape_emart(q_try)
-                if gm:
-                    markets["gmarket"] = gm
-                if au:
-                    markets["auction"] = au
-                if em:
-                    markets["emart"] = em
+            if series_q not in series_cache:
+                markets = {}
+                chosen_q = detail_q
+
+                for q_try in list(dict.fromkeys([detail_q, series_q])):
+                    gm = check_gmarket_pw(page, q_try)
+                    au = check_auction_pw(page, q_try)
+                    em = check_emart_pw(page, q_try)
+                    if gm:
+                        markets["gmarket"] = gm
+                    if au:
+                        markets["auction"] = au
+                    if em:
+                        markets["emart"] = em
+                    if markets:
+                        chosen_q = q_try
+                        break
+
                 if markets:
-                    chosen_q = q_try
-                    break
-                time.sleep(0.4)
+                    cq = urllib.parse.quote(chosen_q)
+                    markets["coupang"] = {
+                        "url": f"https://coupang.com{cq}",
+                        "price": 0,
+                    }
 
-            if markets:
-                # 3대 몰 중 1곳 이상 실재고가 확인된 라인업만 쿠팡 검색 딥링크도 활성화
-                cq = urllib.parse.quote(chosen_q)
-                markets["coupang"] = {
-                    "url": f"https://coupang.com{cq}",
-                    "price": 0,
+                series_cache[series_q] = {
+                    "in_stock": len(markets) > 0,
+                    "best_keyword": chosen_q if markets else "",
+                    "min_price": 0,
+                    "markets": markets,
                 }
+                time.sleep(0.5)
 
-            prices = [v["price"] for v in markets.values() if v.get("price", 0) > 10000]
-            series_cache[series_q] = {
-                "in_stock": len(markets) > 0,
-                "best_keyword": chosen_q if markets else "",
-                "min_price": min(prices) if prices else 0,
-                "markets": markets,
-            }
-            time.sleep(0.5)
+            stock_db[key] = series_cache[series_q]
 
-        stock_db[key] = series_cache[series_q]
+        browser.close()
 
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
