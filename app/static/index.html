@@ -594,9 +594,16 @@
       return res;
     }
 
-    function makeMarketAffiliateUrl(market, kw) {
+    function makeMarketAffiliateUrl(market, kw, directUrls) {
+      const dMap = directUrls || {};
+      const directTarget = dMap[market] || "";
       const q = encodeURIComponent(kw);
+
       if (market === "coupang") {
+        if (directTarget) {
+          const sep = directTarget.includes("?") ? "&" : "?";
+          return directTarget + sep + "lptag=" + COUPANG_LPTAG;
+        }
         const h = ["m", "coupang", "com"].join(".");
         const p = ["", "nm", "search"].join("/");
         return (
@@ -604,25 +611,30 @@
           "&lptag=" + COUPANG_LPTAG
         );
       }
+
       if (market === "emart") {
+        if (directTarget) return directTarget;
         const h = ["emart", "ssg", "com"].join(".");
         const p = ["", "search.ssg"].join("/");
         return (
           "https://" + h + p + "?target=all&query=" + q
         );
       }
+
       const lpH = ["click", "linkprice", "com"].join(".");
       const lpP = ["", "click.php"].join("/");
-      let target = "";
-      if (market === "gmarket") {
+      let target = directTarget;
+
+      if (!target && market === "gmarket") {
         const h = ["www", "gmarket", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
         target = "https://" + h + p + "?keyword=" + q;
-      } else if (market === "auction") {
+      } else if (!target && market === "auction") {
         const h = ["www", "auction", "co", "kr"].join(".");
         const p = ["", "n", "search"].join("/");
         target = "https://" + h + p + "?keyword=" + q;
       }
+
       const params = [
         "m=" + market,
         "a=" + LP_AFFILIATE_ID,
@@ -634,25 +646,6 @@
       return "https://" + lpH + lpP + "?" + params;
     }
 
-    function openCoupangDirect(e, targetUrl) {
-      e.preventDefault();
-      const win = window.open("about:blank", "_blank");
-      if (win) {
-        win.opener = null;
-        const safe = targetUrl.replace(/"/g, "&quot;");
-        const doc =
-          "<!DOCTYPE html><html><head>" +
-          "<meta name='referrer' content='never'>" +
-          "<meta http-equiv='refresh' content='0;url=" +
-          safe + "'>" +
-          "</head><body>쿠팡 이동 중...</body></html>";
-        win.document.open();
-        win.document.write(doc);
-        win.document.close();
-      } else {
-        window.location.href = targetUrl;
-      }
-    }
     function selectLevel(level) {
       currentLevel = level;
       const sSel = document.getElementById("step-select");
@@ -791,12 +784,15 @@
       document.getElementById("disp-flex").textContent =
         "Flex " + flex;
     }
-    function renderMarketButtonsHtml(markets, bestKw) {
+
+    function renderMarketButtonsHtml(markets, bestKw, directUrls) {
       return markets
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          const url = makeMarketAffiliateUrl(m, bestKw);
+          const url = makeMarketAffiliateUrl(
+            m, bestKw, directUrls
+          );
           if (m === "coupang") {
             return (
               "<a href='" + url + "' " +
