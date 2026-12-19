@@ -87,8 +87,10 @@ def _is_valid_boot_result(text: str, brand_en: str, brand_ko: str) -> bool:
 
 def check_gmarket_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     q = urllib.parse.quote(query)
-    url = f"https://gmarket.co.kr{q}"
-    text = fetch_text(url, referer="https://gmarket.co.kr")
+    host = ".".join(["m", "gmarket", "co", "kr"])
+    path = "/".join(["", "n", "search"])
+    url = f"https://{host}{path}?keyword={q}"
+    text = fetch_text(url, referer=f"https://{host}/")
     if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
         return None
     m = re.search(r'"goodsCode"\s*:\s*"?(\d{8,12})"?', text) or re.search(
@@ -97,15 +99,18 @@ def check_gmarket_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     if not m:
         return None
     code = m.group(1)
+    item_host = ".".join(["item", "gmarket", "co", "kr"])
     return {
-        "url": f"https://gmarket.co.kr{code}",
+        "url": f"https://{item_host}/Item?goodscode={code}",
         "price": 0,
     }
 
 def check_auction_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     q = urllib.parse.quote(query)
-    url = f"https://auction.co.kr{q}"
-    text = fetch_text(url, referer="https://auction.co.kr")
+    host = ".".join(["m", "auction", "co", "kr"])
+    path = "/".join(["", "n", "search"])
+    url = f"https://{host}{path}?keyword={q}"
+    text = fetch_text(url, referer=f"https://{host}/")
     if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
         return None
     m = re.search(r'"itemNo"\s*:\s*"?([A-Z0-9]{8,12})"?', text, re.IGNORECASE) or re.search(
@@ -114,15 +119,17 @@ def check_auction_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     if not m:
         return None
     code = m.group(1).upper()
+    item_host = ".".join(["itempage3", "auction", "co", "kr"])
     return {
-        "url": f"https://auction.co.kr{code}",
+        "url": f"https://{item_host}/DetailView.aspx?itemno={code}",
         "price": 0,
     }
 
 def check_emart_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     q = urllib.parse.quote(query)
-    url = f"https://ssg.com{q}"
-    text = fetch_text(url, referer="https://ssg.com")
+    host = ".".join(["m", "ssg", "com"])
+    url = f"https://{host}/search.ssg?target=all&query={q}"
+    text = fetch_text(url, referer=f"https://{host}/")
     if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
         return None
     m = re.search(r'"itemId"\s*:\s*"?(\d{10,15})"?', text) or re.search(
@@ -131,8 +138,9 @@ def check_emart_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     if not m:
         return None
     code = m.group(1)
+    emart_host = ".".join(["emart", "ssg", "com"])
     return {
-        "url": f"https://ssg.com{code}",
+        "url": f"https://{emart_host}/item/itemView.ssg?itemId={code}",
         "price": 0,
     }
 
@@ -186,8 +194,9 @@ def run_crawler():
 
             if markets:
                 cq = urllib.parse.quote(chosen_q)
+                cp_host = ".".join(["m", "coupang", "com"])
                 markets["coupang"] = {
-                    "url": f"https://coupang.com{cq}",
+                    "url": f"https://{cp_host}/nm/search?q={cq}",
                     "price": 0,
                 }
 
