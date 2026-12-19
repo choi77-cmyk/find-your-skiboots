@@ -78,7 +78,6 @@ def fetch_text(url: str, referer: str = "") -> str:
         return ""
 
 def _is_valid_boot_result(text: str, brand_en: str, brand_ko: str) -> bool:
-    """검색 결과 없음 안내문이 없어야 하고, 해당 브랜드명과 부츠 키워드가 실제 매칭되어야 통과"""
     no_result_phrases = ("검색결과가 없습니다", "검색 결과가 없습니다", "일치하는 상품이 없습니다")
     if any(p in text for p in no_result_phrases):
         return False
@@ -137,7 +136,10 @@ def check_emart_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
         "price": 0,
     }
 
-def main():
+def run_crawler():
+    if OUT_STOCK_PATH.exists():
+        OUT_STOCK_PATH.unlink()
+
     boots = load_boots_list()
     if not boots:
         print("[ERROR] boots_db.json empty")
@@ -162,8 +164,6 @@ def main():
             markets = {}
             chosen_q = detail_q
 
-            # 1순위: 세부 모델명 검색 -> 2순위: 시리즈명 검색
-            # 각 몰별로 독립적으로 검증하여 실제 매물이 확인된 몰만 등록
             for q_try in list(dict.fromkeys([detail_q, series_q])):
                 if "gmarket" not in markets:
                     gm = check_gmarket_api(q_try, brand, brand_ko)
@@ -215,4 +215,4 @@ def main():
     print(f"[SUCCESS] Saved {len(stock_db)} models to {OUT_STOCK_PATH}")
 
 if __name__ == "__main__":
-    main()
+    run_crawler()
