@@ -33,11 +33,12 @@ API_HEADERS = {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) "
         "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
     ),
-    "Accept": "application/json, text/plain, */*",
+    "Accept": "text/html,application/json,text/plain,*/*",
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
-def to_ko_query(brand: str, model: str) -> tuple[str, str]:
+def to_ko_query(brand: str, model: str) -> tuple[str, str, str]:
+    brand_ko = EN_TO_KO.get(brand, brand)
     raw = f"{brand} {model}"
     cleaned = re.sub(
         r"\b(LV|MV|HV|W|TI|CS|SC|GP|WCR|XTD|4B|LYT|GW|TD|BOA|CR|RS|PRO)\b",
@@ -51,7 +52,7 @@ def to_ko_query(brand: str, model: str) -> tuple[str, str]:
         ko = ko.replace(en, kr)
     series = re.sub(r"\b\d{2,3}\b", "", ko).strip()
     series = re.sub(r"\s+", " ", series)
-    return f"{ko} 스키부츠", f"{series} 스키부츠"
+    return f"{ko} 스키부츠", f"{series} 스키부츠", brand_ko
 
 def load_boots_list() -> list[dict]:
     if not BOOTS_DB_PATH.exists():
@@ -76,64 +77,65 @@ def fetch_text(url: str, referer: str = "") -> str:
     except Exception:
         return ""
 
-def check_gmarket_api(query: str) -> dict | None:
-    q = urllib.parse.quote(query)
-    # G마켓 모바일 검색 JSON/HTML 혼합 응답 및 상품코드 추출
-    for endpoint in (
-        f"https://gmarket.co.kr{q}",
-        f"https://gmarket.co.kr{q}",
-    ):
-        text = fetch_text(endpoint, referer="https://gmarket.co.kr")
-        if not text:
-            continue
-        m = re.search(r'"goodsCode"\s*:\s*"?(\d{8,12})"?', text) or re.search(
-            r"goodscode=(\d{8,12})", text, re.IGNORECASE
-        )
-        if m:
-            code = m.group(1)
-            return {
-                "url": f"https://gmarket.co.kr{code}",
-                "price": 0,
-            }
-    return None
+def _is_valid_boot_result(text: str, brand_en: str, brand_ko: str) -> bool:
+    """검색 결과 없음 안내문이 없어야 하고, 해당 브랜드명과 부츠 키워드가 실제 매칭되어야 통과"""
+    no_result_phrases = ("검색결과가 없습니다", "검색 결과가 없습니다", "일치하는 상품이 없습니다")
+    if any(p in text for p in no_result_phrases):
+        return False
+    has_brand = (brand_ko in text) or (brand_en.lower() in text.lower())
+    has_boot = ("부츠" in text) or ("boot" in text.lower())
+    return has_brand and has_boot
 
-def check_auction_api(query: str) -> dict | None:
+def check_gmarket_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     q = urllib.parse.quote(query)
-    for endpoint in (
-        f"https://auction.co.kr{q}",
-        f"https://auction.co.kr{q}",
-    ):
-        text = fetch_text(endpoint, referer="https://auction.co.kr")
-        if not text:
-            continue
-        m = re.search(r'"itemNo"\s*:\s*"?([A-Z0-9]{8,12})"?', text, re.IGNORECASE) or re.search(
-            r"itemno=([A-Z0-9]{8,12})", text, re.IGNORECASE
-        )
-        if m:
-            code = m.group(1).upper()
-            return {
-                "url": f"https://auction.co.kr{code}",
-                "price": 0,
-            }
-    return None
+    url = f"https://gmarket.co.kr{q}"
+    text = fetch_text(url, referer="https://gmarket.co.kr")
+    if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
+        return None
+    m = re.search(r'"goodsCode"\s*:\s*"?(\d{8,12})"?', text) or re.search(
+        r"goodscode=(\d{8,12})", text, re.IGNORECASE
+    )
+    if not m:
+        return None
+    code = m.group(1)
+    return {
+        "url": f"https://gmarket.co.kr{code}",
+        "price": 0,
+    }
 
-def check_emart_api(query: str) -> dict | None:
+def check_auction_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
     q = urllib.parse.quote(query)
-    # SSG/이마트몰 모바일 검색 엔드포인트
+    url = f"https://auction.co.kr{q}"
+    text = fetch_text(url, referer="https://auction.co.kr")
+    if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
+        return None
+    m = re.search(r'"itemNo"\s*:\s*"?([A-Z0-9]{8,12})"?', text, re.IGNORECASE) or re.search(
+        r"itemno=([A-Z0-9]{8,12})", text, re.IGNORECASE
+    )
+    if not m:
+        return None
+    code = m.group(1).upper()
+    return {
+        "url": f"https://auction.co.kr{code}",
+        "price": 0,
+    }
+
+def check_emart_api(query: str, brand_en: str, brand_ko: str) -> dict | None:
+    q = urllib.parse.quote(query)
     url = f"https://ssg.com{q}"
     text = fetch_text(url, referer="https://ssg.com")
-    if not text:
+    if not text or not _is_valid_boot_result(text, brand_en, brand_ko):
         return None
     m = re.search(r'"itemId"\s*:\s*"?(\d{10,15})"?', text) or re.search(
         r"itemId=(\d{10,15})", text
     )
-    if m:
-        code = m.group(1)
-        return {
-            "url": f"https://ssg.com{code}",
-            "price": 0,
-        }
-    return None
+    if not m:
+        return None
+    code = m.group(1)
+    return {
+        "url": f"https://ssg.com{code}",
+        "price": 0,
+    }
 
 def main():
     boots = load_boots_list()
@@ -153,24 +155,32 @@ def main():
             continue
 
         key = f"{brand} {model}"
-        detail_q, series_q = to_ko_query(brand, model)
+        detail_q, series_q, brand_ko = to_ko_query(brand, model)
+        cache_key = f"{detail_q}|{series_q}"
 
-        if series_q not in series_cache:
+        if cache_key not in series_cache:
             markets = {}
             chosen_q = detail_q
 
+            # 1순위: 세부 모델명 검색 -> 2순위: 시리즈명 검색
+            # 각 몰별로 독립적으로 검증하여 실제 매물이 확인된 몰만 등록
             for q_try in list(dict.fromkeys([detail_q, series_q])):
-                gm = check_gmarket_api(q_try)
-                au = check_auction_api(q_try)
-                em = check_emart_api(q_try)
-                if gm:
-                    markets["gmarket"] = gm
-                if au:
-                    markets["auction"] = au
-                if em:
-                    markets["emart"] = em
-                if markets:
-                    chosen_q = q_try
+                if "gmarket" not in markets:
+                    gm = check_gmarket_api(q_try, brand, brand_ko)
+                    if gm:
+                        markets["gmarket"] = gm
+                if "auction" not in markets:
+                    au = check_auction_api(q_try, brand, brand_ko)
+                    if au:
+                        markets["auction"] = au
+                if "emart" not in markets:
+                    em = check_emart_api(q_try, brand, brand_ko)
+                    if em:
+                        markets["emart"] = em
+
+                if markets and chosen_q == detail_q and q_try == series_q:
+                    chosen_q = series_q
+                if len(markets) == 3:
                     break
                 time.sleep(0.2)
 
@@ -180,27 +190,17 @@ def main():
                     "url": f"https://coupang.com{cq}",
                     "price": 0,
                 }
-            else:
-                # 3사 모두 해외 IP 일시 차단 시 시리즈명 기반 안전 검색 링크 폴백
-                sq = urllib.parse.quote(series_q)
-                markets = {
-                    "gmarket": {"url": f"https://gmarket.co.kr{sq}", "price": 0},
-                    "auction": {"url": f"https://auction.co.kr{sq}", "price": 0},
-                    "emart": {"url": f"https://ssg.com{sq}", "price": 0},
-                    "coupang": {"url": f"https://coupang.com{sq}", "price": 0},
-                }
-                chosen_q = series_q
 
-            series_cache[series_q] = {
-                "in_stock": True,
-                "best_keyword": chosen_q,
+            series_cache[cache_key] = {
+                "in_stock": len(markets) > 0,
+                "best_keyword": chosen_q if markets else "",
                 "min_price": 0,
                 "markets": markets,
             }
-            print(f"[DONE] {series_q} -> {list(markets.keys())}")
+            print(f"[DONE] {detail_q} -> {list(markets.keys())}")
             time.sleep(0.2)
 
-        stock_db[key] = series_cache[series_q]
+        stock_db[key] = series_cache[cache_key]
 
     OUT_STOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     output = {
