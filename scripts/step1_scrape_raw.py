@@ -43,12 +43,10 @@ BRAND_KO_MAP = {
     "K2": "케이투",
 }
 
-EXCLUDE_KEYWORDS = (
-    "가방", "백팩", "파우치", "인솔", "깔창", "부츠끈", "스트랩",
+STRICT_NON_BOOT_KEYWORDS = (
     "스키폴", "폴대", "헬멧", "고글", "양말", "장갑", "왁스",
-    "플레이트", "바인딩", "스키판", "주니어", "아동", "유아",
-    "bag", "backpack", "pole", "helmet", "goggle", "sock",
-    "junior", "jr",
+    "스키판", "플레이트", "주니어", "아동", "유아", "키즈",
+    "pole", "helmet", "goggle", "sock", "junior", "kids",
 )
 
 def _clean_html(text: str) -> str:
@@ -57,7 +55,13 @@ def _clean_html(text: str) -> str:
 
 def _is_valid_boot_title(title: str) -> bool:
     low = title.lower()
-    return not any(bad in low for bad in EXCLUDE_KEYWORDS)
+    if any(bad in low for bad in STRICT_NON_BOOT_KEYWORDS):
+        return False
+    # '부츠' 또는 'boots' 또는 주요 시리즈명이 포함된 경우 폭넓게 허용
+    return any(
+        k in low
+        for k in ("부츠", "boot", "hawx", "redster", "mach", "shadow", "speedmachine", "promachine", "raptor", "formula", "edge", "hero", "alltrack", "panterra", "rc4", "ranger", "recon", "bfc")
+    )
 
 def _extract_sizes(text: str) -> list[str]:
     return [
@@ -79,90 +83,98 @@ def _detect_market(link: str) -> str:
         return "auction"
     return ""
 
+from playwright.sync_api import sync_playwright
+
 NCP_HOST = "naverapihub" + ".apigw.ntruss.com"
 NCP_WEB_PATH = "/search/v1/webkr"
 NCP_DATALAB_PATH = "/shopping/v1/categories"
 
-SOLD_OUT_MARKERS = (
-    "품절",
-    "일시품절",
-    "재고없음",
-    "재고 없음",
-    "판매종료",
-    "판매 종료",
-    "판매중지",
-    "판매 중지",
-    "단종",
-    "sold out",
-    "soldout",
-    "out of stock",
+DEAD_OR_SOLDOUT_PHRASES = (
+    "현재 판매 중인 상품이 아닙니다",
+    "현재 판매중인 상품이 아닙니다",
+    "판매가 종료된 상품",
+    "판매종료된 상품",
     "상품을 찾을 수 없습니다",
     "존재하지 않는 상품",
     "삭제된 상품",
+    "페이지를 찾을 수 없습니다",
+    "일시품절",
+    "품절된 상품",
+    "sold out",
 )
 
-def _is_link_alive_and_in_stock(url: str, title: str, desc: str) -> bool:
-    # 1차: 검색 제목·요약문에 품절/종료 문구가 있으면 즉시 제외
-    snippet_low = f"{title} {desc}".lower()
-    if any(m in snippet_low for m in SOLD_OUT_MARKERS):
-        return False
+def _verify_urls_with_browser(candidates: list[dict]) -> list[dict]:
+    if not candidates:
+        return []
 
-    # 2차: 실제 상품 페이지 접속 및 본문 품절/만료 여부 검증
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
-    }
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            if resp.status >= 400:
-                return False
-            final_url = resp.geturl().lower()
-            # 메인 페이지나 에러 페이지로 강제 리다이렉트된 죽은 링크 제외
-            if final_url.rstrip("/") in (
-                "https://coupang.com",
-                "https://ssg.com",
-                "https://lotteon.com",
-                "https://gmarket.co.kr",
-                "https://auction.co.kr",
-            ):
-                return False
+    verified: list[dict] = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
+        context = browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Mobile Safari/537.36"
+            ),
+            locale="ko-KR",
+            viewport={"width": 412, "height": 915},
+            is_mobile=True,
+        )
+        page = context.new_page()
 
-            raw_bytes = resp.read(250_000)
-            html_txt = raw_bytes.decode("utf-8", errors="ignore")
-            if not html_txt or "" * 10 in html_txt:
-                html_txt = raw_bytes.decode("cp949", errors="ignore")
+        for item in candidates:
+            url = item["url"]
+            try:
+                resp = page.goto(url, wait_until="domcontentloaded", timeout=12000)
+                if resp and resp.status in (404, 410):
+                    continue
 
-            body_clean = _clean_html(html_txt).lower()
-            if len(body_clean) < 200:
-                return False
+                page.wait_for_timeout(1000)
+                final_url = page.url.lower().rstrip("/")
+                if final_url in (
+                    "https://coupang.com",
+                    "https://coupang.com",
+                    "https://ssg.com",
+                    "https://ssg.com",
+                    "https://lotteon.com",
+                    "https://gmarket.co.kr",
+                    "https://auction.co.kr",
+                ):
+                    continue
 
-            # 명확한 상품 미존재/품절 안내 문구 체크
-            hard_dead_phrases = (
-                "상품을 찾을 수 없습니다",
-                "존재하지 않는 상품",
-                "판매가 종료된 상품",
-                "판매종료된 상품",
-                "삭제된 상품입니다",
-                "현재 판매중인 상품이 아닙니다",
-                "일시품절",
-                "품절된 상품",
-                "sold out",
-            )
-            if any(p in body_clean for p in hard_dead_phrases):
-                return False
-            return True
-    except urllib.error.HTTPError as err:
-        # 403(봇 차단)인 경우 쿠팡 등은 브라우저에서 정상 열리므로 1차 스니펫 통과 시 허용, 404/410은 확실히 제외
-        if err.code == 403:
-            return True
-        return False
-    except Exception:
-        return False
+                body_text = page.inner_text("body")
+                low_text = re.sub(r"\s+", " ", body_text).strip().lower()
+
+                # 1) 명확한 품절·판매종료·404 문구 체크
+                if any(phrase in low_text for phrase in DEAD_OR_SOLDOUT_PHRASES):
+                    continue
+
+                # 2) 쿠팡: 구매 버튼 존재 여부 확인 (단, 캡차/빈 화면일 때는 제목 스니펫 신뢰)
+                if item["market"] == "coupang" and len(low_text) > 300:
+                    if "현재 판매 중인 상품이 아닙니다" in low_text or "판매종료" in low_text:
+                        continue
+                    if not any(k in low_text for k in ("구매하기", "바로구매", "장바구니")):
+                        continue
+
+                # 3) 화면 텍스트에서 가격·사이즈 보강
+                if item["price"] == 0:
+                    pm = re.search(r"([\d,]{5,9})\s*원", body_text)
+                    if pm:
+                        item["price"] = int(pm.group(1).replace(",", ""))
+
+                extra_sizes = _extract_sizes(body_text)
+                if extra_sizes:
+                    item["sizes"] = sorted(set(item["sizes"]) | set(extra_sizes))
+
+                verified.append(item)
+            except Exception:
+                continue
+
+        browser.close()
+    return verified
 
 def _call_ncp(path: str, params: dict | None = None, body: dict | None = None) -> dict:
     if not NCP_CLIENT_ID or not NCP_CLIENT_SECRET:
@@ -191,9 +203,10 @@ def _call_ncp(path: str, params: dict | None = None, body: dict | None = None) -
         return {}
 
 def _fetch_ncp_web_items(query: str, trend_score: float) -> list[dict]:
+    # display를 100으로 늘려 검색 결과 2배 확보
     data = _call_ncp(
         NCP_WEB_PATH,
-        params={"query": query, "display": 50, "start": 1, "format": "json"},
+        params={"query": query, "display": 100, "start": 1, "format": "json"},
     )
     results: list[dict] = []
 
@@ -203,13 +216,13 @@ def _fetch_ncp_web_items(query: str, trend_score: float) -> list[dict]:
         if len(title) < 5 or not _is_valid_boot_title(title):
             continue
 
+        snippet_low = f"{title} {desc}".lower()
+        if any(p in snippet_low for p in DEAD_OR_SOLDOUT_PHRASES):
+            continue
+
         link = str(it.get("link", "")).strip()
         mkt = _detect_market(link)
         if not mkt:
-            continue
-
-        # 링크 접속 불가 및 품절 상품 사전 필터링
-        if not _is_link_alive_and_in_stock(link, title, desc):
             continue
 
         pid = hashlib.md5((link or title).encode("utf-8")).hexdigest()[:10].upper()
@@ -248,6 +261,20 @@ def _fetch_brand_trend_score(br_ko: str) -> float:
         pass
     return 50.0
 
+def _extract_brand_series(boots: list[dict], brand_en: str) -> list[str]:
+    series_counts: dict[str, int] = {}
+    for b in boots:
+        if str(b.get("brand", "")).strip().lower() != brand_en.lower():
+            continue
+        model = str(b.get("model", "")).strip()
+        words = [w for w in re.split(r"[\s\-_/]+", model) if len(w) >= 3 and not w.isdigit()]
+        if words:
+            key = words[0]
+            series_counts[key] = series_counts.get(key, 0) + 1
+    # 해당 브랜드에서 가장 많은 모델을 보유한 상위 4개 시리즈 추출
+    sorted_s = sorted(series_counts.items(), key=lambda x: x[1], reverse=True)
+    return [s[0] for s in sorted_s[:4]]
+
 def run_step1():
     if not NCP_CLIENT_ID or not NCP_CLIENT_SECRET:
         print("[ERROR] .env 파일에 NCP API 키가 없습니다.")
@@ -266,6 +293,7 @@ def run_step1():
     for idx, br_en in enumerate(brands, 1):
         br_ko = BRAND_KO_MAP.get(br_en, br_en)
         trend_score = _fetch_brand_trend_score(br_ko)
+        top_series = _extract_brand_series(boots, br_en)
 
         queries = [
             f"{br_ko} 스키부츠 쿠팡",
@@ -273,12 +301,26 @@ def run_step1():
             f"{br_ko} 스키부츠 롯데온",
             f"{br_ko} 스키부츠 G마켓",
             f"{br_ko} 스키부츠 옥션",
+            f"{br_en} 스키부츠",
         ]
-        if br_en.lower() != br_ko.lower():
-            queries.append(f"{br_en} 스키부츠")
+        # 핵심 시리즈별 검색 쿼리 추가 (예: 아토믹 Hawx 스키부츠, 테크니카 Mach1 스키부츠)
+        for ser in top_series:
+            queries.append(f"{br_ko} {ser} 스키부츠")
 
-        pool: list[dict] = []
+        raw_pool: list[dict] = []
         seen_codes: set[str] = set()
+
+        for q in queries:
+            items = _fetch_ncp_web_items(q, trend_score)
+            for it in items:
+                if it["code"] not in seen_codes:
+                    seen_codes.add(it["code"])
+                    raw_pool.append(it)
+            time.sleep(0.1)
+
+        # 브랜드당 1번만 브라우저를 열어 일괄 검증 (속도 향상 + 봇 차단 방지)
+        pool = _verify_urls_with_browser(raw_pool)
+
         mkt_counts = {
             "coupang": 0,
             "emart": 0,
@@ -286,21 +328,14 @@ def run_step1():
             "gmarket": 0,
             "auction": 0,
         }
-
-        for q in queries:
-            items = _fetch_ncp_web_items(q, trend_score)
-            for it in items:
-                if it["code"] not in seen_codes:
-                    seen_codes.add(it["code"])
-                    pool.append(it)
-                    mkt_counts[it["market"]] += 1
-            time.sleep(0.12)
+        for it in pool:
+            mkt_counts[it["market"]] += 1
 
         stat_str = " ".join(f"{k}:{v}" for k, v in mkt_counts.items())
         all_by_brand[br_en] = pool
         print(
-            f"[STEP1 {idx}/{len(brands)}] {br_en}({br_ko}, 트렌드:{trend_score:.1f}) -> "
-            f"총 {len(pool)}개 ({stat_str}) [{int(time.time()-start_ts)}초]"
+            f"[STEP1 {idx}/{len(brands)}] {br_en}({br_ko}, 시리즈:{','.join(top_series)}) -> "
+            f"후보 {len(raw_pool)}개 중 실재고 {len(pool)}개 ({stat_str}) [{int(time.time()-start_ts)}초]"
         )
 
     RAW_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

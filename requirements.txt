@@ -6,3 +6,4 @@ playwright-stealth
 curl_cffi
 google-genai
 python-dotenv
+playwright

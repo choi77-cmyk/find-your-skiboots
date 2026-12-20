@@ -4,95 +4,78 @@ import os
 from pathlib import Path
 import re
 import time
-
+from dotenv import find_dotenv, load_dotenv
 from google import genai
 from google.genai import types
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(find_dotenv() or (ROOT_DIR / ".env"))
+
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 RAW_IN_PATH = ROOT_DIR / "data" / "raw_candidates.json"
-CACHE_PATH = ROOT_DIR / "data" / "ai_match_cache.json"
-OUT_STOCK_PATH = ROOT_DIR / "data" / "live_stock.json"
+VERIFIED_OUT_PATH = ROOT_DIR / "data" / "live_stock.json"
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-_ai_client = (
-    genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
-)
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
+_ai_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
-BRAND_ALIASES = {
-    "Atomic": ("atomic", "아토믹"),
-    "Head": ("head", "헤드"),
-    "Nordica": ("nordica", "노르디카"),
-    "Lange": ("lange", "랑게", "랭"),
-    "Tecnica": ("tecnica", "테크니카", "테니카"),
-    "Rossignol": ("rossignol", "로시뇰", "로시놀"),
-    "Dalbello": ("dalbello", "달벨로"),
-    "Fischer": ("fischer", "피셔"),
-    "K2": ("k2", "케이투"),
+KO_TO_EN_GLOSSARY = {
+    "아토믹": "Atomic", "호크스": "Hawx", "혹스": "Hawx", "레드스터": "Redster",
+    "프라임": "Prime", "울트라": "Ultra", "마그나": "Magna",
+    "테크니카": "Tecnica", "마흐": "Mach", "마하": "Mach", "코치스": "Cochise",
+    "랑게": "Lange", "랑에": "Lange", "쉐도우": "Shadow", "섀도우": "Shadow",
+    "노르디카": "Nordica", "스피드머신": "Speedmachine",
+    "프로머신": "Promachine", "스포츠머신": "Sportmachine",
+    "헤드": "Head", "랩터": "Raptor", "엣지": "Edge",
+    "포뮬러": "Formula", "칼리버": "Kaliber",
+    "로시뇰": "Rossignol", "히어로": "Hero", "올트랙": "Alltrack",
+    "트랙": "Track", "퓨어": "Pure",
+    "달벨로": "Dalbello", "판테라": "Panterra", "일모로": "Il Moro",
+    "루포": "Lupo", "벨로체": "Veloce",
+    "피셔": "Fischer", "RC4": "RC4", "레인저": "Ranger", "배큠": "Vacuum",
+    "케이투": "K2", "리콘": "Recon", "마인드벤더": "Mindbender", "BFC": "BFC",
+    "보아": "BOA", "더블보아": "Double BOA", "듀얼보아": "Dual BOA",
+    "여성": "W", "여성용": "W", "우먼": "W", "레이디": "W",
 }
 
-FLEX_PATTERN = r"\b(70|75|80|85|90|95|100|105|110|115|120|125|130|135|140)\b"
+def _enrich_title_with_english(title: str) -> str:
+    hints: list[str] = []
+    for ko, en in KO_TO_EN_GLOSSARY.items():
+        if ko in title and en.lower() not in title.lower():
+            hints.append(en)
+    if hints:
+        return f"{title} [영문힌트: {' '.join(hints)}]"
+    return title
 
+ACCESSORY_ONLY_PATTERN = re.compile(
+    r"^(?!.*(스키부츠|ski\s*boot)).*(가방|백팩|파우치|인솔|깔창|부츠끈|스트랩|버클|힐패드|토패드|bag|insole|strap)",
+    re.IGNORECASE,
+)
 
-def _norm(text: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", text.lower())
-
-
-def _clean_title(raw: str) -> str:
-    t = re.sub(r"\b(?:20)?\d{2}\s*[/~\-]\s*(?:20)?\d{2}\b", " ", raw)
-    t = re.sub(r"\b202[2-7]\b", " ", t)
-    t = re.sub(r"[\d,]{4,9}\s*원", " ", t)
-    noise = (
-        r"당일발송|무료배송|정품보장|백화점|병행수입|해외직구|사은품|"
-        r"알파인|성인용|남녀공용|공용|남성용|신형|이월|특가|"
-        r"블랙|화이트|레드|블루|그레이|네이비|오렌지|그린|옐로우|실버|"
-        r"black|white|red|blue|grey|gray|navy|orange|green|yellow|"
-        r"GW|GripWalk|그립워크|BOA|보아"
+def _sanitize_candidate_title(raw_title: str) -> str:
+    # 1) '[당일발송]', '(정품)', '★특가★', '+ 사은품 가방 증정' 등 잡다한 수식어 제거
+    t = re.sub(r"\[[^\]]*\]|\([^\)]*\)|【[^】]*】|★[^★]*★", " ", raw_title)
+    t = re.split(r"\+\s*(?:부츠)?가방|\+\s*사은품|\+\s*증정|증정품\s*:", t, flags=re.IGNORECASE)[0]
+    noise_words = (
+        "당일발송", "당일출고", "무료배송", "국내정품", "공식수입", "정식수입",
+        "병행수입", "관부가세포함", "특가", "할인", "세일", "이월", "신상",
+        "남녀공용", "성인용", "알파인", "스키화", "스키장비",
     )
-    t = re.sub(noise, " ", t, flags=re.IGNORECASE)
-    t = re.sub(r"[^\w\s가-힣./-]", " ", t)
-    return re.sub(r"\s+", " ", t).strip()
-
-
-def _verify_strict_match(
-    brand_en: str, db_key: str, raw_title: str
-) -> bool:
-    clean = _clean_title(raw_title)
-    low = clean.lower()
-
-    aliases = BRAND_ALIASES.get(brand_en, (brand_en.lower(),))
-    if not any(a in low for a in aliases):
-        return False
-
-    db_flexes = re.findall(FLEX_PATTERN, db_key)
-    title_flexes = re.findall(FLEX_PATTERN, clean)
-    if db_flexes and title_flexes:
-        if not any(f in title_flexes for f in db_flexes):
-            return False
-
-    is_women_db = bool(re.search(r"\bW\b", db_key))
-    is_women_item = bool(
-        re.search(
-            r"(?:\bW\b|우먼|여성|레이디|women|lady)", clean, re.IGNORECASE
-        )
-    )
-    if is_women_db != is_women_item:
-        return False
-
-    return True
+    for nw in noise_words:
+        t = t.replace(nw, " ")
+    t = re.sub(r"\s+", " ", t).strip()
+    return _enrich_title_with_english(t)
 
 def _get_active_model() -> str:
     if _ai_client is None:
         return ""
 
-    # 종료된 구형 모델명 제외 목록
     deprecated = {"gemini-2.5-flash", "gemini-2.0-flash-exp"}
     preferred = [
+        "gemini-3.1-flash-lite",
         "gemini-3-flash",
         "gemini-3-flash-preview",
         "gemini-2.5-flash-lite",
         "gemini-2.0-flash",
-        "gemini-2.0-flash-lite",
     ]
 
     candidates: list[str] = []
@@ -123,7 +106,6 @@ def _get_active_model() -> str:
         if fallback not in candidates:
             candidates.append(fallback)
 
-    # 실제 호출 가능한 모델인지 1회 검증 후 확정
     for cand in candidates:
         try:
             _ai_client.models.generate_content(model=cand, contents="ok")
@@ -133,278 +115,167 @@ def _get_active_model() -> str:
 
     return "gemini-2.5-flash-lite"
 
-def _fallback_match_one(
-    brand_en: str, db_list: list[str], raw_title: str
-) -> str:
-    clean = _clean_title(raw_title)
-    low = clean.lower()
-    aliases = BRAND_ALIASES.get(brand_en, (brand_en.lower(),))
-    if not any(a in low for a in aliases):
-        return ""
+def _passes_hard_guard(boot: dict, cand_title: str) -> bool:
+    model_str = str(boot.get("model", "")).lower()
+    title_low = cand_title.lower()
 
-    title_flexes = re.findall(FLEX_PATTERN, clean)
-    is_women_item = bool(
-        re.search(
-            r"(?:\bW\b|우먼|여성|레이디|women|lady)", clean, re.IGNORECASE
-        )
-    )
+    # 1) BOA 유무 일치 확인 (둘 중 한쪽에만 boa가 있으면 오매칭)
+    model_has_boa = "boa" in model_str
+    title_has_boa = "boa" in title_low or "보아" in title_low
+    if model_has_boa != title_has_boa:
+        return False
 
-    series_ko = {
-        "hawx ultra": ("호크스 울트라", "호크스울트라", "울트라", "lv"),
-        "hawx prime": ("호크스 프라임", "호크스프라임", "프라임", "mv"),
-        "hawx magna": ("호크스 마그나", "호크스마그나", "마그나", "hv"),
-        "redster": ("레드스터",),
-        "mach1": ("마하1", "마하 1"),
-        "mach sport": ("마하 스포츠", "마하스포츠"),
-        "promachine": ("프로머신",),
-        "speedmachine": ("스피드머신",),
-        "sportmachine": ("스포츠머신",),
-        "dobermann": ("도베르만",),
-        "formula": ("포뮬라", "포뮬러"),
-        "edge": ("엣지",),
-        "raptor": ("랩터",),
-        "shadow": ("섀도우", "쉐도우"),
-        "rs": ("rs",),
-        "rx": ("rx",),
-        "lx": ("lx",),
-        "xt3": ("xt3",),
-        "hi-speed": ("하이스피드",),
-        "veloce": ("벨로체",),
-        "panterra": ("판테라",),
-        "recon": ("리콘",),
-        "anthem": ("앤섬",),
-    }
+    # 2) 플렉스(강도) 숫자 불일치 차단 (단, 제목에 숫자가 아예 없으면 허용)
+    target_flex = str(boot.get("flex", "")).strip()
+    if target_flex.isdigit():
+        title_nums = re.findall(r"(?<!\d)(60|65|70|75|80|85|90|95|100|105|110|115|120|125|130|135|140)(?!\d)", title_low)
+        if title_nums and target_flex not in title_nums:
+            return False
 
-    for fk in db_list:
-        is_women_db = bool(re.search(r"\bW\b", fk))
-        if is_women_db != is_women_item:
-            continue
+    # 3) 라스트 등급(Ultra vs Prime vs Magna, LV vs MV vs HV) 불일치 차단
+    for group in [("ultra", "prime", "magna"), ("lv", "mv", "hv")]:
+        m_tags = [t for t in group if re.search(rf"\b{t}\b", model_str)]
+        t_tags = [t for t in group if re.search(rf"\b{t}\b", title_low)]
+        if m_tags and t_tags and set(m_tags) != set(t_tags):
+            return False
 
-        db_flexes = re.findall(FLEX_PATTERN, fk)
-        if not db_flexes or not title_flexes:
-            continue
-        if not any(f in title_flexes for f in db_flexes):
-            continue
-
-        model_part = fk[len(brand_en) :].strip().lower()
-        core = re.sub(r"\b(lv|mv|hv|w|\d{2,3})\b", "", model_part).strip()
-        core = re.sub(r"\s+", " ", core)
-
-        matched_series = bool(core and (core in low))
-        if not matched_series:
-            for k_en, ko_list in series_ko.items():
-                if k_en in model_part and any(
-                    kw in low for kw in ko_list
-                ):
-                    matched_series = True
-                    break
-
-        if matched_series and _verify_strict_match(brand_en, fk, raw_title):
-            return fk
-
-    return ""
-
-
-def _ask_ai_batch(
+    return True
+def _match_brand_with_ai(
     model_name: str,
     brand_en: str,
-    db_keys: list[str],
-    batch: list[dict],
-) -> dict[str, str]:
-    if _ai_client is None or not batch:
+    brand_boots: list[dict],
+    brand_candidates: list[dict],
+) -> dict[str, list[dict]]:
+    if not brand_boots or not brand_candidates or _ai_client is None:
         return {}
 
-    items_txt = "\n".join(
-        f"[{i}] {_clean_title(x['title'])}" for i, x in enumerate(batch)
-    )
-    models_txt = ", ".join(db_keys)
+    boots_lines = []
+    boot_map: dict[str, dict] = {}
+    for idx, b in enumerate(brand_boots):
+        bid = str(b.get("id") or f"{brand_en}_{idx}")
+        boot_map[bid] = b
+        boots_lines.append(
+            f"- ID: {bid} | 모델: {b.get('model')} | 플렉스: {b.get('flex')} | 라스트: {b.get('last')}"
+        )
 
-    prompt = (
-        f"당신은 {brand_en} 스키부츠 전문 MD입니다.\n"
-        "[상품 목록]의 각 항목을 [보유 모델 DB]에서 정확히 일치하는 모델과 연결하세요.\n"
-        "[규칙]\n"
-        "1. 브랜드와 시리즈명이 일치해야 합니다.\n"
-        "2. 플렉스 숫자(70~140)가 있으면 반드시 일치하는 숫자 모델에 연결하세요.\n"
-        "3. 플렉스 숫자가 없으면 표준 플렉스(남성 100, 여성 85/90)에 연결하세요.\n"
-        "4. LV=Ultra, MV=Prime, HV=Magna. W/여성은 W 모델에만 연결하세요.\n\n"
-        f"[보유 모델 DB]\n{models_txt}\n\n"
-        f"[상품 목록]\n{items_txt}\n\n"
-        'JSON만 출력: {"matches": [{"idx": 0, "db_key": "Atomic Hawx Prime 100"}]}'
-    )
+    cand_lines = []
+    cand_map: dict[str, dict] = {}
+    for idx, c in enumerate(brand_candidates):
+        raw_t = str(c.get("title", ""))
+        # 부츠 본품 없이 가방/인솔/스트랩만 파는 단품 액세서리는 여기서 정밀 제외
+        if ACCESSORY_ONLY_PATTERN.search(raw_t):
+            continue
+        cid = f"C{idx}"
+        cand_map[cid] = c
+        cleaned_enriched = _sanitize_candidate_title(raw_t)
+        cand_lines.append(
+            f"- {cid}: [{c['market']}] {cleaned_enriched} (가격:{c['price']}원, 사이즈:{','.join(c['sizes'])})"
+        )
 
-    for _ in range(2):
+    prompt = f"""당신은 알파인 스키부츠 전문 데이터 매칭 엔지니어입니다.
+아래 [기준 부츠 모델 목록] 각각에 대해 [쇼핑몰 판매 상품 후보] 중 실제로 같은 모델인 상품의 ID(C0, C1...)를 매칭하세요.
+
+[매칭 판정 규칙]
+1. 한·영 음차 및 표기 유연성 (적극 허용):
+   - 영문 모델명과 한글 음차 표기는 동일 모델로 인정한다.
+     (예: Hawx=호크스/혹스, Mach1=마흐1/마하1, Speedmachine=스피드머신, Shadow=쉐도우/섀도우, Panterra=판테라, Recon=리콘, Kaliber=칼리버)
+   - 브랜드 한글/영문 혼용, 연식 표기(23/24, 24/25, 25/26, MY24, MY25 등), 색상명, 수식어 차이는 무시한다.
+   - 여성용 표기(W, Women, 여성, 여성용, 우먼)는 서로 동일하게 인정한다.
+2. 엄격한 구분 기준:
+   - 플렉스 숫자(예: 100 vs 110 vs 120)가 다르면 매칭하지 않는다. (제목에 플렉스 숫자가 생략된 경우 시리즈명이 일치하면 허용)
+   - 볼넓이/등급(Ultra vs Prime vs Magna, LV vs MV vs HV) 및 BOA 유무가 다르면 매칭하지 않는다.
+
+[기준 부츠 모델 목록]
+{chr(10).join(boots_lines)}
+
+[쇼핑몰 판매 상품 후보]
+{chr(10).join(cand_lines)}
+
+반드시 아래 JSON 형식으로만 응답하세요 (매칭된 상품이 있는 모델만 포함):
+{{"matches": {{"모델ID": ["C0", "C2"]}}}}
+"""
+
+    for attempt in range(3):
         try:
             resp = _ai_client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    temperature=0.0,
+                    temperature=0.1,
                 ),
             )
-            raw_text: str = str(resp.text) if resp.text else ""
-            txt = re.sub(
-                r"^```(?:json)?|```$", "", raw_text.strip()
-            ).strip()
-            parsed = json.loads(txt)
+            parsed = json.loads(resp.text or "{}")
+            raw_matches = parsed.get("matches", {})
+            verified: dict[str, list[dict]] = {}
 
-            rows = []
-            if isinstance(parsed, list):
-                rows = parsed
-            elif isinstance(parsed, dict):
-                rows = (
-                    parsed.get("matches")
-                    or parsed.get("items")
-                    or parsed.get("results")
-                    or []
-                )
-                if not rows:
-                    for k, v in parsed.items():
-                        if str(k).isdigit() and isinstance(v, str):
-                            rows.append({"idx": int(k), "db_key": v})
-
-            out: dict[str, str] = {}
-            for r in rows:
-                if isinstance(r, dict) and "idx" in r:
-                    val = (
-                        r.get("db_key")
-                        or r.get("model")
-                        or r.get("name")
-                        or ""
-                    )
-                    idx = int(r["idx"])
-                    if 0 <= idx < len(batch) and val:
-                        out[batch[idx]["code"]] = str(val)
-            return out
-        except Exception as e:
-            err = str(e)
-            if "429" in err or "RESOURCE_EXHAUSTED" in err:
-                print("  [AI WAIT] 한도 대기 8초...")
-                time.sleep(8)
+            for bid, cids in raw_matches.items():
+                if bid not in boot_map or not isinstance(cids, list):
+                    continue
+                b_obj = boot_map[bid]
+                valid_items: list[dict] = []
+                for cid in cids:
+                    c_obj = cand_map.get(str(cid))
+                    if c_obj and _passes_hard_guard(b_obj, c_obj["title"]):
+                        valid_items.append(c_obj)
+                if valid_items:
+                    verified[bid] = valid_items
+            return verified
+        except Exception as exc:
+            err_str = str(exc)
+            if "429" in err_str and attempt < 2:
+                time.sleep(15)
                 continue
-            print(f"  [AI ERR] {err[:100]}")
+            print(f"  [AI ERR] {err_str[:140]}")
             break
+
     return {}
+
 def run_step2():
+    if not GEMINI_API_KEY or _ai_client is None:
+        print("[ERROR] .env 파일에 GEMINI_API_KEY가 없습니다.")
+        return
     if not RAW_IN_PATH.exists():
-        print("[ERROR] raw_candidates.json이 없습니다. step1을 먼저 실행하세요.")
+        print(f"[ERROR] {RAW_IN_PATH} 파일이 없습니다. step1을 먼저 실행하세요.")
         return
 
+    print("\n=== [2/2단계] AI 정밀 매칭 및 오매칭 하드 가드 검증 시작 ===")
+    active_model = _get_active_model()
+    print(f"[STEP2 시작] 사용 모델: {active_model}")
+
     boots = json.loads(BOOTS_DB_PATH.read_text(encoding="utf-8"))
-    raw_data = json.loads(RAW_IN_PATH.read_text(encoding="utf-8")).get(
-        "brands", {}
-    )
-    old_cache: dict[str, str] = (
-        json.loads(CACHE_PATH.read_text(encoding="utf-8"))
-        if CACHE_PATH.exists()
-        else {}
-    )
-    cache = {k: v for k, v in old_cache.items() if v != "__NONE__"}
+    raw_data = json.loads(RAW_IN_PATH.read_text(encoding="utf-8"))
+    brands_raw: dict[str, list[dict]] = raw_data.get("brands", {})
 
-    brand_keys: dict[str, list[str]] = {}
-    norm_to_real: dict[str, str] = {}
-    stock_db: dict[str, dict] = {}
-
+    boots_by_brand: dict[str, list[dict]] = {}
     for b in boots:
         br = str(b.get("brand", "")).strip()
-        md = str(b.get("model", "")).strip()
-        if not br or not md:
-            continue
-        fk = f"{br} {md}"
-        stock_db[fk] = {
-            "in_stock": False,
-            "best_keyword": "",
-            "min_price": 0,
-            "markets": {},
-        }
-        if "salomon" not in br.lower():
-            brand_keys.setdefault(br, []).append(fk)
-            norm_to_real[_norm(fk)] = fk
-            norm_to_real[_norm(md)] = fk
+        if br and "salomon" not in br.lower():
+            boots_by_brand.setdefault(br, []).append(b)
 
-    model_name = _get_active_model()
-    print(f"[STEP2 시작] 사용 모델: {model_name or '규칙 단독 모드'}")
+    all_verified: dict[str, list[dict]] = {}
+    for br_en, b_list in boots_by_brand.items():
+        c_list = brands_raw.get(br_en, [])
+        matched = _match_brand_with_ai(active_model, br_en, b_list, c_list)
+        all_verified.update(matched)
+        print(f"  -> {br_en}: {len(matched)}개 모델 검증 통과 (후보 {len(c_list)}개 대조)")
+        time.sleep(1.0)
 
-    for br_en, db_list in brand_keys.items():
-        candidates = raw_data.get(br_en, [])
-        if not candidates:
-            continue
-
-        uncached = [c for c in candidates if c["code"] not in cache]
-        for i in range(0, len(uncached), 45):
-            batch = uncached[i : i + 45]
-            matched = _ask_ai_batch(model_name, br_en, db_list, batch)
-            for item in batch:
-                code = item["code"]
-                raw_k = matched.get(code, "")
-                real_k = norm_to_real.get(_norm(raw_k), "")
-                if not real_k and raw_k:
-                    real_k = norm_to_real.get(
-                        _norm(f"{br_en} {raw_k}"), ""
-                    )
-
-                if real_k and _verify_strict_match(
-                    br_en, real_k, item["title"]
-                ):
-                    cache[code] = real_k
-                else:
-                    fb_k = _fallback_match_one(
-                        br_en, db_list, item["title"]
-                    )
-                    cache[code] = fb_k if fb_k else "__NONE__"
-
-        br_hits = 0
-        for item in candidates:
-            real_k = cache.get(item["code"], "__NONE__")
-            if real_k == "__NONE__" or real_k not in stock_db:
-                continue
-            if not _verify_strict_match(br_en, real_k, item["title"]):
-                cache[item["code"]] = "__NONE__"
-                continue
-
-            entry = stock_db[real_k]
-            if not entry["in_stock"]:
-                br_hits += 1
-            entry["in_stock"] = True
-            mkt = item["market"]
-            prev = entry["markets"].get(mkt)
-            p_val = item.get("price", 0)
-            if not prev or (
-                p_val > 0 and (prev["price"] == 0 or p_val < prev["price"])
-            ):
-                entry["markets"][mkt] = {
-                    "url": item["url"],
-                    "price": p_val,
-                    "match_level": "exact_verified",
-                    "available_sizes": item.get("sizes", []),
-                }
-            if not entry["best_keyword"]:
-                entry["best_keyword"] = f"{real_k} 스키부츠"
-            if p_val > 0 and (
-                entry["min_price"] == 0 or p_val < entry["min_price"]
-            ):
-                entry["min_price"] = p_val
-
-        print(f"  -> {br_en}: {br_hits}개 모델 검증 통과")
-
-    CACHE_PATH.write_text(
-        json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    OUT_STOCK_PATH.write_text(
+    VERIFIED_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    VERIFIED_OUT_PATH.write_text(
         json.dumps(
             {
                 "updated_at": datetime.now(timezone.utc).isoformat(),
-                "total_models": len(stock_db),
-                "items": stock_db,
+                "model_used": active_model,
+                "total_matched_models": len(all_verified),
+                "matches": all_verified,
             },
             ensure_ascii=False,
             indent=2,
         ),
         encoding="utf-8",
     )
-    hits = sum(1 for v in stock_db.values() if v["in_stock"])
-    print(f"[STEP2 완료] 정밀 검증 통과 모델: {hits}/{len(stock_db)}개 저장 완료!")
-
+    print(f"[STEP2 완료] 정밀 검증 통과 모델: {len(all_verified)}/{len(boots)}개 저장 완료!")
 
 if __name__ == "__main__":
     run_step2()
