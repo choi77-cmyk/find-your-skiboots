@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T16:42:10.568998+00:00",
+  "updated_at": "2026-12-20T06:46:46.215606+00:00",
   "total_models": 400,
   "items": {
     "Atomic Hawx Ultra 100": {
@@ -8,43 +8,63 @@
       "min_price": 1338770,
       "markets": {
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9460685967",
+          "url": "https://coupang.com9460685967",
           "price": 1338770,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Atomic Hawx Ultra 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Ultra 110 스키부츠",
+      "min_price": 1201410,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9294106591",
+          "price": 1201410,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Atomic Hawx Ultra 120": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Ultra 120 스키부츠",
-      "min_price": 1006900,
+      "min_price": 117889,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4921962735",
-          "price": 1006900,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908466076",
+          "price": 117889,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762003881",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9460686874",
+          "price": 1517600,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Atomic Hawx Ultra 130": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Ultra 130 스키부츠",
+      "min_price": 117892,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908465824",
+          "price": 117892,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Atomic Hawx Prime 90": {
       "in_stock": true,
@@ -52,9 +72,9 @@
       "min_price": 1298400,
       "markets": {
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871455806",
+          "url": "https://coupang.com9871455806",
           "price": 1298400,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -62,24 +82,18 @@
     "Atomic Hawx Prime 100": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Prime 100 스키부츠",
-      "min_price": 501600,
+      "min_price": 117891,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916072",
-          "price": 501600,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908465900",
+          "price": 117891,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761961021",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9870985943",
-          "price": 699500,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -92,13 +106,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4921956206",
           "price": 838900,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F730670312",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880305403",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -106,24 +126,24 @@
     "Atomic Hawx Prime 120": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Prime 120 스키부츠",
-      "min_price": 588000,
+      "min_price": 117890,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916021",
-          "price": 588000,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908465967",
+          "price": 117890,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660191776",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893912997",
+          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880303970",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -136,25 +156,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830916089",
           "price": 360000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376982",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000820459058",
-          "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871455523",
-          "price": 1066000,
-          "match_level": "exact_model",
+          "url": "https://coupang.com9460686138",
+          "price": 574930,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -167,7 +181,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4921951919",
           "price": 603700,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F730664572",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -180,25 +200,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830916055",
           "price": 502800,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376887",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893912862",
-          "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871002776",
-          "price": 2274900,
-          "match_level": "exact_model",
+          "url": "https://coupang.com9460686457",
+          "price": 871550,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -206,24 +220,24 @@
     "Atomic Hawx Magna 110": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna 110 스키부츠",
-      "min_price": 528000,
+      "min_price": 117896,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916235",
-          "price": 528000,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908465557",
+          "price": 117896,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638377059",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871034948",
-          "price": 1431300,
-          "match_level": "exact_model",
+          "url": "https://coupang.com9460686764",
+          "price": 883980,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -271,10 +285,17 @@
       "markets": {}
     },
     "Atomic Hawx Prime XTD 130": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime XTD 130 스키부츠",
+      "min_price": 1560000,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9383573816",
+          "price": 1560000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Salomon S/Pro Alpha 100": {
       "in_stock": false,
@@ -408,15 +429,21 @@
       "min_price": 676800,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935431",
           "price": 676800,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389836",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9404214228",
+          "url": "https://coupang.com9404214228",
           "price": 1308000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -424,18 +451,30 @@
     "Tecnica Mach1 LV 120": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach1 LV 120 스키부츠",
-      "min_price": 653400,
+      "min_price": 117880,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935576",
-          "price": 653400,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908467322",
+          "price": 117880,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761948277",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "emart": {
+          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000856986919",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288298886",
+          "url": "https://coupang.com8288298886",
           "price": 990000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -448,13 +487,25 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830935606",
           "price": 752400,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D935490226",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "emart": {
+          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032866",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288296009",
+          "url": "https://coupang.com8288296009",
           "price": 1140000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -466,91 +517,22 @@
       "markets": {}
     },
     "Tecnica Mach1 MV 110": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV 110 스키부츠",
-      "min_price": 676800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
-          "price": 676800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389858",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9404214228",
-          "price": 1308000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 MV 120": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV 120 스키부츠",
-      "min_price": 653400,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935576",
-          "price": 653400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389930",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032881",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288298886",
-          "price": 990000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 MV 130": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV 130 스키부츠",
-      "min_price": 752400,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935606",
-          "price": 752400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389949",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032892",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288296009",
-          "price": 1140000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV 100": {
       "in_stock": false,
@@ -559,91 +541,22 @@
       "markets": {}
     },
     "Tecnica Mach1 HV 110": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV 110 스키부츠",
-      "min_price": 676800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
-          "price": 676800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389836",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9404214228",
-          "price": 1308000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV 120": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV 120 스키부츠",
-      "min_price": 653400,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935576",
-          "price": 653400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389880",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000856986919",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288298886",
-          "price": 990000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV 130": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV 130 스키부츠",
-      "min_price": 752400,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935606",
-          "price": 752400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389969",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000859198349",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8288296009",
-          "price": 1140000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport MV 80": {
       "in_stock": true,
@@ -653,7 +566,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830935147",
           "price": 357600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389653",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -663,26 +582,25 @@
       "best_keyword": "Tecnica Mach Sport MV 90 스키부츠",
       "min_price": 1522060,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4625389180",
+          "price": 2177000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9804511783",
+          "url": "https://coupang.com9804511783",
           "price": 1522060,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Tecnica Mach Sport MV 100": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport MV 100 스키부츠",
-      "min_price": 1562160,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138892770",
-          "price": 1562160,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport MV 110": {
       "in_stock": false,
@@ -691,62 +609,28 @@
       "markets": {}
     },
     "Tecnica Mach Sport HV 70": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV 70 스키부츠",
-      "min_price": 875880,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8391891561",
-          "price": 875880,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport HV 80": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV 80 스키부츠",
-      "min_price": 357600,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935147",
-          "price": 357600,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389653",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport HV 90": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV 90 스키부츠",
-      "min_price": 1522060,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9804511783",
-          "price": 1522060,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport HV 100": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV 100 스키부츠",
-      "min_price": 1562160,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138892770",
-          "price": 1562160,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange Shadow LV 100": {
       "in_stock": false,
@@ -755,36 +639,16 @@
       "markets": {}
     },
     "Lange Shadow LV 110": {
-      "in_stock": true,
-      "best_keyword": "Lange Shadow LV 110 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893918110",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange Shadow LV 120": {
-      "in_stock": true,
-      "best_keyword": "Lange Shadow LV 120 스키부츠",
-      "min_price": 3355400,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000700547306",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9809164657",
-          "price": 3355400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange Shadow LV 130": {
       "in_stock": true,
@@ -794,7 +658,7 @@
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761982554",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -818,17 +682,10 @@
       "markets": {}
     },
     "Lange Shadow MV 120": {
-      "in_stock": true,
-      "best_keyword": "Lange Shadow MV 120 스키부츠",
-      "min_price": 3355400,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9809164657",
-          "price": 3355400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange LX HV 80": {
       "in_stock": false,
@@ -837,17 +694,10 @@
       "markets": {}
     },
     "Lange LX HV 90": {
-      "in_stock": true,
-      "best_keyword": "Lange LX HV 90 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000761075929",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange LX HV 100": {
       "in_stock": false,
@@ -864,38 +714,43 @@
     "Lange RS LV 110": {
       "in_stock": true,
       "best_keyword": "Lange RS LV 110 스키부츠",
-      "min_price": 1164000,
+      "min_price": 856800,
       "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311608",
-          "price": 1164000,
-          "match_level": "exact_model",
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948748",
+          "price": 856800,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396627",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Lange RS LV 120": {
-      "in_stock": true,
-      "best_keyword": "Lange RS LV 120 스키부츠",
-      "min_price": 1332000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311347",
-          "price": 1332000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange RS LV 130": {
       "in_stock": true,
       "best_keyword": "Lange RS LV 130 스키부츠",
-      "min_price": 1440000,
+      "min_price": 799000,
       "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311399",
-          "price": 1440000,
-          "match_level": "exact_model",
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948770",
+          "price": 799000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305260",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -907,92 +762,47 @@
       "markets": {}
     },
     "Lange RS MV 100": {
+      "in_stock": true,
+      "best_keyword": "Lange RS MV 100 스키부츠",
+      "min_price": 697200,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948691",
+          "price": 697200,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396604",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
+    },
+    "Lange RS MV 110": {
       "in_stock": false,
       "best_keyword": "",
       "min_price": 0,
       "markets": {}
     },
-    "Lange RS MV 110": {
-      "in_stock": true,
-      "best_keyword": "Lange RS MV 110 스키부츠",
-      "min_price": 856800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948748",
-          "price": 856800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396627",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311608",
-          "price": 1164000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
-    },
     "Lange RS MV 120": {
-      "in_stock": true,
-      "best_keyword": "Lange RS MV 120 스키부츠",
-      "min_price": 1332000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311347",
-          "price": 1332000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange RS MV 130": {
-      "in_stock": true,
-      "best_keyword": "Lange RS MV 130 스키부츠",
-      "min_price": 799000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948770",
-          "price": 799000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396632",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893918027",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9397311399",
-          "price": 1440000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Promachine 100": {
-      "in_stock": true,
-      "best_keyword": "Nordica Promachine 100 스키부츠",
-      "min_price": 907500,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9870785110",
-          "price": 907500,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Promachine 110": {
       "in_stock": false,
@@ -1001,23 +811,10 @@
       "markets": {}
     },
     "Nordica Promachine 120": {
-      "in_stock": true,
-      "best_keyword": "Nordica Promachine 120 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825213",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880029531",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Nordica Promachine 130": {
       "in_stock": false,
@@ -1038,176 +835,64 @@
       "markets": {}
     },
     "Nordica Speedmachine 3 110": {
-      "in_stock": true,
-      "best_keyword": "Nordica Speedmachine 3 110 스키부츠",
-      "min_price": 1000000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9735922826",
-          "price": 1000000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Speedmachine 3 120": {
-      "in_stock": true,
-      "best_keyword": "Nordica Speedmachine 3 120 스키부츠",
-      "min_price": 2028000,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E931569697",
-          "price": 0,
-          "match_level": "exact_with_size",
-          "available_sizes": [
-            "250"
-          ]
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000837865061",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9387334472",
-          "price": 2028000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Sportmachine 3 80": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 80 스키부츠",
-      "min_price": 356400,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902323",
-          "price": 356400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9759975303",
-          "price": 662000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Sportmachine 3 90": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 90 스키부츠",
-      "min_price": 1010800,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871455738",
-          "price": 1010800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Sportmachine 3 100": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 100 스키부츠",
-      "min_price": 2353810,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9154837310",
-          "price": 2353810,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Sportmachine 3 110": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 110 스키부츠",
-      "min_price": 1464000,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E897770541",
-          "price": 0,
-          "match_level": "exact_with_size",
-          "available_sizes": [
-            "265"
-          ]
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9387334750",
-          "price": 1464000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Dobermann GP 110": {
-      "in_stock": true,
-      "best_keyword": "Nordica Dobermann GP 110 스키부츠",
-      "min_price": 577080,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4262877804",
-          "price": 577080,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500520",
-          "price": 0,
-          "match_level": "exact_with_size",
-          "available_sizes": [
-            "275"
-          ]
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000856431536",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Dobermann GP 120": {
-      "in_stock": true,
-      "best_keyword": "Nordica Dobermann GP 120 스키부츠",
-      "min_price": 795000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902544",
-          "price": 795000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Dobermann GP 130": {
-      "in_stock": true,
-      "best_keyword": "Nordica Dobermann GP 130 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000527256523",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Nordica Dobermann GP 140": {
-      "in_stock": true,
-      "best_keyword": "Nordica Dobermann GP 140 스키부츠",
-      "min_price": 795000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902544",
-          "price": 795000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica HF 80": {
       "in_stock": false,
@@ -1228,29 +913,10 @@
       "markets": {}
     },
     "Nordica HF 110": {
-      "in_stock": true,
-      "best_keyword": "Nordica HF 110 스키부츠",
-      "min_price": 838800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902071",
-          "price": 838800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F398346268",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9827175376",
-          "price": 1359000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Formula LV 100": {
       "in_stock": false,
@@ -1266,54 +932,28 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830943433",
           "price": 731640,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638393446",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9295564893",
-          "price": 966000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Head Formula LV 120": {
-      "in_stock": true,
-      "best_keyword": "Head Formula LV 120 스키부츠",
-      "min_price": 966000,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880384837",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9295564893",
-          "price": 966000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Formula LV 130": {
-      "in_stock": true,
-      "best_keyword": "Head Formula LV 130 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000741702148",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Head Formula MV 90": {
       "in_stock": false,
@@ -1328,92 +968,41 @@
       "markets": {}
     },
     "Head Formula MV 110": {
-      "in_stock": true,
-      "best_keyword": "Head Formula MV 110 스키부츠",
-      "min_price": 731640,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830943433",
-          "price": 731640,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638393446",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9295564893",
-          "price": 966000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Formula MV 120": {
-      "in_stock": true,
-      "best_keyword": "Head Formula MV 120 스키부츠",
-      "min_price": 966000,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880384837",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9295564893",
-          "price": 966000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Edge LYT HV 80": {
       "in_stock": true,
       "best_keyword": "Head Edge LYT HV 80 스키부츠",
-      "min_price": 400500,
+      "min_price": 606430,
       "markets": {
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4918879080",
           "price": 606430,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F727863117",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782626354",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9876309542",
-          "price": 400500,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Head Edge LYT HV 90": {
-      "in_stock": true,
-      "best_keyword": "Head Edge LYT HV 90 스키부츠",
-      "min_price": 1075000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871455640",
-          "price": 1075000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Edge LYT HV 100": {
       "in_stock": false,
@@ -1424,18 +1013,18 @@
     "Head Edge LYT HV 110": {
       "in_stock": true,
       "best_keyword": "Head Edge LYT HV 110 스키부츠",
-      "min_price": 3601100,
+      "min_price": 605320,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4892155449",
-          "price": 3601100,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4914515821",
+          "price": 605320,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F700524505",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638393429",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1448,53 +1037,41 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830970013",
           "price": 684000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408920",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880385112",
-          "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Head Raptor WCR 120": {
+      "in_stock": true,
+      "best_keyword": "Head Raptor WCR 120 스키부츠",
+      "min_price": 706320,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830943457",
+          "price": 706320,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638393455",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
+    },
+    "Head Raptor WCR 130": {
       "in_stock": false,
       "best_keyword": "",
       "min_price": 0,
       "markets": {}
-    },
-    "Head Raptor WCR 130": {
-      "in_stock": true,
-      "best_keyword": "Head Raptor WCR 130 스키부츠",
-      "min_price": 833300,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4852823201",
-          "price": 833300,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660322565",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880385164",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
     },
     "Head Raptor WCR 140": {
       "in_stock": false,
@@ -1527,23 +1104,10 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro LV 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Hi-Speed Pro LV 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317271",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Rossignol Hi-Speed Pro LV 110": {
       "in_stock": false,
@@ -1554,18 +1118,12 @@
     "Rossignol Hi-Speed Pro LV 120": {
       "in_stock": true,
       "best_keyword": "Rossignol Hi-Speed Pro LV 120 스키부츠",
-      "min_price": 0,
+      "min_price": 1392000,
       "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205283",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317219",
-          "price": 0,
-          "match_level": "exact_model",
+        "coupang": {
+          "url": "https://coupang.com9364128363",
+          "price": 1392000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1583,29 +1141,10 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Hi-Speed Pro MV 100 스키부츠",
-      "min_price": 861300,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4913636551",
-          "price": 861300,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317271",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 110": {
       "in_stock": false,
@@ -1614,29 +1153,10 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 120": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Hi-Speed Pro MV 120 스키부츠",
-      "min_price": 1006900,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4913712136",
-          "price": 1006900,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205283",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317219",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Hi-Speed Elite HV 90": {
       "in_stock": false,
@@ -1669,17 +1189,10 @@
       "markets": {}
     },
     "Rossignol Vizion 4B 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Vizion 4B 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762195794",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Rossignol Vizion 4B 110": {
       "in_stock": false,
@@ -1688,23 +1201,10 @@
       "markets": {}
     },
     "Rossignol Vizion 4B 120": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Vizion 4B 120 스키부츠",
-      "min_price": 872500,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4913615334",
-          "price": 872500,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762196357",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Speed HV 70": {
       "in_stock": false,
@@ -1715,18 +1215,12 @@
     "Rossignol Speed HV 80": {
       "in_stock": true,
       "best_keyword": "Rossignol Speed HV 80 스키부츠",
-      "min_price": 1710300,
+      "min_price": 442100,
       "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4625389777",
-          "price": 1710300,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782627130",
-          "price": 0,
-          "match_level": "exact_model",
+        "coupang": {
+          "url": "https://coupang.com9876482344",
+          "price": 442100,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1738,29 +1232,10 @@
       "markets": {}
     },
     "Rossignol Speed HV 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Speed HV 100 스키부츠",
-      "min_price": 2430200,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4625389719",
-          "price": 2430200,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317271",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Dalbello DRS 110": {
       "in_stock": true,
@@ -1770,13 +1245,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830904849",
           "price": 619200,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372747",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9366040260",
+          "price": 1296000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1795,13 +1276,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830904803",
           "price": 907200,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372757",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9366039539",
+          "price": 1560000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1815,18 +1302,24 @@
     "Dalbello Veloce 90": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce 90 스키부츠",
-      "min_price": 700000,
+      "min_price": 580000,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4183028647",
-          "price": 700000,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=3391860054",
+          "price": 580000,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798673013",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9866535274",
+          "price": 628900,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1839,13 +1332,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830904653",
           "price": 747600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692686",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1858,13 +1351,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830904670",
           "price": 915600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372649",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9366040200",
+          "price": 1596000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1872,18 +1371,24 @@
     "Dalbello Veloce 120": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce 120 스키부츠",
-      "min_price": 999600,
+      "min_price": 952300,
       "markets": {
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830904687",
           "price": 999600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372686",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9870784939",
+          "price": 952300,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1896,19 +1401,25 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4183024392",
           "price": 410000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692498",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000807926583",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9870733906",
+          "price": 1020100,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -1932,16 +1443,30 @@
       "markets": {}
     },
     "Dalbello Panterra 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Panterra 90 스키부츠",
+      "min_price": 1574000,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9870733880",
+          "price": 1574000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Dalbello Panterra 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Panterra 100 스키부츠",
+      "min_price": 1712700,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9871455538",
+          "price": 1712700,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Dalbello Panterra 110": {
       "in_stock": false,
@@ -1980,16 +1505,42 @@
       "markets": {}
     },
     "K2 Recon 98 LV 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "K2 Recon 98 LV 100 스키부츠",
+      "min_price": 732000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4849869709",
+          "price": 732000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F657619410",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "K2 Recon 98 LV 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "K2 Recon 98 LV 110 스키부츠",
+      "min_price": 880000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4850565877",
+          "price": 880000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F658295799",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "K2 Recon 98 LV 120": {
       "in_stock": false,
@@ -2005,13 +1556,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4376070876",
           "price": 1038000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F657679506",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953875442",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2023,42 +1574,16 @@
       "markets": {}
     },
     "K2 Recon 100 MV 100": {
-      "in_stock": true,
-      "best_keyword": "K2 Recon 100 MV 100 스키부츠",
-      "min_price": 732000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4849869709",
-          "price": 732000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F657619410",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 Recon 100 MV 110": {
-      "in_stock": true,
-      "best_keyword": "K2 Recon 100 MV 110 스키부츠",
-      "min_price": 880000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4850565877",
-          "price": 880000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F658295799",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 Recon 100 MV 120": {
       "in_stock": false,
@@ -2069,12 +1594,12 @@
     "K2 BFC HV 80": {
       "in_stock": true,
       "best_keyword": "K2 BFC HV 80 스키부츠",
-      "min_price": 693000,
+      "min_price": 741000,
       "markets": {
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/7824753592",
-          "price": 693000,
-          "match_level": "exact_model",
+          "url": "https://coupang.com9295180078",
+          "price": 741000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2082,18 +1607,12 @@
     "K2 BFC HV 90": {
       "in_stock": true,
       "best_keyword": "K2 BFC HV 90 스키부츠",
-      "min_price": 1462440,
+      "min_price": 0,
       "markets": {
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000906667524",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9105272993",
-          "price": 1462440,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2101,18 +1620,18 @@
     "K2 BFC HV 100": {
       "in_stock": true,
       "best_keyword": "K2 BFC HV 100 스키부츠",
-      "min_price": 1127000,
+      "min_price": 982800,
       "markets": {
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762201754",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9295080741",
-          "price": 1127000,
-          "match_level": "exact_model",
+          "url": "https://coupang.com8328437298",
+          "price": 982800,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2125,7 +1644,7 @@
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000807925045",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2138,19 +1657,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851489119",
           "price": 889000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659109535",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000737795868",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2163,13 +1682,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851427086",
           "price": 963000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659046893",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2182,13 +1701,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851423390",
           "price": 1080000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659043682",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762201227",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com8328034962",
+          "price": 1477200,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2201,13 +1726,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851421535",
           "price": 1380000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659041844",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200851",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com8328355141",
+          "price": 1655500,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2231,23 +1762,10 @@
       "markets": {}
     },
     "K2 Method 100": {
-      "in_stock": true,
-      "best_keyword": "K2 Method 100 스키부츠",
-      "min_price": 2072300,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000820457578",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871011065",
-          "price": 2072300,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Fischer RC4 The Curv LV 100": {
       "in_stock": false,
@@ -2304,10 +1822,17 @@
       "markets": {}
     },
     "Fischer RC One HV 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Fischer RC One HV 90 스키부츠",
+      "min_price": 963000,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9868952797",
+          "price": 963000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Fischer RC One HV 100": {
       "in_stock": false,
@@ -2322,10 +1847,23 @@
       "markets": {}
     },
     "Fischer RC4 Podium 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Fischer RC4 Podium 110 스키부츠",
+      "min_price": 691200,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830937255",
+          "price": 691200,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391150",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Fischer RC4 Podium 120": {
       "in_stock": false,
@@ -2384,12 +1922,24 @@
     "Atomic Hawx Ultra W 95": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Ultra W 95 스키부츠",
-      "min_price": 1716200,
+      "min_price": 481800,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830953879",
+          "price": 481800,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400695",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871002499",
+          "url": "https://coupang.com9871002499",
           "price": 1716200,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2401,32 +1951,33 @@
       "markets": {}
     },
     "Atomic Hawx Prime W 75": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime W 75 스키부츠",
+      "min_price": 1284900,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9871455785",
+          "price": 1284900,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Atomic Hawx Prime W 85": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Prime W 85 스키부츠",
-      "min_price": 336000,
+      "min_price": 2751200,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4852732519",
-          "price": 336000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205121",
-          "price": 0,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4625416337",
+          "price": 2751200,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880305349",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2439,25 +1990,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830953821",
           "price": 489600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305252",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893912923",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871002532",
-          "price": 636000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2482,25 +2027,25 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4888019551",
           "price": 440000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305236",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893912891",
+          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000759715189",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9460686848",
+          "url": "https://coupang.com9460686848",
           "price": 526180,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2514,18 +2059,12 @@
     "Atomic Hawx Magna W 95": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna W 95 스키부츠",
-      "min_price": 466800,
+      "min_price": 1546800,
       "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830953862",
-          "price": 466800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880305876",
-          "price": 0,
-          "match_level": "exact_model",
+        "coupang": {
+          "url": "https://coupang.com9870785169",
+          "price": 1546800,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -2705,54 +2244,16 @@
       "markets": {}
     },
     "Tecnica Mach1 LV W 95": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 LV W 95 스키부츠",
-      "min_price": 1839600,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825269",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032901",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901352",
-          "price": 1839600,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 LV W 105": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 LV W 105 스키부츠",
-      "min_price": 2118960,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825178",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032847",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901106",
-          "price": 2118960,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 LV W 115": {
       "in_stock": true,
@@ -2760,88 +2261,36 @@
       "min_price": 1668000,
       "markets": {
         "coupang": {
-          "url": "https://https://coupang.com/vp/products/9404214159",
+          "url": "https://coupang.com9404214159",
           "price": 1668000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Tecnica Mach1 MV W 85": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV W 85 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825144",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032896",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Tecnica Mach1 MV W 95": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV W 95 스키부츠",
-      "min_price": 1839600,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825382",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032873",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901352",
-          "price": 1839600,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 MV W 105": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV W 105 스키부츠",
-      "min_price": 2118960,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032918",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901106",
-          "price": 2118960,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 MV W 115": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 MV W 115 스키부츠",
-      "min_price": 1668000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9404214159",
-          "price": 1668000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV W 75": {
       "in_stock": false,
@@ -2856,30 +2305,16 @@
       "markets": {}
     },
     "Tecnica Mach1 HV W 95": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV W 95 스키부츠",
-      "min_price": 1839600,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901352",
-          "price": 1839600,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV W 105": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV W 105 스키부츠",
-      "min_price": 2118960,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9138901106",
-          "price": 2118960,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport MV W 65": {
       "in_stock": false,
@@ -2895,41 +2330,22 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4831010199",
           "price": 482400,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9108480385",
-          "price": 1439520,
-          "match_level": "exact_model",
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448418",
+          "price": 0,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Tecnica Mach Sport MV W 85": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport MV W 85 스키부츠",
-      "min_price": 1605840,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825401",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880032833",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9108453509",
-          "price": 1605840,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport MV W 95": {
       "in_stock": false,
@@ -2944,43 +2360,22 @@
       "markets": {}
     },
     "Tecnica Mach Sport HV W 70": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV W 70 스키부츠",
-      "min_price": 875880,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/8391891561",
-          "price": 875880,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport HV W 80": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV W 80 스키부츠",
-      "min_price": 357600,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935147",
-          "price": 357600,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach Sport HV W 90": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV W 90 스키부츠",
-      "min_price": 1522060,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9804511783",
-          "price": 1522060,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange Shadow LV W 85": {
       "in_stock": false,
@@ -2995,17 +2390,10 @@
       "markets": {}
     },
     "Lange Shadow LV W 105": {
-      "in_stock": true,
-      "best_keyword": "Lange Shadow LV W 105 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893918200",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange Shadow LV W 115": {
       "in_stock": false,
@@ -3032,17 +2420,10 @@
       "markets": {}
     },
     "Lange Shadow MV W 105": {
-      "in_stock": true,
-      "best_keyword": "Lange Shadow MV W 105 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000893918155",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange LX HV W 70": {
       "in_stock": false,
@@ -3051,17 +2432,10 @@
       "markets": {}
     },
     "Lange LX HV W 80": {
-      "in_stock": true,
-      "best_keyword": "Lange LX HV W 80 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000761075752",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange LX HV W 90": {
       "in_stock": false,
@@ -3076,17 +2450,10 @@
       "markets": {}
     },
     "Lange RS SC LV W 90": {
-      "in_stock": true,
-      "best_keyword": "Lange RS SC LV W 90 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782622894",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange RS SC LV W 100": {
       "in_stock": false,
@@ -3101,17 +2468,10 @@
       "markets": {}
     },
     "Lange RS SC LV W 120": {
-      "in_stock": true,
-      "best_keyword": "Lange RS SC LV W 120 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782614335",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange Concept HV W 65": {
       "in_stock": false,
@@ -3120,55 +2480,22 @@
       "markets": {}
     },
     "Lange Concept HV W 75": {
-      "in_stock": true,
-      "best_keyword": "Lange Concept HV W 75 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409522",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Lange Concept HV W 85": {
-      "in_stock": true,
-      "best_keyword": "Lange Concept HV W 85 스키부츠",
-      "min_price": 672000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830971518",
-          "price": 672000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409525",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Lange Concept HV W 95": {
-      "in_stock": true,
-      "best_keyword": "Lange Concept HV W 95 스키부츠",
-      "min_price": 898800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830971539",
-          "price": 898800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409528",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Promachine W 85": {
       "in_stock": false,
@@ -3177,42 +2504,16 @@
       "markets": {}
     },
     "Nordica Promachine W 95": {
-      "in_stock": true,
-      "best_keyword": "Nordica Promachine W 95 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825150",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880029029",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Nordica Promachine W 105": {
-      "in_stock": true,
-      "best_keyword": "Nordica Promachine W 105 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825171",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880029016",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Nordica Promachine W 115": {
       "in_stock": false,
@@ -3227,29 +2528,10 @@
       "markets": {}
     },
     "Nordica Speedmachine 3 W 85": {
-      "in_stock": true,
-      "best_keyword": "Nordica Speedmachine 3 W 85 스키부츠",
-      "min_price": 350000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4852309378",
-          "price": 350000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825022",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880029138",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Speedmachine 3 W 95": {
       "in_stock": false,
@@ -3258,17 +2540,10 @@
       "markets": {}
     },
     "Nordica Speedmachine 3 W 105": {
-      "in_stock": true,
-      "best_keyword": "Nordica Speedmachine 3 W 105 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880029294",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Nordica Sportmachine 3 W 65": {
       "in_stock": false,
@@ -3289,17 +2564,10 @@
       "markets": {}
     },
     "Nordica Sportmachine 3 W 95": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 W 95 스키부츠",
-      "min_price": 1587960,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9154868409",
-          "price": 1587960,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica HF W 65": {
       "in_stock": false,
@@ -3363,25 +2631,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4852820209",
           "price": 627900,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660321947",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880385136",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9869222261",
-          "price": 1355700,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -3411,35 +2667,10 @@
       "markets": {}
     },
     "Head Formula MV W 95": {
-      "in_stock": true,
-      "best_keyword": "Head Formula MV W 95 스키부츠",
-      "min_price": 627900,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4852820209",
-          "price": 627900,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660321947",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880385136",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9869222261",
-          "price": 1355700,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Formula MV W 105": {
       "in_stock": false,
@@ -3448,50 +2679,16 @@
       "markets": {}
     },
     "Head Edge LYT HV W 65": {
-      "in_stock": true,
-      "best_keyword": "Head Edge LYT HV W 65 스키부츠",
-      "min_price": 366000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830970067",
-          "price": 366000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F738486672",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782618443",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9804504266",
-          "price": 1094800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Edge LYT HV W 75": {
-      "in_stock": true,
-      "best_keyword": "Head Edge LYT HV W 75 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F398383534",
-          "price": 0,
-          "match_level": "exact_with_size",
-          "available_sizes": [
-            "255"
-          ]
-        }
-      }
+      "markets": {}
     },
     "Head Edge LYT HV W 85": {
       "in_stock": true,
@@ -3501,48 +2698,28 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4852815024",
           "price": 436800,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660321897",
           "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880384801",
-          "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Head Edge LYT HV W 95": {
-      "in_stock": true,
-      "best_keyword": "Head Edge LYT HV W 95 스키부츠",
-      "min_price": 1674400,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9869221479",
-          "price": 1674400,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Raptor WCR W 90": {
-      "in_stock": true,
-      "best_keyword": "Head Raptor WCR W 90 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880384775",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Head Raptor WCR W 100": {
       "in_stock": false,
@@ -3551,29 +2728,10 @@
       "markets": {}
     },
     "Head Raptor WCR W 110": {
-      "in_stock": true,
-      "best_keyword": "Head Raptor WCR W 110 스키부츠",
-      "min_price": 684000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830970013",
-          "price": 684000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408920",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880385112",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Head Raptor WCR W 120": {
       "in_stock": false,
@@ -3618,23 +2776,10 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro LV W 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Hi-Speed Pro LV W 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880317271",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Rossignol Hi-Speed Pro LV W 110": {
       "in_stock": false,
@@ -3655,17 +2800,10 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV W 95": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Hi-Speed Pro MV W 95 스키부츠",
-      "min_price": 795200,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4913625715",
-          "price": 795200,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Hi-Speed Pro MV W 105": {
       "in_stock": false,
@@ -3680,29 +2818,10 @@
       "markets": {}
     },
     "Rossignol Pure Pro HV W 80": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Pure Pro HV W 80 스키부츠",
-      "min_price": 487500,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4868480009",
-          "price": 487500,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F676346709",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000880383988",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Pure Pro HV W 90": {
       "in_stock": false,
@@ -3711,17 +2830,10 @@
       "markets": {}
     },
     "Rossignol Pure Pro HV W 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Pure Pro HV W 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000886373715",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Rossignol Vizion 4B W 75": {
       "in_stock": false,
@@ -3730,17 +2842,10 @@
       "markets": {}
     },
     "Rossignol Vizion 4B W 85": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Vizion 4B W 85 스키부츠",
-      "min_price": 749300,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4913753013",
-          "price": 749300,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Vizion 4B W 95": {
       "in_stock": false,
@@ -3755,23 +2860,10 @@
       "markets": {}
     },
     "Rossignol Pure Comfort W 60": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Pure Comfort W 60 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E763780094",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782621559",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Rossignol Pure Comfort W 70": {
       "in_stock": false,
@@ -3818,18 +2910,24 @@
     "Dalbello Veloce W 75": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce W 75 스키부츠",
-      "min_price": 410000,
+      "min_price": 700000,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4183024392",
-          "price": 410000,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4183029133",
+          "price": 700000,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692498",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692558",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9868942016",
+          "price": 1413400,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -3837,18 +2935,24 @@
     "Dalbello Veloce W 85": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce W 85 스키부츠",
-      "min_price": 747600,
+      "min_price": 672700,
       "markets": {
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830967346",
           "price": 747600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798673072",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9869267336",
+          "price": 672700,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -3861,13 +2965,19 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4830967376",
           "price": 915600,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406285",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9869267994",
+          "price": 1125900,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -3875,53 +2985,39 @@
     "Dalbello Veloce W 105": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce W 105 스키부츠",
-      "min_price": 0,
+      "min_price": 902000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830967413",
+          "price": 1083600,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406292",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9868947546",
+          "price": 902000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "Dalbello Veloce Max W 65": {
-      "in_stock": true,
-      "best_keyword": "Dalbello Veloce Max W 65 스키부츠",
-      "min_price": 310800,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4830967233",
-          "price": 310800,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406264",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Dalbello Veloce Max W 75": {
-      "in_stock": true,
-      "best_keyword": "Dalbello Veloce Max W 75 스키부츠",
-      "min_price": 410000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4183024392",
-          "price": 410000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692498",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Dalbello Veloce Max W 85": {
       "in_stock": false,
@@ -3948,10 +3044,17 @@
       "markets": {}
     },
     "Dalbello Panterra W 95": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Panterra W 95 스키부츠",
+      "min_price": 1634600,
+      "markets": {
+        "coupang": {
+          "url": "https://coupang.com9871455973",
+          "price": 1634600,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Dalbello Panterra W 105": {
       "in_stock": false,
@@ -3986,31 +3089,50 @@
     "K2 Anthem 98 LV W 85": {
       "in_stock": true,
       "best_keyword": "K2 Anthem 98 LV W 85 스키부츠",
-      "min_price": 0,
+      "min_price": 732000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4849884615",
+          "price": 732000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F657632130",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "K2 Anthem 98 LV W 95": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "K2 Anthem 98 LV W 95 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200089",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "K2 Anthem 98 LV W 105": {
       "in_stock": true,
       "best_keyword": "K2 Anthem 98 LV W 105 스키부츠",
-      "min_price": 0,
+      "min_price": 963000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4850640420",
+          "price": 963000,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F658351265",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200548",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4018,18 +3140,24 @@
     "K2 Anthem 98 LV W 115": {
       "in_stock": true,
       "best_keyword": "K2 Anthem 98 LV W 115 스키부츠",
-      "min_price": 1090000,
+      "min_price": 878000,
       "markets": {
         "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4850598643",
-          "price": 1090000,
-          "match_level": "exact_model",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4848010182",
+          "price": 878000,
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F658320148",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953884549",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9294185642",
+          "price": 1803000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4041,49 +3169,22 @@
       "markets": {}
     },
     "K2 Anthem 100 MV W 85": {
-      "in_stock": true,
-      "best_keyword": "K2 Anthem 100 MV W 85 스키부츠",
-      "min_price": 732000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4849884615",
-          "price": 732000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 Anthem 100 MV W 95": {
-      "in_stock": true,
-      "best_keyword": "K2 Anthem 100 MV W 95 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200089",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "K2 Anthem 100 MV W 105": {
-      "in_stock": true,
-      "best_keyword": "K2 Anthem 100 MV W 105 스키부츠",
-      "min_price": 963000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4850640420",
-          "price": 963000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200548",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 BFC HV W 65": {
       "in_stock": false,
@@ -4094,12 +3195,18 @@
     "K2 BFC HV W 75": {
       "in_stock": true,
       "best_keyword": "K2 BFC HV W 75 스키부츠",
-      "min_price": 0,
+      "min_price": 693000,
       "markets": {
         "emart": {
           "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000737795842",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com7822216390",
+          "price": 693000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4113,12 +3220,18 @@
     "K2 BFC HV W 95": {
       "in_stock": true,
       "best_keyword": "K2 BFC HV W 95 스키부츠",
-      "min_price": 0,
+      "min_price": 1127000,
       "markets": {
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F398353904",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "coupang": {
+          "url": "https://coupang.com9294527890",
+          "price": 1127000,
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4137,13 +3250,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851605965",
           "price": 960000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659221717",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4156,13 +3269,13 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851604616",
           "price": 1080000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659219931",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
@@ -4175,35 +3288,22 @@
         "gmarket": {
           "url": "https://item.gmarket.co.kr/Item?goodscode=4851603318",
           "price": 1185000,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         },
         "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659218538",
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762199697",
           "price": 0,
-          "match_level": "exact_model",
+          "match_level": "exact_verified",
           "available_sizes": []
         }
       }
     },
     "K2 Revolve W 70": {
-      "in_stock": true,
-      "best_keyword": "K2 Revolve W 70 스키부츠",
-      "min_price": 550000,
-      "markets": {
-        "gmarket": {
-          "url": "https://item.gmarket.co.kr/Item?goodscode=4375168448",
-          "price": 550000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E952970686",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 Revolve W 80": {
       "in_stock": false,
@@ -4212,36 +3312,16 @@
       "markets": {}
     },
     "K2 Revolve W 90": {
-      "in_stock": true,
-      "best_keyword": "K2 Revolve W 90 스키부츠",
-      "min_price": 741000,
-      "markets": {
-        "emart": {
-          "url": "https://https://ssg.com/item/itemView.ssg?itemId=1000782604384",
-          "price": 0,
-          "match_level": "exact_model",
-          "available_sizes": []
-        },
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9294824888",
-          "price": 741000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "K2 Revolve W 100": {
-      "in_stock": true,
-      "best_keyword": "K2 Revolve W 100 스키부츠",
-      "min_price": 2143000,
-      "markets": {
-        "coupang": {
-          "url": "https://https://coupang.com/vp/products/9871469504",
-          "price": 2143000,
-          "match_level": "exact_model",
-          "available_sizes": []
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Fischer RC4 The Curv LV W 85": {
       "in_stock": false,

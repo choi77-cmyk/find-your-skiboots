@@ -20,13 +20,21 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install crawler dependencies
+        run: |
+          pip install --upgrade pip
+          pip install playwright playwright-stealth google-genai
+          playwright install chromium --with-deps
+
       - name: Run stock & deep-link crawler
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/crawl_stock.py
 
       - name: Commit and push updated live_stock.json
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/live_stock.json
           git diff --staged --quiet || git commit -m "chore: update live ski boots stock & deep links"
           git push

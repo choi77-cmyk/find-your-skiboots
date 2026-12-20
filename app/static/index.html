@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script async src="https://googlesyndication.com"
-     crossorigin="anonymous"></script>
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4716237063184338"
+    crossorigin="anonymous"></script>
   <meta name="referrer" content="no-referrer" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -594,6 +595,21 @@
       return res;
     }
 
+    function openCoupangDirect(e, url) {
+      if (e) e.preventDefault();
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      return false;
+    }
+
     function makeMarketAffiliateUrl(market, kw, directUrls) {
       const dMap = directUrls || {};
       const directTarget = dMap[market] || "";
@@ -604,35 +620,21 @@
           const sep = directTarget.includes("?") ? "&" : "?";
           return directTarget + sep + "lptag=" + COUPANG_LPTAG;
         }
-        const h = ["m", "coupang", "com"].join(".");
-        const p = ["", "nm", "search"].join("/");
         return (
-          "https://" + h + p + "?q=" + q +
-          "&lptag=" + COUPANG_LPTAG
+          "https://coupang.com" +
+          q + "&lptag=" + COUPANG_LPTAG
         );
       }
 
-      if (market === "emart") {
-        if (directTarget) return directTarget;
-        const h = ["emart", "ssg", "com"].join(".");
-        const p = ["", "search.ssg"].join("/");
-        return (
-          "https://" + h + p + "?target=all&query=" + q
-        );
-      }
-
-      const lpH = ["click", "linkprice", "com"].join(".");
-      const lpP = ["", "click.php"].join("/");
+      const lpBase = "https://linkprice.com";
       let target = directTarget;
 
       if (!target && market === "gmarket") {
-        const h = ["www", "gmarket", "co", "kr"].join(".");
-        const p = ["", "n", "search"].join("/");
-        target = "https://" + h + p + "?keyword=" + q;
+        target = "https://gmarket.co.kr" + q;
       } else if (!target && market === "auction") {
-        const h = ["www", "auction", "co", "kr"].join(".");
-        const p = ["", "n", "search"].join("/");
-        target = "https://" + h + p + "?keyword=" + q;
+        target = "https://auction.co.kr" + q;
+      } else if (!target && market === "emart") {
+        target = "https://ssg.com" + q;
       }
 
       const params = [
@@ -643,7 +645,8 @@
         "l_cd2=0",
         "tu=" + encodeURIComponent(target)
       ].join("&");
-      return "https://" + lpH + lpP + "?" + params;
+
+      return lpBase + "?" + params;
     }
 
     function selectLevel(level) {
@@ -895,7 +898,8 @@
             }
             const mkts = data.markets || defMkts;
             const bKw = data.best_keyword || fbKw;
-            box.innerHTML = renderMarketButtonsHtml(mkts, bKw);
+            const dUrls = data.direct_urls || {};
+            box.innerHTML = renderMarketButtonsHtml(mkts, bKw, dUrls);
           })
           .catch(() => {
             const box = document.getElementById(
@@ -1051,8 +1055,9 @@
               if (box) {
                 const mkts = sData.markets || defMkts;
                 const bKw = sData.best_keyword || item.keyword;
+                const dUrls = sData.direct_urls || {};
                 box.innerHTML = renderMarketButtonsHtml(
-                  mkts, bKw
+                  mkts, bKw, dUrls
                 );
               }
             })
@@ -1062,7 +1067,7 @@
               );
               if (box) {
                 box.innerHTML = renderMarketButtonsHtml(
-                  defMkts, item.keyword
+                  defMkts, item.keyword, {}
                 );
               }
             });

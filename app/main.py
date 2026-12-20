@@ -29,6 +29,9 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
+def _normalize_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9가-힣]", "", text.lower())
+
 def _load_live_stock() -> dict:
     if not LIVE_STOCK_PATH.exists():
         return {}
@@ -67,7 +70,6 @@ def check_market_stock(keyword: str):
     model_key = keyword.replace("스키부츠", "").strip()
     stock_items = _load_live_stock()
 
-    # 아직 최초 크롤링 전인 경우 기본 4대 몰 검색 링크 제공
     if not stock_items:
         return {
             "keyword": keyword,
@@ -79,6 +81,13 @@ def check_market_stock(keyword: str):
         }
 
     entry = stock_items.get(model_key)
+    if not entry:
+        norm_target = _normalize_key(model_key)
+        for k, v in stock_items.items():
+            if _normalize_key(k) == norm_target:
+                entry = v
+                break
+
     if not entry:
         return {
             "keyword": keyword,
