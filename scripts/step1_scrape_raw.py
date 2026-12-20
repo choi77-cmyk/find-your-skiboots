@@ -102,6 +102,68 @@ DEAD_OR_SOLDOUT_PHRASES = (
     "품절된 상품",
     "sold out",
 )
+MONDO_SIZES = [
+    "220", "225", "230", "235", "240", "245",
+    "250", "255", "260", "265", "270", "275", "280", "285", "290"
+]
+
+def _extract_in_stock_mondo_sizes(page, title: str) -> list[str]:
+    in_stock: set[str] = set()
+
+    # 1) 닫혀 있는 옵션 드롭다운 버튼이 있으면 클릭해서 펼치기
+    trigger_texts = ("옵션 선택", "옵션을 선택", "사이즈 선택", "사이즈를 선택", "선택하세요")
+    for t_txt in trigger_texts:
+        try:
+            btn = page.locator(f"button:has-text('{t_txt}'), a:has-text('{t_txt}'), div[role='button']:has-text('{t_txt}')").first
+            if btn.is_visible(timeout=500):
+                btn.click(timeout=1000)
+                page.wait_for_timeout(400)
+                break
+        except Exception:
+            continue
+
+    # 2) <select> 내 활성화된 <option> 태그 스캔
+    try:
+        options = page.locator("select option").all()
+        for opt in options:
+            if opt.get_attribute("disabled") is not None:
+                continue
+            txt = (opt.inner_text() or "").strip()
+            low = txt.lower()
+            if not txt or any(bad in low for bad in ("선택", "품절", "재고없음", "sold out")):
+                continue
+            for sz in MONDO_SIZES:
+                if re.search(rf"(?<!\d){sz}(?!\d)", txt):
+                    in_stock.add(sz)
+    except Exception:
+        pass
+
+    # 3) 커스텀 옵션 리스트(<li>, <button>, role='option') 스캔 (쿠팡·SSG·롯데온 등)
+    if not in_stock:
+        try:
+            items = page.locator("[role='option'], ul[class*='option'] li, div[class*='option'] li, button[class*='option']").all()
+            for el in items[:60]:
+                cls = (el.get_attribute("class") or "").lower()
+                aria_dis = (el.get_attribute("aria-disabled") or "").lower()
+                if "disabled" in cls or "soldout" in cls or "sold-out" in cls or aria_dis == "true":
+                    continue
+                txt = (el.inner_text() or "").strip()
+                low = txt.lower()
+                if not txt or len(txt) > 60 or any(bad in low for bad in ("품절", "재고없음", "sold out")):
+                    continue
+                for sz in MONDO_SIZES:
+                    if re.search(rf"(?<!\d){sz}(?!\d)", txt):
+                        in_stock.add(sz)
+        except Exception:
+            pass
+
+    # 4) 옵션창이 아예 없는 단일 사이즈 상품인 경우 제목에서 추출
+    if not in_stock:
+        for sz in MONDO_SIZES:
+            if re.search(rf"(?<!\d){sz}(?!\d)", title):
+                in_stock.add(sz)
+
+    return sorted(in_stock)
 
 def _verify_urls_with_browser(candidates: list[dict]) -> list[dict]:
     if not candidates:
@@ -159,15 +221,15 @@ def _verify_urls_with_browser(candidates: list[dict]) -> list[dict]:
                     if not any(k in low_text for k in ("구매하기", "바로구매", "장바구니")):
                         continue
 
-                # 3) 화면 텍스트에서 가격·사이즈 보강
+                # 3) 화면 텍스트에서 가격 보강 및 실제 구매 가능한 몬도 포인트 옵션 추출
                 if item["price"] == 0:
                     pm = re.search(r"([\d,]{5,9})\s*원", body_text)
                     if pm:
                         item["price"] = int(pm.group(1).replace(",", ""))
 
-                extra_sizes = _extract_sizes(body_text)
-                if extra_sizes:
-                    item["sizes"] = sorted(set(item["sizes"]) | set(extra_sizes))
+                real_sizes = _extract_in_stock_mondo_sizes(page, item["title"])
+                if real_sizes:
+                    item["sizes"] = real_sizes
 
                 verified.append(item)
             except Exception:

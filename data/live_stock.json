@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-20T15:17:32.490258+00:00",
+  "updated_at": "2026-12-20T15:48:16.704226+00:00",
   "model_used": "gemini-3.1-flash-lite",
-  "total_matched_models": 51,
+  "total_matched_models": 49,
   "matches": {
+    "Atomic_0": [
+      {
+        "market": "coupang",
+        "code": "coupang:B8E1F45BA4",
+        "url": "https://www.coupang.com/vp/products/8519811022",
+        "title": "아토믹 스키부츠 호크스 울트라 2024 ATOMIC HAWX ULTRA - 스키 부츠",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "coupang",
+        "code": "coupang:8D892974E8",
+        "url": "https://www.coupang.com/vp/products/8519813318",
+        "title": "아토믹 스키부츠 호크스 울트라 ATOMIC HAWX ULTRA - 스키 부츠",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
     "Atomic_1": [
       {
         "market": "coupang",
@@ -107,18 +127,16 @@
         "trend_score": 60.0
       }
     ],
-    "Atomic_25": [
+    "Atomic_29": [
       {
-        "market": "lotteon",
-        "code": "lotteon:08B60181F0",
-        "url": "https://www.lotteon.com/p/product/LO2551032506",
-        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임 2425 ATOMIC HAWX PRIME 85 W GW BLK/STONE",
-        "price": 1728000,
+        "market": "emart",
+        "code": "emart:A5B7676FBD",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000759715189",
+        "title": "아토믹 여성용 스키 부츠 호크스 마그나 75 HAWX MAGNA 75W AE5027100",
+        "price": 0,
         "sizes": [],
         "trend_score": 60.0
-      }
-    ],
-    "Atomic_29": [
+      },
       {
         "market": "emart",
         "code": "emart:79D86BB6B1",
@@ -138,12 +156,12 @@
         "trend_score": 60.0
       }
     ],
-    "Atomic_30": [
+    "Tecnica_5": [
       {
         "market": "coupang",
-        "code": "coupang:DACAA0A9B9",
-        "url": "https://www.coupang.com/vp/products/8335764835",
-        "title": "Atomic Hawx Magna 85 W GW 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
+        "code": "coupang:1F0E3CE0B6",
+        "url": "https://www.coupang.com/vp/products/8922153002",
+        "title": "Tecnica 테크니카 MACH SPORT MV 110 남성용 알파인 스키 부츠 레이스 그레이 M295 101940G....",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -152,13 +170,20 @@
     "Tecnica_7": [
       {
         "market": "lotteon",
+        "code": "lotteon:226824E594",
+        "url": "https://www.lotteon.com/p/product/LO2598855607",
+        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
+        "price": 567000,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "lotteon",
         "code": "lotteon:9B07F10347",
         "url": "https://www.lotteon.com/p/product/LO2790544660",
         "title": "[ 테크니카 ]Conti 테크니카 부츠 남성 MACH1 MV 130 TD2 GW 101G04G0381ARANCIO",
         "price": 567000,
-        "sizes": [
-          "250"
-        ],
+        "sizes": [],
         "trend_score": 60.0
       }
     ],
@@ -180,9 +205,7 @@
         "url": "https://www.lotteon.com/p/product/LO2612919764",
         "title": "[ 테크니카 ] 테크니카 마하1 2425 TECNICA MACH1 HV 120 GW",
         "price": 567000,
-        "sizes": [
-          "250"
-        ],
+        "sizes": [],
         "trend_score": 60.0
       },
       {
@@ -191,44 +214,60 @@
         "url": "https://www.lotteon.com/p/product/LI3206059630",
         "title": "[ 테크니카 ][ 테크니카 ] MACH1 HV 120 TD GW_ INK BLUE상급 부츠",
         "price": 567000,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Tecnica_11": [
+      {
+        "market": "coupang",
+        "code": "coupang:5EDBBDBFB4",
+        "url": "https://www.coupang.com/vp/products/8288296009",
+        "title": "2024 TECNICA MACH1 HV 130 TD GW_울트라오렌지(발볼편한 부츠 ), 275, 1개 - 스키 부츠",
+        "price": 0,
         "sizes": [
-          "250"
+          "275"
         ],
+        "trend_score": 60.0
+      },
+      {
+        "market": "emart",
+        "code": "emart:71B445301B",
+        "url": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000880032866",
+        "title": "테크니카 마하1 2526 TECNICA MACH1 HV 130 TD GW - 신세계몰",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "emart",
+        "code": "emart:81AA0F7D17",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000625347346",
+        "title": "테크니카 MACH1 HV 130 TD GW_울트라 오렌지 상급자용 (*********)",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Tecnica_14": [
+      {
+        "market": "coupang",
+        "code": "coupang:192CD69505",
+        "url": "https://www.coupang.com/vp/products/8922341514",
+        "title": "Tecnica 테크니카 MACH SPORT MV 100 남성용 알파인 스키 부츠 블랙 M295 101941G1100295 - 스....",
+        "price": 0,
+        "sizes": [],
         "trend_score": 60.0
       }
     ],
     "Tecnica_18": [
       {
         "market": "coupang",
-        "code": "coupang:E7EC00E4DC",
-        "url": "https://www.coupang.com/vp/products/8922082929",
-        "title": "Tecnica 테크니카 마흐 스포츠 HV 90 남성용 알파인 스키 부츠 레이스 그레이 M285 MY....",
+        "code": "coupang:21D3C1BBEE",
+        "url": "https://www.coupang.com/vp/products/8503629416",
+        "title": "테크니카 남성 C.A.S 쉘 마하 스포츠 Hv 대용량 90 중급고급 스키 화 - 스키 부츠",
         "price": 0,
         "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
-    "Tecnica_19": [
-      {
-        "market": "coupang",
-        "code": "coupang:80AFF277AE",
-        "url": "https://www.coupang.com/vp/products/8922268228",
-        "title": "Tecnica 테크니카 마흐 스포츠 HV 100 남성용 알파인 스키 부츠 레이스 그레이 M295 M....",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
-    "Tecnica_22": [
-      {
-        "market": "lotteon",
-        "code": "lotteon:0ABA5FE9E9",
-        "url": "https://www.lotteon.com/p/product/LO2397248514",
-        "title": "[ 테크니카 ] 테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
-        "price": 567000,
-        "sizes": [
-          "250"
-        ],
         "trend_score": 60.0
       }
     ],
@@ -294,42 +333,7 @@
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
-      }
-    ],
-    "Nordica_5": [
-      {
-        "market": "coupang",
-        "code": "coupang:B6898AFA3F",
-        "url": "https://www.coupang.com/vp/products/8922246710",
-        "title": "Nordica 노르디카 스피드머신 3 100 남성용 스키 부츠 앤트러사이트/블랙/화이트 M2....",
-        "price": 0,
-        "sizes": [
-          "275"
-        ],
-        "trend_score": 60.0
-      }
-    ],
-    "Nordica_6": [
-      {
-        "market": "coupang",
-        "code": "coupang:F0D012AEA8",
-        "url": "https://www.coupang.com/vp/products/8921988702",
-        "title": "Nordica 노르디카 스피드머신 3 110 남성용 스키 부츠 블랙/그레이/레드 M305 MY25 050G....",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
       },
-      {
-        "market": "coupang",
-        "code": "coupang:AF3E5F0DB6",
-        "url": "https://www.coupang.com/vp/products/8503377305",
-        "title": "스키부츠 노르디카 남성 내구성 보온 방수 올 마운틴 스피드 머신 3 110 스키 부....",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
-    "Nordica_7": [
       {
         "market": "emart",
         "code": "emart:1BBD4B796D",
@@ -346,6 +350,19 @@
         "title": "[ 노르디카 ] 2023 스피드머신 3 120 (GW) 상급 스키부츠",
         "price": 512520,
         "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Nordica_5": [
+      {
+        "market": "coupang",
+        "code": "coupang:B6898AFA3F",
+        "url": "https://www.coupang.com/vp/products/8922246710",
+        "title": "Nordica 노르디카 스피드머신 3 100 남성용 스키 부츠 앤트러사이트/블랙/화이트 M2....",
+        "price": 0,
+        "sizes": [
+          "275"
+        ],
         "trend_score": 60.0
       }
     ],
@@ -410,6 +427,19 @@
         "trend_score": 60.0
       }
     ],
+    "Nordica_21": [
+      {
+        "market": "coupang",
+        "code": "coupang:4F8FB4601C",
+        "url": "https://www.coupang.com/vp/products/8921998011",
+        "title": "Nordica 노르디카 프로머신 95W 여성용 스키 부츠 블랙/앤트러사이트/블루 W235 MY24 ....",
+        "price": 0,
+        "sizes": [
+          "235"
+        ],
+        "trend_score": 60.0
+      }
+    ],
     "Nordica_22": [
       {
         "market": "emart",
@@ -429,7 +459,6 @@
         "title": "Nordica 노르디카 스피드머신 3 85W 여성용 스키 부츠 화이트/블랙/앤트러사이트 ....",
         "price": 0,
         "sizes": [
-          "245",
           "265"
         ],
         "trend_score": 60.0
@@ -439,6 +468,37 @@
         "code": "emart:33B73DBB81",
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029138",
         "title": "노르디카 여성 부츠 2223 스피드머쉰 85W SPEEDMACHINE 3 85W [GW]",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Nordica_29": [
+      {
+        "market": "lotteon",
+        "code": "lotteon:5BA287EBA4",
+        "url": "https://www.lotteon.com/p/product/LO2551035479",
+        "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
+        "price": 336000,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Nordica_33": [
+      {
+        "market": "coupang",
+        "code": "coupang:AF590729C7",
+        "url": "https://www.coupang.com/vp/products/8475375480",
+        "title": "노르디카 THE CRUISE S W 여성용 스키 부츠 - 스키 부츠",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "coupang",
+        "code": "coupang:D7BE6D5A36",
+        "url": "https://www.coupang.com/vp/products/8428659353",
+        "title": "스키 부츠 노르디카 여성용 더 크루즈 SW 2024 - 스키 부츠",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -506,17 +566,6 @@
         "trend_score": 60.0
       }
     ],
-    "Head_13": [
-      {
-        "market": "coupang",
-        "code": "coupang:FE34B0AD3E",
-        "url": "https://www.coupang.com/vp/products/8921817307",
-        "title": "Head 헤드 코어 120 GW 알파인 스키 부츠 앤트러사이트/레드 285cm 602045285 - 스키 부....",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
     "Head_14": [
       {
         "market": "emart",
@@ -532,6 +581,17 @@
         "code": "emart:57D7B49EE0",
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384663",
         "title": "헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Head_21": [
+      {
+        "market": "emart",
+        "code": "emart:090CA53C2E",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384818",
+        "title": "헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -577,6 +637,26 @@
         "url": "https://www.coupang.com/vp/products/8400905954",
         "title": "Rossignol Vizion 4B Pro 100 MV GW 스키 부츠 - 남성용 2024/2025 - 스키 부츠",
         "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      }
+    ],
+    "Rossignol_29": [
+      {
+        "market": "lotteon",
+        "code": "lotteon:E7F07EC974",
+        "url": "https://www.lotteon.com/p/product/LO2217201475",
+        "title": "[ 로시뇰 ]로시놀 여성 부츠 2223 ROSSIGNOL PURE PRO 80",
+        "price": 181830,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "lotteon",
+        "code": "lotteon:B292CADB4F",
+        "url": "https://www.lotteon.com/p/product/LO2765705209",
+        "title": "[ 로시뇰 ]로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
+        "price": 181830,
         "sizes": [],
         "trend_score": 60.0
       }
@@ -630,51 +710,6 @@
         "trend_score": 60.0
       }
     ],
-    "Rossignol_29": [
-      {
-        "market": "lotteon",
-        "code": "lotteon:E7F07EC974",
-        "url": "https://www.lotteon.com/p/product/LO2217201475",
-        "title": "[ 로시뇰 ]로시놀 여성 부츠 2223 ROSSIGNOL PURE PRO 80",
-        "price": 181830,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:B292CADB4F",
-        "url": "https://www.lotteon.com/p/product/LO2765705209",
-        "title": "[ 로시뇰 ]로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
-        "price": 181830,
-        "sizes": [
-          "250",
-          "265"
-        ],
-        "trend_score": 60.0
-      }
-    ],
-    "Dalbello_0": [
-      {
-        "market": "emart",
-        "code": "emart:9A6C6FB57E",
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000030869484",
-        "title": "18/19 달벨로 IL MORO MX 110 프리스타일 스키부츠 /한국족형",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
-    "Dalbello_2": [
-      {
-        "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 756000,
-        "sizes": [],
-        "trend_score": 60.0
-      }
-    ],
     "Dalbello_4": [
       {
         "market": "coupang",
@@ -715,26 +750,13 @@
         "trend_score": 60.0
       }
     ],
-    "Dalbello_33": [
+    "Dalbello_19": [
       {
-        "market": "coupang",
-        "code": "coupang:6708632260",
-        "url": "https://www.coupang.com/vp/products/8922424817",
-        "title": "Dalbello Panterra 85 W LS 여성용 스키 부츠 블랙/오팔 그린 W245 MY24 D230600910245 - 스키 ....",
-        "price": 0,
-        "sizes": [
-          "245"
-        ],
-        "trend_score": 60.0
-      }
-    ],
-    "K2_19": [
-      {
-        "market": "coupang",
-        "code": "coupang:561DD4A214",
-        "url": "https://www.coupang.com/vp/products/8505117211",
-        "title": "케이투 K2 Method Mens Ski Boots 27.5 119755 - 스키 부츠",
-        "price": 0,
+        "market": "lotteon",
+        "code": "lotteon:4D4594CA6A",
+        "url": "https://www.lotteon.com/p/product/LO2562036569",
+        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
+        "price": 756000,
         "sizes": [],
         "trend_score": 60.0
       }
