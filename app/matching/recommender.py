@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
+from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
+
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
@@ -14,57 +16,33 @@ def load_boots_database() -> List[Dict[str, Any]]:
         return json.load(f)
 
 
-def normalize_user_anatomy(
+def ensure_anatomy_summary(
     anatomy: Dict[str, Any],
     user_tier: str = "beginner",
 ) -> Dict[str, Any]:
-    """초급·중급·고급 3가지 분류 모두 몬도포인트 기준으로 발 치수를 정밀 보정합니다."""
+    """이미 분석된 결과가 있으면 그대로 사용하고, 없으면 표준 분석기를 호출합니다."""
+    if (
+        "equivalent_last_265" in anatomy
+        and "recommended_mondopoint" in anatomy
+        and "instep_class" in anatomy
+    ):
+        return anatomy
+
     gender = anatomy.get("gender", "male")
-    default_mondo = 240 if gender == "female" else 265
-
-    # 1. 몬도포인트 및 실제 발 길이(mm) 확정 (운동화 사이즈만 있는 경우 -10mm 보정)
-    mondo = anatomy.get("recommended_mondopoint") or anatomy.get("mondopoint")
-    if not mondo and anatomy.get("shoe_size_mm"):
-        mondo = int(anatomy["shoe_size_mm"]) - 10
-    mondo = int(mondo or default_mondo)
-
-    foot_len = float(anatomy.get("measured_length_mm") or mondo)
-
-    # 2. 발볼(Last) 265mm 기준 정밀 환산 (몬도포인트 비례 보정)
-    raw_width = anatomy.get("measured_width_mm")
-    selected_last = anatomy.get("selected_last") or anatomy.get("equivalent_last_265")
-
-    if raw_width:
-        # 발 길이가 265mm에서 10mm 변할 때마다 실제 발볼 폭 약 2mm 비례 보정
-        eq_last = float(raw_width) - ((foot_len - 265.0) * 0.2)
-    elif selected_last:
-        eq_last = float(selected_last)
-    else:
-        # 초급(자동 추천) 기본값: 한국인 표준 와이드 핏
-        eq_last = 101.5 if gender == "female" else 102.0
-
-    # 초급 유형은 장시간 착화 피로도를 줄이기 위해 여유 볼륨(+0.5mm) 반영
-    if user_tier in ("beginner", "quick") and not selected_last:
-        eq_last += 0.5
-
-    eq_last = round(max(95.0, min(106.0, eq_last)), 1)
-
-    # 3. 발등 높이(Instep) 추정 및 분류 (몬도포인트 대비 약 24.5% 비율 기준)
-    instep_class = anatomy.get("instep_class") or "보통"
-    instep_mm = anatomy.get("instep_height_mm")
-    if not instep_mm:
-        base_ratio = 0.242 if gender == "female" else 0.248
-        offset = 3.5 if "높음" in instep_class else (-3.5 if "낮음" in instep_class else 0.0)
-        instep_mm = round((foot_len * base_ratio) + offset, 1)
-
-    return {
-        "gender": gender,
-        "recommended_mondopoint": mondo,
-        "measured_length_mm": foot_len,
-        "equivalent_last_265": eq_last,
-        "instep_class": instep_class,
-        "instep_height_mm": instep_mm,
-    }
+    default_mondo = 240.0 if gender == "female" else 265.0
+    foot_len = float(
+        anatomy.get("measured_length_mm")
+        or anatomy.get("foot_length_mm")
+        or (int(anatomy["shoe_size_mm"]) - 10 if anatomy.get("shoe_size_mm") else 0)
+        or default_mondo
+    )
+    return analyze_foot_anatomy(
+        foot_length_mm=foot_len,
+        gender=gender,
+        forefoot_width_mm=anatomy.get("forefoot_width_mm"),
+        instep_height_mm=anatomy.get("instep_height_mm"),
+        skill_level=user_tier,
+    )
 
 
 def calculate_target_flex(
@@ -73,8 +51,7 @@ def calculate_target_flex(
     weight_kg: float,
     foot_length_mm: float,
 ) -> float:
-    """고객 분류(실력) + 성별 + 체중 + 몬도포인트(지렛대 효과)를 반영한 목표 플렉스 계산."""
-    # 웹 UI의 3단계 분류(beginner/intermediate/advanced)와 5단계 세부 분류 모두 호환
+    """실력 + 성별 + 체중 + 몬도포인트(지렛대 효과)를 반영한 목표 플렉스 계산."""
     male_base = {
         "quick": 82.0,
         "beginner": 82.0,
@@ -110,9 +87,9 @@ def recommend_boots(
     weight_kg: float,
     preferred_flex: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
-    """5가지 피팅 포인트를 계산하여 TOP 5 부츠와 알기 쉬운 상세 사유를 반환합니다."""
+    """5가지 피팅 포인트를 계산하여 TOP 10 부츠와 상세 사유를 반환합니다."""
     all_boots = load_boots_database()
-    norm = normalize_user_anatomy(anatomy, user_tier=skill_level)
+    norm = ensure_anatomy_summary(anatomy, user_tier=skill_level)
 
     gender = norm["gender"]
     gender_boots = [
@@ -249,4 +226,3 @@ def recommend_boots(
 
     scored_list.sort(key=lambda x: x["match_rate_percent"], reverse=True)
     return scored_list[:10]
-

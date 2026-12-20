@@ -20,6 +20,7 @@ LIVE_STOCK_PATH = ROOT_DIR / "data" / "live_stock.json"
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
+
 class RecommendRequest(BaseModel):
     gender: str = Field(...)
     foot_length_mm: float = Field(..., ge=180.0, le=330.0)
@@ -29,8 +30,10 @@ class RecommendRequest(BaseModel):
     skill_level: str = Field(...)
     weight_kg: float = Field(..., ge=30.0, le=180.0)
 
+
 def _normalize_key(text: str) -> str:
     return re.sub(r"[^a-z0-9가-힣]", "", text.lower())
+
 
 def _load_live_stock() -> dict:
     if not LIVE_STOCK_PATH.exists():
@@ -41,6 +44,7 @@ def _load_live_stock() -> dict:
     except Exception:
         return {}
 
+
 def _extract_item_dict(item) -> dict:
     if isinstance(item, dict):
         return item
@@ -50,35 +54,31 @@ def _extract_item_dict(item) -> dict:
         return item.dict()
     return dict(vars(item))
 
+
 @app.get("/")
 def serve_index():
     return FileResponse(str(STATIC_DIR / "index.html"))
 
+
 @app.get("/api/stock")
 def check_market_stock(keyword: str):
-    default_markets = ["gmarket", "auction", "emart", "coupang"]
+    default_markets = ["gmarket", "auction", "lotteon", "emart", "coupang"]
+    empty_res = {
+        "keyword": keyword,
+        "in_stock": True,
+        "best_keyword": keyword,
+        "min_price": 0,
+        "markets": default_markets,
+        "direct_urls": {},
+        "market_details": {},
+    }
     if "스키부츠" not in keyword:
-        return {
-            "keyword": keyword,
-            "in_stock": True,
-            "best_keyword": keyword,
-            "min_price": 0,
-            "markets": default_markets,
-            "direct_urls": {},
-        }
+        return empty_res
 
     model_key = keyword.replace("스키부츠", "").strip()
     stock_items = _load_live_stock()
-
     if not stock_items:
-        return {
-            "keyword": keyword,
-            "in_stock": True,
-            "best_keyword": keyword,
-            "min_price": 0,
-            "markets": default_markets,
-            "direct_urls": {},
-        }
+        return empty_res
 
     entry = stock_items.get(model_key)
     if not entry:
@@ -89,14 +89,7 @@ def check_market_stock(keyword: str):
                 break
 
     if not entry:
-        return {
-            "keyword": keyword,
-            "in_stock": True,
-            "best_keyword": keyword,
-            "min_price": 0,
-            "markets": default_markets,
-            "direct_urls": {},
-        }
+        return empty_res
 
     if not entry.get("in_stock"):
         return {
@@ -106,14 +99,20 @@ def check_market_stock(keyword: str):
             "min_price": 0,
             "markets": [],
             "direct_urls": {},
+            "market_details": {},
         }
 
     mkt_dict = entry.get("markets", {})
-    direct_urls = {
-        m: info["url"]
-        for m, info in mkt_dict.items()
-        if isinstance(info, dict) and info.get("url")
-    }
+    direct_urls = {}
+    market_details = {}
+    for m, info in mkt_dict.items():
+        if isinstance(info, dict):
+            if info.get("url"):
+                direct_urls[m] = info["url"]
+            market_details[m] = {
+                "price": info.get("price", 0),
+                "available_sizes": info.get("available_sizes", []),
+            }
 
     return {
         "keyword": keyword,
@@ -122,7 +121,9 @@ def check_market_stock(keyword: str):
         "min_price": entry.get("min_price", 0),
         "markets": list(mkt_dict.keys()) or default_markets,
         "direct_urls": direct_urls,
+        "market_details": market_details,
     }
+
 
 @app.post("/api/v1/recommend")
 def api_recommend(req: RecommendRequest):
@@ -158,7 +159,11 @@ def api_recommend(req: RecommendRequest):
         item_gender = str(item.get("gender", "unisex")).lower().strip()
         model_name = str(item.get("model", ""))
         is_women = bool(
-            re.search(r"(\bW\b|\bWMN\b|\bWOMENS?\b|여성)", model_name, re.IGNORECASE)
+            re.search(
+                r"(\bW\b|\bWMN\b|\bWOMENS?\b|여성)",
+                model_name,
+                re.IGNORECASE,
+            )
         )
 
         if item_gender == opposite:
@@ -174,6 +179,8 @@ def api_recommend(req: RecommendRequest):
         "top_recommendations": filtered_recs[:10],
     }
 
+
 @app.get("/static/logo.jpg")
 async def get_logo():
     return FileResponse(str(STATIC_DIR / "logo.jpg"))
+

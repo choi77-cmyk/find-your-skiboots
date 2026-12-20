@@ -1,8 +1,8 @@
 fastapi
 uvicorn
 pydantic
-google-genai
 playwright
 playwright-stealth
-qrcode
-pycloudflared
+curl_cffi
+google-genai
+python-dotenv
