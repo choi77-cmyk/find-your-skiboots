@@ -83,6 +83,87 @@ NCP_HOST = "naverapihub" + ".apigw.ntruss.com"
 NCP_WEB_PATH = "/search/v1/webkr"
 NCP_DATALAB_PATH = "/shopping/v1/categories"
 
+SOLD_OUT_MARKERS = (
+    "품절",
+    "일시품절",
+    "재고없음",
+    "재고 없음",
+    "판매종료",
+    "판매 종료",
+    "판매중지",
+    "판매 중지",
+    "단종",
+    "sold out",
+    "soldout",
+    "out of stock",
+    "상품을 찾을 수 없습니다",
+    "존재하지 않는 상품",
+    "삭제된 상품",
+)
+
+def _is_link_alive_and_in_stock(url: str, title: str, desc: str) -> bool:
+    # 1차: 검색 제목·요약문에 품절/종료 문구가 있으면 즉시 제외
+    snippet_low = f"{title} {desc}".lower()
+    if any(m in snippet_low for m in SOLD_OUT_MARKERS):
+        return False
+
+    # 2차: 실제 상품 페이지 접속 및 본문 품절/만료 여부 검증
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    }
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status >= 400:
+                return False
+            final_url = resp.geturl().lower()
+            # 메인 페이지나 에러 페이지로 강제 리다이렉트된 죽은 링크 제외
+            if final_url.rstrip("/") in (
+                "https://coupang.com",
+                "https://ssg.com",
+                "https://lotteon.com",
+                "https://gmarket.co.kr",
+                "https://auction.co.kr",
+            ):
+                return False
+
+            raw_bytes = resp.read(250_000)
+            html_txt = raw_bytes.decode("utf-8", errors="ignore")
+            if not html_txt or "" * 10 in html_txt:
+                html_txt = raw_bytes.decode("cp949", errors="ignore")
+
+            body_clean = _clean_html(html_txt).lower()
+            if len(body_clean) < 200:
+                return False
+
+            # 명확한 상품 미존재/품절 안내 문구 체크
+            hard_dead_phrases = (
+                "상품을 찾을 수 없습니다",
+                "존재하지 않는 상품",
+                "판매가 종료된 상품",
+                "판매종료된 상품",
+                "삭제된 상품입니다",
+                "현재 판매중인 상품이 아닙니다",
+                "일시품절",
+                "품절된 상품",
+                "sold out",
+            )
+            if any(p in body_clean for p in hard_dead_phrases):
+                return False
+            return True
+    except urllib.error.HTTPError as err:
+        # 403(봇 차단)인 경우 쿠팡 등은 브라우저에서 정상 열리므로 1차 스니펫 통과 시 허용, 404/410은 확실히 제외
+        if err.code == 403:
+            return True
+        return False
+    except Exception:
+        return False
+
 def _call_ncp(path: str, params: dict | None = None, body: dict | None = None) -> dict:
     if not NCP_CLIENT_ID or not NCP_CLIENT_SECRET:
         return {}
@@ -125,6 +206,10 @@ def _fetch_ncp_web_items(query: str, trend_score: float) -> list[dict]:
         link = str(it.get("link", "")).strip()
         mkt = _detect_market(link)
         if not mkt:
+            continue
+
+        # 링크 접속 불가 및 품절 상품 사전 필터링
+        if not _is_link_alive_and_in_stock(link, title, desc):
             continue
 
         pid = hashlib.md5((link or title).encode("utf-8")).hexdigest()[:10].upper()

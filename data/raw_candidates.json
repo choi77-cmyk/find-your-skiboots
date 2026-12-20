@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-20T14:06:11.839333+00:00",
+  "scraped_at": "2026-12-20T14:19:02.412093+00:00",
   "brands": {
     "Atomic": [
       {
@@ -359,15 +359,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:88B47AEF1A",
-        "url": "https://www.lotteon.com/p/product/LO2769424086",
-        "title": "[ 아토믹 ]ATOMIC 아토믹 스키 부츠 2627 호크스 프라임 HAWX PRIME 100 BOA",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:2CF77D64D9",
         "url": "https://www.lotteon.com/p/product/LO2737372894",
         "title": "[ 아토믹 ]ATOMIC 아토믹 BENT 85 올마운틴 프리스타일 스키 25-26 벤트85",
@@ -389,15 +380,6 @@
         "code": "lotteon:06639A3419",
         "url": "https://www.lotteon.com/p/product/LO2383206216",
         "title": "MASKI 2 2324 마 스키 스키부츠 보온/방수 커버",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:589170D74C",
-        "url": "https://www.lotteon.com/p/product/LO2765689243",
-        "title": "[ 아토믹 ] 아토믹 스키 휠백[2조] 2627 ATOMIC DOUBLE SKI WHEELIE 스키 2조",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -476,24 +458,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:934F599B82",
-        "url": "https://www.lotteon.com/p/product/LO2612919894",
-        "title": "[ 아토믹 ] 아토믹 부츠 혹스프라임 보아 2526 ATOMIC HAWX PRIME 120 S BOA GW",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:5CC00D05EA",
         "url": "https://www.lotteon.com/p/product/PD70728515",
         "title": "[ 아토믹 ]Conti 아토믹 스키 부츠 HAWX ULTRA 95 S W GW 100146626614000",
@@ -552,15 +516,6 @@
         "url": "https://corners.auction.co.kr/corner/globalshoppinglist.aspx?keyword=BACKPACK&category=18320000",
         "title": "화장품/향수 - 옥션",
         "price": 89200,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "auction",
-        "code": "auction:6374628955",
-        "url": "https://corners.auction.co.kr/Corner/CategoryBest.aspx?catetab=2&gender=0",
-        "title": "신발/잡화 - 옥션",
-        "price": 0,
         "sizes": [],
         "trend_score": 60.0
       },
@@ -831,33 +786,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:226824E594",
-        "url": "https://www.lotteon.com/p/product/LO2598855607",
-        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:90560472EE",
-        "url": "https://www.lotteon.com/p/product/LO2612919764",
-        "title": "[ 테크니카 ] 테크니카 마하1 2425 TECNICA MACH1 HV 120 GW",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:967445B2DD",
         "url": "https://www.lotteon.com/p/product/LO2207447811",
         "title": "[록시][록시] 스키 /보드복 ROXY BACKYARD PT _GQQ (6445370)",
@@ -867,90 +795,9 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:A1FF7D137C",
-        "url": "https://www.lotteon.com/p/product/LO2375833724",
-        "title": "[DC 부츠 ] 2024 PHASE BOA_BKW(보아 부츠 )/JS",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:685B47F8D6",
-        "url": "https://www.lotteon.com/p/product/LI3206059630",
-        "title": "[ 테크니카 ][ 테크니카 ] MACH1 HV 120 TD GW_ INK BLUE상급 부츠",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:B13032E5D1",
-        "url": "https://www.lotteon.com/p/product/LO2615992059",
-        "title": "[ 테크니카 ]26FW 테크니카 부츠 112478001 BLACK",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:7B99299491",
-        "url": "https://www.lotteon.com/p/product/LO2210740620",
-        "title": "[엘란] 23 ACE SLX PRO PS +ELS 11.0 중급자용 스키 (11562742)",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:402D633427",
-        "url": "https://www.lotteon.com/p/product/LO2612920191",
-        "title": "노르디카 부츠 2526 더 크루즈 120 THE CRUISE 120 [GW]",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:D0D9FC89A8",
-        "url": "https://www.lotteon.com/p/product/LO2443420150",
-        "title": "[DC의류] 2025NEXUS REVERSIBLE ANORAK_KZL 양면 아노락 자켓 (30669513)",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:5BA287EBA4",
-        "url": "https://www.lotteon.com/p/product/LO2551035479",
-        "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:197E40EEE8",
-        "url": "https://www.lotteon.com/p/product/LO2612919966",
-        "title": "[헤드]헤드 더블보아 부츠 칼리버 2526 HEAD KALIBER 110 MV GW BOA2",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:3341B9B4D5",
         "url": "https://www.lotteon.com/p/product/LO2592395989",
         "title": "[DC] 2025 CONTROL 더블보아 부츠 _ XCKW (44005549)",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:F9FD61439B",
-        "url": "https://www.lotteon.com/p/product/LO2727673317",
-        "title": "[ 테크니카 ]26SS 테크니카 부츠 81C1125330 GD01 GREEN",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -987,15 +834,6 @@
         "code": "lotteon:25C95097F4",
         "url": "https://www.lotteon.com/p/product/LO2372028298",
         "title": "[록시][록시] JET 스키 PREMIUM JK_MJ1 여성 프리미엄 스키 복 (9237434)",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:D3D69FCF06",
-        "url": "https://www.lotteon.com/p/product/LO2738052343",
-        "title": "[ 테크니카 ] 테크니카 포지 하이크 미드 GTX 남성 경량 고어텍스 등산화 트레킹화",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -1703,33 +1541,6 @@
         "trend_score": 60.0
       },
       {
-        "market": "lotteon",
-        "code": "lotteon:402D633427",
-        "url": "https://www.lotteon.com/p/product/LO2612920191",
-        "title": "노르디카 부츠 2526 더 크루즈 120 THE CRUISE 120 [GW]",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:5BA287EBA4",
-        "url": "https://www.lotteon.com/p/product/LO2551035479",
-        "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:7B99299491",
-        "url": "https://www.lotteon.com/p/product/LO2210740620",
-        "title": "[엘란] 23 ACE SLX PRO PS +ELS 11.0 중급자용 스키 (11562742)",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
         "market": "auction",
         "code": "auction:CB00E46E92",
         "url": "https://corners.auction.co.kr/corner/CategoryBest.aspx?Category=76240000",
@@ -2122,27 +1933,9 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:197E40EEE8",
-        "url": "https://www.lotteon.com/p/product/LO2612919966",
-        "title": "[ 헤드 ] 헤드 더블보아 부츠 칼리버 2526 HEAD KALIBER 110 MV GW BOA2",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:702754CBF0",
         "url": "https://www.lotteon.com/p/product/LO2589283089",
         "title": "BYD 씨라이언7 헤드 레스트 목베개 요추지지대 목쿠션 헤드 쿠션",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:3742478D02",
-        "url": "https://www.lotteon.com/p/product/LO2550703115",
-        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -2158,28 +1951,10 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:46FDBD2571",
         "url": "https://www.lotteon.com/p/product/LO2737361537",
         "title": "ELAN 엘란 프라임타임 44+ 카빙 레이스 스키 ELX 11.0 GW Shift 25-26",
         "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:C14F477AE2",
-        "url": "https://www.lotteon.com/p/product/LO2655248474",
-        "title": "[ 헤드 ]포인트 10배 헤드 (HEAD) 테니스 라켓 스피드 투어 2026(스피드 2026) 232016561434",
-        "price": 7000,
         "sizes": [],
         "trend_score": 60.0
       },
@@ -2203,24 +1978,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:589170D74C",
-        "url": "https://www.lotteon.com/p/product/LO2765689243",
-        "title": "[아토믹]아토믹 스키 휠백[2조] 2627 ATOMIC DOUBLE SKI WHEELIE 스키 2조",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:007B235BE0",
-        "url": "https://www.lotteon.com/p/product/LO2629753297",
-        "title": "보온 효과 뛰어남 방수 효과MASKI2 마 스키 2 마 스키 스키 부츠 마스크 스키 액세서....",
-        "price": 7000,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:1D69E8D8AE",
         "url": "https://www.lotteon.com/p/product/LO2684262381",
         "title": "캔터베리 레이즈 럭비 헤드 가드 헤드 기어 머리보호대 레드 블루 네이비 색상",
@@ -2233,15 +1990,6 @@
         "code": "lotteon:6935CAE48B",
         "url": "https://www.lotteon.com/p/product/LO2583339180",
         "title": "[잭앤질](현대홈쇼핑) 잭앤질 여성 양털 블렌디드 패딩 부츠 1종",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:801A26932B",
-        "url": "https://www.lotteon.com/p/product/LO2598857226",
-        "title": "[ 헤드 ] 헤드 앱솔루트 조이 여성 2526 HEAD E.ABSOLUT JOY SLR BB JOY PRO + JOY 9 GW",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -2297,6 +2045,15 @@
         "url": "https://www.gmarket.co.kr/n/list?category=300029794",
         "title": "G마켓 - 다이빙 부츠",
         "price": 25800,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "gmarket",
+        "code": "gmarket:3AF9551A58",
+        "url": "https://m.gmarket.co.kr/",
+        "title": "G마켓 - 지금부터의 마켓",
+        "price": 0,
         "sizes": [],
         "trend_score": 60.0
       },
@@ -2848,6 +2605,15 @@
         "trend_score": 60.0
       },
       {
+        "market": "coupang",
+        "code": "coupang:B0D76CE090",
+        "url": "https://www.coupang.com/vp/products/8923104456",
+        "title": "null - 스키 부츠",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
         "market": "emart",
         "code": "emart:ED62178E01",
         "url": "https://m-emart.ssg.com/disp/theme/category.ssg?dispCtgId=6000214979",
@@ -2912,24 +2678,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:571DEE2918",
-        "url": "https://www.lotteon.com/p/product/LO2752722966",
-        "title": "프라이즈링 권투 글러브 프로페셔널 5.0 옐로우 그레이 8oz 10oz",
-        "price": 9900,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:EB60326811",
-        "url": "https://www.lotteon.com/p/product/LO2765679520",
-        "title": "[ 로시뇰 ]로시놀 레이싱 부츠 히어로 2526 ROSSIGNOL HERO WC ZA+",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:4E6133F9BB",
         "url": "https://www.lotteon.com/p/product/LO2753475000",
         "title": "오토바이 슬라이드 탑박스 거치대 브라켓 배달 리어렉 등받이 짐대 캐리어 마....",
@@ -2939,36 +2687,9 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:402D633427",
-        "url": "https://www.lotteon.com/p/product/LO2612920191",
-        "title": "노르디카 부츠 2526 더 크루즈 120 THE CRUISE 120 [GW]",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:96CDBEB522",
         "url": "https://www.lotteon.com/p/product/LO2781893101",
         "title": "남자 스노보드 부츠 심플 끈 방수 검정 스노우보드신발",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:C75A5C097A",
-        "url": "https://www.lotteon.com/p/product/LO2765679569",
-        "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 120 MV GW 27/27.5",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -2993,15 +2714,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:FE5EDBBCE6",
-        "url": "https://www.lotteon.com/p/product/LO2757889103",
-        "title": "[포케부]Pokeboo 포케부 패커블 레인 부츠 장화 POKEBOO",
-        "price": 29000,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:1B05C6247A",
         "url": "https://www.lotteon.com/p/product/LO2217201365",
         "title": "[ 로시뇰 ]로시놀 레이싱 부츠 2223 ROSSIGNOL HERO WORLD CUP 140",
@@ -3011,38 +2723,9 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:E27EB32CE4",
-        "url": "https://www.lotteon.com/p/product/LO2765704673",
-        "title": "[ 로시뇰 ]로시놀 레이싱 부츠 히어로 2526 ROSSIGNOL HERO WORLD CUP 130 MV 265",
-        "price": 0,
-        "sizes": [
-          "265"
-        ],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:5BA287EBA4",
-        "url": "https://www.lotteon.com/p/product/LO2551035479",
-        "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:93848BFA41",
         "url": "https://www.lotteon.com/display/planV2/planDetail/119992",
         "title": "스키 스노우보드 패션/용품 기획전",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:197E40EEE8",
-        "url": "https://www.lotteon.com/p/product/LO2612919966",
-        "title": "[헤드]헤드 더블보아 부츠 칼리버 2526 HEAD KALIBER 110 MV GW BOA2",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -3375,42 +3058,6 @@
         "code": "emart:A0A9EB3243",
         "url": "https://emart.ssg.com/disp/category.ssg?dispCtgId=6000214976",
         "title": "스키 장비 | 스키 /보드 | 스포츠/여행/자동차",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:4D4594CA6A",
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:72B3D3E121",
-        "url": "https://www.lotteon.com/p/product/LO2838912135",
-        "title": "달벨로 스키부츠 카브리오 MV 90 라스트101 IF 25-26 D2406005",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:402D633427",
-        "url": "https://www.lotteon.com/p/product/LO2612920191",
-        "title": "노르디카 부츠 2526 더 크루즈 120 THE CRUISE 120 [GW]",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:5BA287EBA4",
-        "url": "https://www.lotteon.com/p/product/LO2551035479",
-        "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -3779,15 +3426,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:60FFB2E49F",
-        "url": "https://www.lotteon.com/p/product/LO2725006702",
-        "title": "[엄브로]엄브로 토피 부츠 UR223ETP61 그레이",
-        "price": 3500,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:C476A24B35",
         "url": "https://www.lotteon.com/p/product/LO2197756664",
         "title": "[3M]3M 남성방한화 방한 부츠 남성워커 오토바이 부츠 털 부츠 낚시 야외 겨울 스키 ....",
@@ -3809,15 +3447,6 @@
         "code": "lotteon:F56C406695",
         "url": "https://www.lotteon.com/p/product/LO2520946760",
         "title": "요즘엔 ydo 수제화 신형 가죽 승마 부츠 /남성롱 부츠 /패션 롱 부츠",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:0DE93E2C15",
-        "url": "https://www.lotteon.com/p/product/LO2799252752",
-        "title": "26 FW K2 케이투 글로우(Z1) Black FUW26N62Z1",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -3869,40 +3498,11 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:272E2DAF2D",
-        "url": "https://www.lotteon.com/p/product/LO2824894074",
-        "title": "[K2]K2 케이투 남여공용 겨울 슬립온 패딩 슈즈 포피 FUW25N60 13771942590",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:51C542B0A0",
-        "url": "https://www.lotteon.com/p/product/LO2412376773",
-        "title": "[유세븐]남성 방한 부츠 털 부츠 방한화 DM703",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:CD2408DE89",
         "url": "https://www.lotteon.com/p/product/LO2012585440",
         "title": "아미뉴 방한 부츠 털 방한화",
         "price": 0,
         "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:6BCED9ABEA",
-        "url": "https://www.lotteon.com/p/product/LO2224723807",
-        "title": "[인더슈]인더슈 윈디 패딩 털 부츠 (230~275)",
-        "price": 0,
-        "sizes": [
-          "275"
-        ],
         "trend_score": 60.0
       },
       {
@@ -3919,6 +3519,15 @@
         "code": "lotteon:0FD7F3F1A4",
         "url": "https://www.lotteon.com/p/product/LO2820562348",
         "title": "GAP KIDS 로웰 키즈 패딩 부츠 베이지",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "lotteon",
+        "code": "lotteon:4FEABDBD70",
+        "url": "https://www.lotteon.com/p/product/LO2829130408",
+        "title": "[컬럼비아]컬럼비아 공용 헨리포크 부츠 OT OHI C66YU4749247 5645572",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -3961,15 +3570,6 @@
       },
       {
         "market": "lotteon",
-        "code": "lotteon:F055805E01",
-        "url": "https://www.lotteon.com/p/product/LO2825103671",
-        "title": "[푸마]푸마 여성 패딩 부츠 방한화 겨울 털신발 스트링 미끄럼방지 스노우 미들 ....",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
         "code": "lotteon:C00DF3DEB1",
         "url": "https://www.lotteon.com/p/product/LO2797692511",
         "title": "[컬럼비아]컬럼비아 공용 헨리포크 부츠 OT OHI 아웃도어화 C66YU4749247 FNJ4Q2CP",
@@ -3991,15 +3591,6 @@
         "code": "lotteon:1C9ECAE41A",
         "url": "https://www.lotteon.com/p/product/LO2789593424",
         "title": "KEEN 킨 그레타 첼시 II 워터프루프 블랙 여성 부츠 KNSO5F103BK",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:C4CF99018E",
-        "url": "https://www.lotteon.com/p/product/LO2816429386",
-        "title": "[K2] 케이투 K2 글로우 Z1 Black FUW26N62Z1",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -4045,24 +3636,6 @@
         "code": "lotteon:8F4AEA0414",
         "url": "https://www.lotteon.com/csearch/render/category?render=nqapi&platform=pc&collection_id=9&login=Y&u9=navigate&u8=FC18100500&mallId=1",
         "title": "워커/ 부츠 - 롯데 ON",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:0D1FC73BC7",
-        "url": "https://www.lotteon.com/p/product/LO2799253021",
-        "title": "26 FW K2 케이투 엠버(Z1) Black FUW26N60Z1",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "code": "lotteon:AE59A48C62",
-        "url": "https://www.lotteon.com/p/product/LO2762007696",
-        "title": "[로맨틱무브]로맨틱무브 마운틴 윈터 부츠 R25U101 베이지 스웨이드 25Y731 27Y631",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
@@ -4195,6 +3768,15 @@
       },
       {
         "market": "gmarket",
+        "code": "gmarket:C5123AF1E3",
+        "url": "https://m.gmarket.co.kr/?aspxerrorpath=%2FZ0YsU",
+        "title": "G마켓 - 지금부터의 마켓",
+        "price": 0,
+        "sizes": [],
+        "trend_score": 60.0
+      },
+      {
+        "market": "gmarket",
         "code": "gmarket:935B4D5FE2",
         "url": "https://m.gmarket.co.kr/?sectionSeq=5002&pageTypeSeq=8001",
         "title": "G마켓 - 지금부터의 마켓",
@@ -4206,15 +3788,6 @@
         "market": "gmarket",
         "code": "gmarket:4E7109EAE1",
         "url": "https://m.gmarket.co.kr/?sectionSeq=5002&pageTypeSeq=8001&appgate_guid=9f84c79c-1545-46a3-8b46-fc0d50ec9cf4",
-        "title": "G마켓 - 지금부터의 마켓",
-        "price": 0,
-        "sizes": [],
-        "trend_score": 60.0
-      },
-      {
-        "market": "gmarket",
-        "code": "gmarket:9515F55E1E",
-        "url": "https://m.gmarket.co.kr/?aspxerrorpath=%2FZ0YsU&appgate_guid=fb78fa27-5719-4e8f-a10d-c29dbc55df45",
         "title": "G마켓 - 지금부터의 마켓",
         "price": 0,
         "sizes": [],
@@ -4285,18 +3858,18 @@
       },
       {
         "market": "auction",
-        "code": "auction:A1CB734CC3",
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659221717",
-        "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 95 W BOA 투어링가능 1회 디테....",
+        "code": "auction:3551374807",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659219931",
+        "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 105 W BOA 투어링가능 1회 디....",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0
       },
       {
         "market": "auction",
-        "code": "auction:3551374807",
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659219931",
-        "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 105 W BOA 투어링가능 1회 디....",
+        "code": "auction:A1CB734CC3",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659221717",
+        "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 95 W BOA 투어링가능 1회 디테....",
         "price": 0,
         "sizes": [],
         "trend_score": 60.0

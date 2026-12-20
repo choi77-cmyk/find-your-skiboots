@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T14:08:18.182230+00:00",
+  "updated_at": "2026-12-20T14:20:46.226163+00:00",
   "total_models": 400,
   "items": {
     "Atomic Hawx Ultra 100": {
@@ -75,12 +75,6 @@
           "price": 0,
           "match_level": "exact_verified",
           "available_sizes": []
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2769424086",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
         }
       }
     },
@@ -104,12 +98,6 @@
       "markets": {
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880303970",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2612919894",
           "price": 0,
           "match_level": "exact_verified",
           "available_sizes": []
@@ -374,17 +362,10 @@
       }
     },
     "Tecnica Mach1 LV 120": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 LV 120 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2612919764",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
-        }
-      }
+      "markets": {}
     },
     "Tecnica Mach1 LV 130": {
       "in_stock": true,
@@ -401,12 +382,6 @@
         },
         "emart": {
           "url": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000880032866",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2598855607",
           "price": 0,
           "match_level": "exact_verified",
           "available_sizes": []
@@ -994,12 +969,6 @@
           "price": 0,
           "match_level": "exact_verified",
           "available_sizes": []
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2550703115",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
         }
       }
     },
@@ -1083,12 +1052,6 @@
           "available_sizes": [
             "275"
           ]
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2765679569",
-          "price": 0,
-          "match_level": "exact_verified",
-          "available_sizes": []
         }
       }
     },
@@ -1105,10 +1068,23 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 100": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Hi-Speed Pro MV 100 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8505246899",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700764960",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Rossignol Hi-Speed Pro MV 110": {
       "in_stock": false,
@@ -1153,10 +1129,19 @@
       "markets": {}
     },
     "Rossignol Vizion 4B 100": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Vizion 4B 100 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8921821785",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": [
+            "265"
+          ]
+        }
+      }
     },
     "Rossignol Vizion 4B 110": {
       "in_stock": false,
@@ -1171,10 +1156,17 @@
       "markets": {}
     },
     "Rossignol Speed HV 70": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Speed HV 70 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8503575912",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Rossignol Speed HV 80": {
       "in_stock": false,
@@ -1183,16 +1175,32 @@
       "markets": {}
     },
     "Rossignol Speed HV 90": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Speed HV 90 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8923038204",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": [
+            "245"
+          ]
+        }
+      }
     },
     "Rossignol Speed HV 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Rossignol Speed HV 100 스키부츠",
+      "min_price": 595800,
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F563560345",
+          "price": 595800,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Dalbello DRS 110": {
       "in_stock": false,
@@ -1518,11 +1526,11 @@
     "K2 Method 100": {
       "in_stock": true,
       "best_keyword": "K2 Method 100 스키부츠",
-      "min_price": 0,
+      "min_price": 3000,
       "markets": {
         "coupang": {
-          "url": "https://www.coupang.com/vp/products/8214686190",
-          "price": 0,
+          "url": "https://www.coupang.com/vp/products/8404850583",
+          "price": 3000,
           "match_level": "exact_verified",
           "available_sizes": []
         },
@@ -2613,10 +2621,17 @@
       "markets": {}
     },
     "Rossignol Pure Pro HV W 70": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Pure Pro HV W 70 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8923043206",
+          "price": 0,
+          "match_level": "exact_verified",
+          "available_sizes": []
+        }
+      }
     },
     "Rossignol Pure Pro HV W 80": {
       "in_stock": false,
@@ -3006,7 +3021,7 @@
       "min_price": 0,
       "markets": {
         "coupang": {
-          "url": "https://www.coupang.com/vp/products/8211693469",
+          "url": "https://www.coupang.com/vp/products/8697051809",
           "price": 0,
           "match_level": "exact_verified",
           "available_sizes": []
