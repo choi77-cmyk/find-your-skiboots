@@ -80,24 +80,58 @@ def _verify_strict_match(
         return False
 
     return True
+
 def _get_active_model() -> str:
     if _ai_client is None:
         return ""
+
+    # 종료된 구형 모델명 제외 목록
+    deprecated = {"gemini-2.5-flash", "gemini-2.0-flash-exp"}
+    preferred = [
+        "gemini-3-flash",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+    ]
+
+    candidates: list[str] = []
     try:
-        for m in _ai_client.models.list():
-            name = str(getattr(m, "name", "")).replace("models/", "")
-            actions = getattr(m, "supported_actions", None) or []
-            if "gemini" in name and "flash" in name and (
-                not actions or "generateContent" in actions
+        available = [
+            str(getattr(m, "name", "")).replace("models/", "")
+            for m in _ai_client.models.list()
+        ]
+        for p in preferred:
+            if p in available and p not in deprecated:
+                candidates.append(p)
+        for name in available:
+            if (
+                "gemini" in name
+                and "flash" in name
+                and name not in deprecated
+                and name not in candidates
+                and not any(
+                    b in name
+                    for b in ("embedding", "imagen", "tts", "audio", "1.5", "1.0")
+                )
             ):
-                if not any(
-                    b in name for b in ("embedding", "imagen", "tts", "audio")
-                ):
-                    return name
+                candidates.append(name)
     except Exception:
         pass
-    return "gemini-2.5-flash"
 
+    for fallback in preferred:
+        if fallback not in candidates:
+            candidates.append(fallback)
+
+    # 실제 호출 가능한 모델인지 1회 검증 후 확정
+    for cand in candidates:
+        try:
+            _ai_client.models.generate_content(model=cand, contents="ok")
+            return cand
+        except Exception:
+            continue
+
+    return "gemini-2.5-flash-lite"
 
 def _fallback_match_one(
     brand_en: str, db_list: list[str], raw_title: str

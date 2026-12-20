@@ -1,19 +1,31 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
-import random
 import re
 import time
 import urllib.parse
+import urllib.request
 
-from playwright.sync_api import sync_playwright
-from playwright_stealth import Stealth
+from dotenv import find_dotenv, load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(find_dotenv() or (ROOT_DIR / ".env"))
+
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 RAW_OUT_PATH = ROOT_DIR / "data" / "raw_candidates.json"
-PROFILE_DIR = ROOT_DIR / ".bot_stealth_profile"
+
+NCP_CLIENT_ID = (
+    os.getenv("X_NCP_APIGW_API_KEY_ID")
+    or os.getenv("NAVER_CLIENT_ID")
+    or ""
+).strip()
+NCP_CLIENT_SECRET = (
+    os.getenv("X_NCP_APIGW_API_KEY")
+    or os.getenv("NAVER_CLIENT_SECRET")
+    or ""
+).strip()
 
 TARGET_SIZES = [
     "240", "245", "250", "255", "260", "265", "270", "275", "280"
@@ -39,142 +51,123 @@ EXCLUDE_KEYWORDS = (
     "junior", "jr",
 )
 
-
-def _build_url(host: str, path: str, params: dict) -> str:
-    clean_path = path if path.startswith("/") else "/" + path
-    query_str = urllib.parse.urlencode(params)
-    return f"https://{host}{clean_path}?{query_str}"
-
-
-def _is_blocked(html: str) -> bool:
-    signs = (
-        "비정상적인 접근", "보안문자", "자동입력 방지",
-        "Access Denied", "로봇이 아닙니다", "captcha",
-    )
-    low = html.lower()
-    return any(s.lower() in low for s in signs)
-
+def _clean_html(text: str) -> str:
+    txt = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", txt).strip()
 
 def _is_valid_boot_title(title: str) -> bool:
     low = title.lower()
     return not any(bad in low for bad in EXCLUDE_KEYWORDS)
 
+def _extract_sizes(text: str) -> list[str]:
+    return [
+        s for s in TARGET_SIZES
+        if re.search(rf"(?<!\d){s}(?!\d)", text)
+    ]
 
-def _scroll_to_bottom(page, max_scrolls: int = 12):
-    prev_height = 0
-    same_count = 0
-    for _ in range(max_scrolls):
-        try:
-            curr_height = page.evaluate("document.body.scrollHeight")
-            page.mouse.wheel(0, random.randint(1100, 1600))
-            page.wait_for_timeout(random.randint(450, 650))
-            new_height = page.evaluate("document.body.scrollHeight")
-            if new_height == prev_height and new_height == curr_height:
-                same_count += 1
-                if same_count >= 2:
-                    break
-            else:
-                same_count = 0
-            prev_height = new_height
-        except Exception:
-            break
-def _search_market(
-    page, market: str, home: str, selectors: list[str],
-    query: str, regex: str, builder, max_items: int = 120
-) -> list[dict]:
+def _detect_market(link: str) -> str:
+    u = link.lower()
+    if "coupang.com" in u:
+        return "coupang"
+    if "ssg.com" in u:
+        return "emart"
+    if "lotteon.com" in u:
+        return "lotteon"
+    if "gmarket.co.kr" in u:
+        return "gmarket"
+    if "auction.co.kr" in u:
+        return "auction"
+    return ""
+
+NCP_HOST = "naverapihub" + ".apigw.ntruss.com"
+NCP_WEB_PATH = "/search/v1/webkr"
+NCP_DATALAB_PATH = "/shopping/v1/categories"
+
+def _call_ncp(path: str, params: dict | None = None, body: dict | None = None) -> dict:
+    if not NCP_CLIENT_ID or not NCP_CLIENT_SECRET:
+        return {}
+
+    qs = ("?" + urllib.parse.urlencode(params)) if params else ""
+    url = f"https://{NCP_HOST}{path}{qs}"
+    data_bytes = json.dumps(body, ensure_ascii=False).encode("utf-8") if body else None
+
+    headers = {
+        "X-NCP-APIGW-API-KEY-ID": NCP_CLIENT_ID,
+        "X-NCP-APIGW-API-KEY": NCP_CLIENT_SECRET,
+        "Content-Type": "application/json",
+    }
+
+    req = urllib.request.Request(url, data=data_bytes, headers=headers)
     try:
-        if home not in page.url or market == "coupang":
-            page.goto(home, wait_until="domcontentloaded", timeout=12000)
-            page.wait_for_timeout(random.randint(450, 750))
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        err_body = err.read().decode("utf-8", errors="ignore")
+        print(f"  [WARN/NCP-HTTP-{err.code}] ({path}) {err_body[:160]}")
+        return {}
+    except Exception as exc:
+        print(f"  [WARN/NCP-API] ({path}) {exc}")
+        return {}
 
-        inp = None
-        for sel in selectors:
-            loc = page.locator(sel).first
-            if loc.count() > 0 and loc.is_visible():
-                inp = loc
-                break
-
-        if inp is not None:
-            inp.click()
-            inp.fill("")
-            inp.press_sequentially(query, delay=random.randint(20, 40))
-            inp.press("Enter")
-            page.wait_for_load_state("domcontentloaded", timeout=12000)
-            page.wait_for_timeout(650)
-        elif market == "coupang":
-            url = _build_url(
-                "www.coupang.com", "/np/search",
-                {"component": "", "q": query, "channel": "user"}
-            )
-            page.goto(url, wait_until="domcontentloaded", timeout=12000)
-            page.wait_for_timeout(850)
-        else:
-            return []
-
-        if _is_blocked(page.content()):
-            print(f"  [BLOCK/{market}] '{query}' 차단 감지 건너뜀")
-            return []
-
-        _scroll_to_bottom(page, max_scrolls=12)
-
-        raw_links = page.eval_on_selector_all(
-            "a[href]",
-            """els => els.map(e => {
-                const imgAlt = (e.querySelector('img')?.alt || '').trim();
-                const titleAttr = (e.getAttribute('title') || '').trim();
-                const ownTxt = (e.innerText || '').trim();
-                const cardTxt = (
-                    e.closest('li, div[class*="item"]')?.innerText || ''
-                ).trim();
-                let picked = ownTxt;
-                if (picked.length < 5 || picked.includes('원')) {
-                    if (imgAlt.length >= 5) picked = imgAlt;
-                    else if (titleAttr.length >= 5) picked = titleAttr;
-                }
-                return { href: e.href || '', bestTitle: picked, cardTxt };
-            })"""
-        )
-    except Exception:
-        return []
-
+def _fetch_ncp_web_items(query: str, trend_score: float) -> list[dict]:
+    data = _call_ncp(
+        NCP_WEB_PATH,
+        params={"query": query, "display": 50, "start": 1, "format": "json"},
+    )
     results: list[dict] = []
-    seen: set[str] = set()
-    for row in raw_links:
-        m = re.search(regex, row.get("href", ""), re.IGNORECASE)
-        if not m:
-            continue
-        code = m.group(1).upper()
-        if code in seen:
-            continue
 
-        title = re.sub(r"\s+", " ", row.get("bestTitle", "")).strip()
-        card = re.sub(r"\s+", " ", row.get("cardTxt", "")).strip()
-        if len(title) < 5:
-            title = card[:100]
+    for it in data.get("items", []):
+        title = _clean_html(str(it.get("title", "")))
+        desc = _clean_html(str(it.get("description", "")))
         if len(title) < 5 or not _is_valid_boot_title(title):
             continue
 
-        seen.add(code)
-        pm = re.search(r"([\d,]{5,9})\s*원", card or title)
+        link = str(it.get("link", "")).strip()
+        mkt = _detect_market(link)
+        if not mkt:
+            continue
+
+        pid = hashlib.md5((link or title).encode("utf-8")).hexdigest()[:10].upper()
+        combined = f"{title} {desc}"
+        pm = re.search(r"([\d,]{5,9})\s*원", combined)
         price = int(pm.group(1).replace(",", "")) if pm else 0
-        sizes = [
-            s for s in TARGET_SIZES
-            if re.search(rf"(?<!\d){s}(?!\d)", title)
-        ]
+
         results.append({
-            "market": market,
-            "code": f"{market}:{code}",
-            "url": builder(code),
+            "market": mkt,
+            "code": f"{mkt}:{pid}",
+            "url": link,
             "title": title[:120],
             "price": price,
-            "sizes": sizes,
+            "sizes": _extract_sizes(combined),
+            "trend_score": round(trend_score, 1),
         })
-        if len(results) >= max_items:
-            break
     return results
 
+def _fetch_brand_trend_score(br_ko: str) -> float:
+    end_dt = datetime.now(timezone.utc)
+    start_dt = end_dt - timedelta(days=30)
+    payload = {
+        "startDate": start_dt.strftime("%Y-%m-%d"),
+        "endDate": end_dt.strftime("%Y-%m-%d"),
+        "timeUnit": "week",
+        "category": [
+            {"name": "스포츠/레저", "param": ["50000029"]}
+        ],
+    }
+    res = _call_ncp(NCP_DATALAB_PATH, body=payload)
+    try:
+        pts = res["results"][0]["data"]
+        if pts:
+            return float(pts[-1].get("ratio", 50.0))
+    except Exception:
+        pass
+    return 50.0
 
 def run_step1():
+    if not NCP_CLIENT_ID or not NCP_CLIENT_SECRET:
+        print("[ERROR] .env 파일에 NCP API 키가 없습니다.")
+        return
+
     boots = json.loads(BOOTS_DB_PATH.read_text(encoding="utf-8"))
     brands: list[str] = []
     for b in boots:
@@ -182,87 +175,48 @@ def run_step1():
         if br and "salomon" not in br.lower() and br not in brands:
             brands.append(br)
 
-    is_ci = bool(os.getenv("CI"))
-    PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    launch_kwargs = {
-        "user_data_dir": str(PROFILE_DIR),
-        "headless": is_ci,
-        "locale": "ko-KR",
-        "timezone_id": "Asia/Seoul",
-        "viewport": {"width": 1366, "height": 900},
-        "args": ["--disable-blink-features=AutomationControlled"],
-    }
-    if not is_ci:
-        launch_kwargs["channel"] = "chrome"
-
-    markets_cfg = [
-        (
-            "gmarket", "https://gmarket.co.kr",
-            ['input[name="keyword"]', 'input[title*="검색"]'],
-            r"goodscode=(\d{8,12})",
-            lambda c: _build_url(
-                "item.gmarket.co.kr", "/Item", {"goodscode": c}
-            ),
-        ),
-        (
-            "auction", "https://auction.co.kr",
-            ['input[name="keyword"]', "#txtKeyword", "input[type='text']"],
-            r"itemno=([A-Z0-9]{8,12})",
-            lambda c: _build_url(
-                "itempage3.auction.co.kr", "/DetailView.aspx", {"itemno": c}
-            ),
-        ),
-        (
-            "emart", "https://ssg.com",
-            ["#ssg-query", 'input[name="query"]'],
-            r"itemId=(\d{10,15})",
-            lambda c: _build_url(
-                "https://ssg.com", "/item/itemView.ssg", {"itemId": c}
-            ),
-        ),
-        (
-            "coupang", "https://www.coupang.com",
-            ['input[name="q"]', 'input[type="search"]'],
-            r"/vp/products/(\d{6,14})",
-            lambda c: f"https://coupang.com{c}",
-        ),
-    ]
-
     all_by_brand: dict[str, list[dict]] = {}
     start_ts = time.time()
 
-    with Stealth().use_sync(sync_playwright()) as p:
-        try:
-            ctx = p.chromium.launch_persistent_context(**launch_kwargs)
-        except Exception:
-            launch_kwargs.pop("channel", None)
-            ctx = p.chromium.launch_persistent_context(**launch_kwargs)
+    for idx, br_en in enumerate(brands, 1):
+        br_ko = BRAND_KO_MAP.get(br_en, br_en)
+        trend_score = _fetch_brand_trend_score(br_ko)
 
-        page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        for idx, br_en in enumerate(brands, 1):
-            br_ko = BRAND_KO_MAP.get(br_en, br_en)
-            queries = [f"{br_ko} 스키부츠"]
-            if br_en.lower() != br_ko.lower():
-                queries.append(f"{br_en} 스키부츠")
+        queries = [
+            f"{br_ko} 스키부츠 쿠팡",
+            f"{br_ko} 스키부츠 이마트몰 SSG",
+            f"{br_ko} 스키부츠 롯데온",
+            f"{br_ko} 스키부츠 G마켓",
+            f"{br_ko} 스키부츠 옥션",
+        ]
+        if br_en.lower() != br_ko.lower():
+            queries.append(f"{br_en} 스키부츠")
 
-            pool: list[dict] = []
-            seen_codes: set[str] = set()
-            for m_name, home, sels, rx, bld in markets_cfg:
-                for q in queries:
-                    items = _search_market(
-                        page, m_name, home, sels, q, rx, bld, max_items=120
-                    )
-                    for it in items:
-                        if it["code"] not in seen_codes:
-                            seen_codes.add(it["code"])
-                            pool.append(it)
+        pool: list[dict] = []
+        seen_codes: set[str] = set()
+        mkt_counts = {
+            "coupang": 0,
+            "emart": 0,
+            "lotteon": 0,
+            "gmarket": 0,
+            "auction": 0,
+        }
 
-            all_by_brand[br_en] = pool
-            print(
-                f"[STEP1 {idx}/{len(brands)}] {br_en}({br_ko}) -> "
-                f"순수 후보 {len(pool)}개 ({int(time.time()-start_ts)}초)"
-            )
-        ctx.close()
+        for q in queries:
+            items = _fetch_ncp_web_items(q, trend_score)
+            for it in items:
+                if it["code"] not in seen_codes:
+                    seen_codes.add(it["code"])
+                    pool.append(it)
+                    mkt_counts[it["market"]] += 1
+            time.sleep(0.12)
+
+        stat_str = " ".join(f"{k}:{v}" for k, v in mkt_counts.items())
+        all_by_brand[br_en] = pool
+        print(
+            f"[STEP1 {idx}/{len(brands)}] {br_en}({br_ko}, 트렌드:{trend_score:.1f}) -> "
+            f"총 {len(pool)}개 ({stat_str}) [{int(time.time()-start_ts)}초]"
+        )
 
     RAW_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     RAW_OUT_PATH.write_text(
@@ -277,7 +231,6 @@ def run_step1():
         encoding="utf-8",
     )
     print(f"[STEP1 완료] {RAW_OUT_PATH} 저장 완료!")
-
 
 if __name__ == "__main__":
     run_step1()
