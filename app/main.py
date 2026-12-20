@@ -65,10 +65,10 @@ def check_market_stock(keyword: str):
     default_markets = ["gmarket", "auction", "lotteon", "emart", "coupang"]
     empty_res = {
         "keyword": keyword,
-        "in_stock": True,
-        "best_keyword": keyword,
+        "in_stock": False,
+        "best_keyword": "",
         "min_price": 0,
-        "markets": default_markets,
+        "markets": [],
         "direct_urls": {},
         "market_details": {},
     }

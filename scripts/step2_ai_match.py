@@ -145,8 +145,8 @@ def _match_brand_with_ai(
     brand_en: str,
     brand_boots: list[dict],
     brand_candidates: list[dict],
-) -> dict[str, list[dict]]:
-    if not brand_boots or not brand_candidates or _ai_client is None:
+) -> dict[str, dict]:
+    if not brand_boots or _ai_client is None:
         return {}
 
     boots_lines = []
@@ -162,7 +162,6 @@ def _match_brand_with_ai(
     cand_map: dict[str, dict] = {}
     for idx, c in enumerate(brand_candidates):
         raw_t = str(c.get("title", ""))
-        # 부츠 본품 없이 가방/인솔/스트랩만 파는 단품 액세서리는 여기서 정밀 제외
         if ACCESSORY_ONLY_PATTERN.search(raw_t):
             continue
         cid = f"C{idx}"
@@ -172,7 +171,9 @@ def _match_brand_with_ai(
             f"- {cid}: [{c['market']}] {cleaned_enriched} (가격:{c['price']}원, 사이즈:{','.join(c['sizes'])})"
         )
 
-    prompt = f"""당신은 알파인 스키부츠 전문 데이터 매칭 엔지니어입니다.
+    raw_matches: dict = {}
+    if cand_lines:
+        prompt = f"""당신은 알파인 스키부츠 전문 데이터 매칭 엔지니어입니다.
 아래 [기준 부츠 모델 목록] 각각에 대해 [쇼핑몰 판매 상품 후보] 중 실제로 같은 모델인 상품의 ID(C0, C1...)를 매칭하세요.
 
 [매칭 판정 규칙]
@@ -194,42 +195,64 @@ def _match_brand_with_ai(
 반드시 아래 JSON 형식으로만 응답하세요 (매칭된 상품이 있는 모델만 포함):
 {{"matches": {{"모델ID": ["C0", "C2"]}}}}
 """
-
-    for attempt in range(3):
-        try:
-            resp = _ai_client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.1,
-                ),
-            )
-            parsed = json.loads(resp.text or "{}")
-            raw_matches = parsed.get("matches", {})
-            verified: dict[str, list[dict]] = {}
-
-            for bid, cids in raw_matches.items():
-                if bid not in boot_map or not isinstance(cids, list):
+        for attempt in range(3):
+            try:
+                resp = _ai_client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.1,
+                    ),
+                )
+                parsed = json.loads(resp.text or "{}")
+                raw_matches = parsed.get("matches", {})
+                break
+            except Exception as exc:
+                err_str = str(exc)
+                if "429" in err_str and attempt < 2:
+                    time.sleep(15)
                     continue
-                b_obj = boot_map[bid]
-                valid_items: list[dict] = []
-                for cid in cids:
-                    c_obj = cand_map.get(str(cid))
-                    if c_obj and _passes_hard_guard(b_obj, c_obj["title"]):
-                        valid_items.append(c_obj)
-                if valid_items:
-                    verified[bid] = valid_items
-            return verified
-        except Exception as exc:
-            err_str = str(exc)
-            if "429" in err_str and attempt < 2:
-                time.sleep(15)
-                continue
-            print(f"  [AI ERR] {err_str[:140]}")
-            break
+                print(f"  [AI ERR] {err_str[:140]}")
+                break
 
-    return {}
+    # app/main.py가 읽는 "items": {"Brand Model": {"in_stock": ..., "markets": {...}}} 형식으로 변환
+    formatted_items: dict[str, dict] = {}
+    for bid, b_obj in boot_map.items():
+        model_key = f"{b_obj.get('brand', '').strip()} {b_obj.get('model', '').strip()}".strip()
+        cids = raw_matches.get(bid, []) if isinstance(raw_matches, dict) else []
+
+        markets_dict: dict[str, dict] = {}
+        prices: list[int] = []
+        for cid in cids:
+            c_obj = cand_map.get(str(cid))
+            if not c_obj or not _passes_hard_guard(b_obj, c_obj["title"]):
+                continue
+            mkt = c_obj["market"]
+            price = int(c_obj.get("price") or 0)
+            if price > 0:
+                prices.append(price)
+
+            # 같은 쇼핑몰에 여러 매물이 있으면 최저가(또는 첫 번째) 매물 저장
+            if mkt not in markets_dict or (
+                price > 0 and (markets_dict[mkt]["price"] == 0 or price < markets_dict[mkt]["price"])
+            ):
+                markets_dict[mkt] = {
+                    "url": c_obj["url"],
+                    "title": c_obj["title"],
+                    "price": price,
+                    "sizes": c_obj.get("sizes", []),
+                    "code": c_obj.get("code", ""),
+                }
+
+        formatted_items[model_key] = {
+            "in_stock": len(markets_dict) > 0,
+            "best_keyword": f"{model_key} 스키부츠" if markets_dict else "",
+            "min_price": min(prices) if prices else 0,
+            "markets": markets_dict,
+        }
+
+    return formatted_items
 
 def run_step2():
     if not GEMINI_API_KEY or _ai_client is None:
@@ -253,12 +276,16 @@ def run_step2():
         if br and "salomon" not in br.lower():
             boots_by_brand.setdefault(br, []).append(b)
 
-    all_verified: dict[str, list[dict]] = {}
+    all_items: dict[str, dict] = {}
+    total_in_stock = 0
+
     for br_en, b_list in boots_by_brand.items():
         c_list = brands_raw.get(br_en, [])
-        matched = _match_brand_with_ai(active_model, br_en, b_list, c_list)
-        all_verified.update(matched)
-        print(f"  -> {br_en}: {len(matched)}개 모델 검증 통과 (후보 {len(c_list)}개 대조)")
+        brand_items = _match_brand_with_ai(active_model, br_en, b_list, c_list)
+        all_items.update(brand_items)
+        in_cnt = sum(1 for v in brand_items.values() if v.get("in_stock"))
+        total_in_stock += in_cnt
+        print(f"  -> {br_en}: {in_cnt}개 모델 실재고 매칭 완료 (후보 {len(c_list)}개 대조)")
         time.sleep(1.0)
 
     VERIFIED_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -267,15 +294,16 @@ def run_step2():
             {
                 "updated_at": datetime.now(timezone.utc).isoformat(),
                 "model_used": active_model,
-                "total_matched_models": len(all_verified),
-                "matches": all_verified,
+                "total_in_stock_models": total_in_stock,
+                "items": all_items,
             },
             ensure_ascii=False,
             indent=2,
         ),
         encoding="utf-8",
     )
-    print(f"[STEP2 완료] 정밀 검증 통과 모델: {len(all_verified)}/{len(boots)}개 저장 완료!")
+    print(f"[STEP2 완료] 실재고 보유 모델: {total_in_stock}/{len(all_items)}개 -> {VERIFIED_OUT_PATH} 저장 완료!")
 
 if __name__ == "__main__":
     run_step2()
+
