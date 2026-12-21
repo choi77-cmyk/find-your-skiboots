@@ -111,7 +111,7 @@ def check_market_stock(keyword: str):
                 direct_urls[m] = info["url"]
             market_details[m] = {
                 "price": info.get("price", 0),
-                "available_sizes": info.get("available_sizes", []),
+                "available_sizes": info.get("available_sizes") or info.get("sizes") or [],
             }
 
     return {

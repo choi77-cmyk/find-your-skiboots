@@ -1,12 +1,13 @@
 import json
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List, Optional
 
 from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+LIVE_STOCK_PATH = ROOT_DIR / "data" / "live_stock.json"
 
 
 def load_boots_database() -> List[Dict[str, Any]]:
@@ -14,6 +15,22 @@ def load_boots_database() -> List[Dict[str, Any]]:
         raise FileNotFoundError(f"부츠 데이터 파일이 없습니다: {BOOTS_DB_PATH}")
     with open(BOOTS_DB_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def _load_in_stock_models() -> Dict[str, Dict[str, Any]]:
+    """live_stock.json에서 현재 국내 실재고가 확인된 모델 목록을 불러옵니다."""
+    if not LIVE_STOCK_PATH.exists():
+        return {}
+    try:
+        data = json.loads(LIVE_STOCK_PATH.read_text(encoding="utf-8"))
+        items = data.get("items", {})
+        return {
+            k: v
+            for k, v in items.items()
+            if isinstance(v, dict) and v.get("in_stock")
+        }
+    except Exception:
+        return {}
 
 
 def ensure_anatomy_summary(
@@ -81,19 +98,23 @@ def calculate_target_flex(
     weight_adj = (weight_kg - 72.0) * 0.45
     leverage_adj = (foot_length_mm - 265.0) * 0.15
     return round(max(70.0, min(140.0, base + weight_adj + leverage_adj)), 1)
+
+
 def recommend_boots(
     anatomy: Dict[str, Any],
     skill_level: str,
     weight_kg: float,
     preferred_flex: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
-    """5가지 피팅 포인트를 계산하여 TOP 10 부츠와 상세 사유를 반환합니다."""
+    """5가지 피팅 포인트 + 국내 실재고 여부를 반영하여 TOP 10 부츠를 반환합니다."""
     all_boots = load_boots_database()
+    in_stock_map = _load_in_stock_models()
     norm = ensure_anatomy_summary(anatomy, user_tier=skill_level)
 
     gender = norm["gender"]
     gender_boots = [
-        b for b in all_boots
+        b
+        for b in all_boots
         if b.get("gender") == gender
         and "salomon" not in str(b.get("brand", "")).lower()
     ]
@@ -116,6 +137,8 @@ def recommend_boots(
         boot_flex = int(boot["flex"])
         boot_vol = boot["volume"]
         boot_instep = boot.get("instep", "normal")
+        full_name = f"{boot['brand']} {boot['model']}"
+        has_live_stock = full_name in in_stock_map
 
         # 1. 발볼 너비 맞춤도 (35점 만점)
         last_diff = abs(boot_last - target_last)
@@ -220,9 +243,17 @@ def recommend_boots(
             "calculated_instep": user_instep,
             "target_flex": target_flex,
             "match_rate_percent": total_score,
+            "has_live_stock": has_live_stock,
             "spec_summary": f"발볼 {boot_last}mm ({boot_vol}) | 강도 Flex {boot_flex}",
             "match_reasons": [r_last, r_flex, r_instep, r_heel, r_energy],
         })
 
-    scored_list.sort(key=lambda x: x["match_rate_percent"], reverse=True)
+    # 스펙 적합도 75점 이상 모델 중 국내 실재고가 확인된 부츠를 최우선 노출
+    scored_list.sort(
+        key=lambda x: (
+            x["match_rate_percent"]
+            + (12.0 if x["has_live_stock"] and x["match_rate_percent"] >= 75.0 else 0.0)
+        ),
+        reverse=True,
+    )
     return scored_list[:10]

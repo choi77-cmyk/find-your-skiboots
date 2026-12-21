@@ -603,18 +603,57 @@
       return false;
     }
 
-    function makeMarketAffiliateUrl(market, kw, directUrls) {
+    function isValidDirectUrl(u) {
+      if (!u || typeof u !== "string") return false;
+      const s = u.trim().toLowerCase();
+      if (!s.startsWith("http://") && !s.startsWith("https://")) {
+        return false;
+      }
+      if (
+        s.includes("/error") ||
+        s.includes("notfound") ||
+        s.includes("soldout")
+      ) {
+        return false;
+      }
+      return true;
+    }
+
+    function makeMarketAffiliateUrl(
+      market,
+      kw,
+      directUrls,
+      stockOffers
+    ) {
       const dMap = directUrls || {};
-      const directTarget = dMap[market] || "";
-      const q = encodeURIComponent(kw);
+      let directTarget = isValidDirectUrl(dMap[market])
+        ? dMap[market].trim()
+        : "";
+
+      if (!directTarget && Array.isArray(stockOffers)) {
+        const found = stockOffers.find(
+          (o) =>
+            o &&
+            o.market === market &&
+            isValidDirectUrl(o.url)
+        );
+        if (found) directTarget = found.url.trim();
+      }
+
+      const safeKw = String(kw || "스키부츠").trim();
+      const q = encodeURIComponent(safeKw);
 
       if (market === "coupang") {
         if (directTarget) {
-          const sep = directTarget.includes("?") ? "&" : "?";
-          return directTarget + sep + "lptag=" + COUPANG_LPTAG;
+          const sep = directTarget.includes("?")
+            ? "&"
+            : "?";
+          return (
+            directTarget + sep + "lptag=" + COUPANG_LPTAG
+          );
         }
         return (
-          "https://www.coupang.com" +
+          "https://coupang.com" +
           "/np/search?component=&q=" +
           q +
           "&lptag=" +
@@ -622,24 +661,57 @@
         );
       }
 
-      const lpBase = "https://linkprice.com" + "/click.php";
-      const meta = MARKET_META[market] || {};
-      const mCode = meta.lpMerchant || market;
       let target = directTarget;
-
       if (!target && market === "gmarket") {
-        target = "https://gmarket.co.kr" + "/n/search?keyword=" + q;
+        target =
+          "https://gmarket.co.kr" +
+          "/n/search?keyword=" +
+          q;
       } else if (!target && market === "auction") {
-        target = "https://auction.co.kr" + "/search?keyword=" + q;
+        target =
+          "https://auction.co.kr" +
+          "/search?keyword=" +
+          q;
       } else if (!target && market === "lotteon") {
         target =
           "https://lotteon.com" +
-          "/search/search/search.ecn?render=search&platform=pc&q=" +
+          "/search/search/search.ecn" +
+          "?render=search&q=" +
           q;
       } else if (!target && market === "emart") {
-        target = "https://ssg.com" + "/search.ssg?target=all&query=" + q;
+        target =
+          "https://ssg.com" +
+          "/search.ssg?target=all&query=" +
+          q;
       }
 
+      if (!target) {
+        const homeMap = {
+          gmarket: "https://gmarket.co.kr",
+          auction: "https://auction.co.kr",
+          lotteon: "https://lotteon.com",
+          emart: "https://ssg.com",
+          coupang: "https://coupang.com"
+        };
+        target =
+          homeMap[market] || "https://coupang.com";
+      }
+
+      const USE_LINKPRICE = false;
+      const hasValidLp =
+        USE_LINKPRICE &&
+        typeof LP_AFFILIATE_ID === "string" &&
+        LP_AFFILIATE_ID.startsWith("A100") &&
+        LP_AFFILIATE_ID !== "A100000000";
+
+      if (!hasValidLp) {
+        return target;
+      }
+
+      const lpBase =
+        "https://linkprice.com";
+      const meta = MARKET_META[market] || {};
+      const mCode = meta.lpMerchant || market;
       const params = [
         "m=" + mCode,
         "a=" + LP_AFFILIATE_ID,
@@ -651,6 +723,8 @@
 
       return lpBase + "?" + params;
     }
+
+
 
     function selectLevel(level) {
       currentLevel = level;
@@ -771,14 +845,29 @@
       return num > 0 ? " " + num.toLocaleString("ko-KR") + "원~" : "";
     }
 
-    function renderMarketButtonsHtml(markets, bestKw, directUrls, marketDetails) {
+    function renderMarketButtonsHtml(
+      markets,
+      bestKw,
+      directUrls,
+      marketDetails
+    ) {
       const details = marketDetails || {};
-      return markets
+      const dUrls = directUrls || {};
+      return (markets || [])
         .map((m) => {
           const meta = MARKET_META[m];
           if (!meta) return "";
-          const url = makeMarketAffiliateUrl(m, bestKw, directUrls);
           const info = details[m] || {};
+          const mergedDirect = Object.assign({}, dUrls);
+          if (!mergedDirect[m] && info.url) {
+            mergedDirect[m] = info.url;
+          }
+          const url = makeMarketAffiliateUrl(
+            m,
+            bestKw,
+            mergedDirect,
+            []
+          );
           const pTxt = formatPriceWon(info.price);
           const btnText = pTxt
             ? meta.label.replace(" 최저가 👉", pTxt + " 👉")
@@ -786,21 +875,184 @@
 
           if (m === "coupang") {
             return (
-              "<a href='" + url + "' " +
+              "<a href='" +
+              url +
+              "' " +
               "onclick='openCoupangDirect(event, this.href)' " +
               "rel='noreferrer noopener' " +
-              "class='shop-btn " + meta.cls + "'>" +
-              btnText + "</a>"
+              "class='shop-btn " +
+              meta.cls +
+              "'>" +
+              btnText +
+              "</a>"
             );
           }
           return (
-            "<a href='" + url + "' target='_blank' " +
+            "<a href='" +
+            url +
+            "' target='_blank' " +
             "rel='noreferrer noopener' " +
-            "class='shop-btn " + meta.cls + "'>" +
-            btnText + "</a>"
+            "class='shop-btn " +
+            meta.cls +
+            "'>" +
+            btnText +
+            "</a>"
           );
         })
         .join("");
+    }
+
+    function translateToKorean(enName) {
+      if (!enName) return "";
+      const dict = {
+        Atomic: "아토믹",
+        Head: "헤드",
+        Nordica: "노르디카",
+        Lange: "랑게",
+        Tecnica: "테크니카",
+        Rossignol: "로시뇰",
+        Dalbello: "달벨로",
+        Fischer: "피셔",
+        K2: "케이투",
+        Hawx: "호크스",
+        Redster: "레드스터",
+        Ultra: "울트라",
+        Prime: "프라임",
+        Magna: "마그나",
+        Formula: "포뮬라",
+        Edge: "엣지",
+        Raptor: "랩터",
+        Kaliber: "칼리버",
+        Vector: "벡터",
+        Promachine: "프로머신",
+        Speedmachine: "스피드머신",
+        Sportmachine: "스포츠머신",
+        Dobermann: "도베르만",
+        Shadow: "섀도우",
+        Concept: "컨셉",
+        Mach1: "마하1",
+        Mach: "마하",
+        Vizion: "비전",
+        Speed: "스피드",
+        Pure: "퓨어",
+        Veloce: "벨로체",
+        Panterra: "판테라",
+        Curv: "커브",
+        Ranger: "레인저",
+        Recon: "리콘",
+        Mindbender: "마인드벤더",
+        Method: "메소드",
+        Anthem: "앤섬",
+        Revolve: "리볼브"
+      };
+      let res = String(enName);
+      Object.keys(dict).forEach((k) => {
+        const re = new RegExp("\\b" + k + "\\b", "gi");
+        res = res.replace(re, dict[k]);
+      });
+      return res;
+    }
+
+    function translateToKorean(enName) {
+      if (!enName) return "";
+      const dict = {
+        Atomic: "아토믹",
+        Head: "헤드",
+        Nordica: "노르디카",
+        Lange: "랑게",
+        Tecnica: "테크니카",
+        Rossignol: "로시뇰",
+        Dalbello: "달벨로",
+        Fischer: "피셔",
+        K2: "케이투",
+        Hawx: "호크스",
+        Redster: "레드스터",
+        Ultra: "울트라",
+        Prime: "프라임",
+        Magna: "마그나",
+        Formula: "포뮬라",
+        Edge: "엣지",
+        Raptor: "랩터",
+        Kaliber: "칼리버",
+        Vector: "벡터",
+        Promachine: "프로머신",
+        Speedmachine: "스피드머신",
+        Sportmachine: "스포츠머신",
+        Dobermann: "도베르만",
+        Shadow: "섀도우",
+        Concept: "컨셉",
+        Mach1: "마하1",
+        Mach: "마하",
+        Vizion: "비전",
+        Speed: "스피드",
+        Pure: "퓨어",
+        Veloce: "벨로체",
+        Panterra: "판테라",
+        Curv: "커브",
+        Ranger: "레인저",
+        Recon: "리콘",
+        Mindbender: "마인드벤더",
+        Method: "메소드",
+        Anthem: "앤섬",
+        Revolve: "리볼브"
+      };
+      let res = String(enName);
+      Object.keys(dict).forEach((k) => {
+        const re = new RegExp("\\b" + k + "\\b", "gi");
+        res = res.replace(re, dict[k]);
+      });
+      return res;
+    }
+
+    function translateToKorean(enName) {
+      if (!enName) return "";
+      const dict = {
+        Atomic: "아토믹",
+        Head: "헤드",
+        Nordica: "노르디카",
+        Lange: "랑게",
+        Tecnica: "테크니카",
+        Rossignol: "로시뇰",
+        Dalbello: "달벨로",
+        Fischer: "피셔",
+        K2: "케이투",
+        Hawx: "호크스",
+        Redster: "레드스터",
+        Ultra: "울트라",
+        Prime: "프라임",
+        Magna: "마그나",
+        Formula: "포뮬라",
+        Edge: "엣지",
+        Raptor: "랩터",
+        Kaliber: "칼리버",
+        Vector: "벡터",
+        Promachine: "프로머신",
+        Speedmachine: "스피드머신",
+        Sportmachine: "스포츠머신",
+        Dobermann: "도베르만",
+        Shadow: "섀도우",
+        Concept: "컨셉",
+        Mach1: "마하1",
+        Mach: "마하",
+        Vizion: "비전",
+        Speed: "스피드",
+        Pure: "퓨어",
+        Veloce: "벨로체",
+        Panterra: "판테라",
+        Curv: "커브",
+        Ranger: "레인저",
+        Recon: "리콘",
+        Mindbender: "마인드벤더",
+        Method: "메소드",
+        Anthem: "앤섬",
+        Revolve: "리볼브"
+      };
+      let res = String(enName);
+      Object.keys(dict).forEach((k) => {
+        const re = new RegExp("\\b" + k + "\\b", "gi");
+        res = res.replace(re, dict[k]);
+      });
+      return res;
     }
 
     function renderBootCards(mondo) {
@@ -812,11 +1064,18 @@
       const slice = allMatchedBoots.slice(0, cnt);
 
       if (!slice.length) {
-        container.innerHTML = "<div class='boot-card'>조건에 맞는 추천 부츠가 없습니다.</div>";
+        container.innerHTML =
+          "<div class='boot-card'>조건에 맞는 추천 부츠가 없습니다.</div>";
         return;
       }
 
-      const defMkts = ["gmarket", "auction", "lotteon", "emart", "coupang"];
+      const defMkts = [
+        "gmarket",
+        "auction",
+        "lotteon",
+        "emart",
+        "coupang"
+      ];
 
       container.innerHTML = slice
         .map((boot, idx) => {
@@ -824,31 +1083,64 @@
           const ko = translateToKorean(en);
           const title = ko !== en ? ko + " (" + en + ")" : en;
 
-          const gRaw = String(boot.gender || "unisex").toLowerCase().trim();
-          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
+          const gRaw = String(boot.gender || "unisex")
+            .toLowerCase()
+            .trim();
+          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(
+            String(boot.model || "")
+          );
           const gLabel =
-            gRaw === "female" || isW ? "여성 전용" :
-            gRaw === "male" ? "남성 전용" : "남녀 공용";
+            gRaw === "female" || isW
+              ? "여성 전용"
+              : gRaw === "male"
+              ? "남성 전용"
+              : "남녀 공용";
 
           const sz = boot.recommended_size_mm || mondo;
           const reasons = (boot.match_reasons || [])
-            .map((r) => "<div style='margin-top:4px;'>• <strong>" + r.title + ":</strong> " + r.detail + "</div>")
+            .map(
+              (r) =>
+                "<div style='margin-top:4px;'>• <strong>" +
+                r.title +
+                ":</strong> " +
+                r.detail +
+                "</div>"
+            )
             .join("");
 
           return (
             "<div class='boot-card'>" +
-              "<div class='boot-badges' id='boot-badges-" + idx + "'>" +
-                "<span class='badge badge-rocket'>TOP " + (idx + 1) + " · 적합도 " + boot.match_rate_percent + "%</span>" +
-                "<span class='badge badge-spec'>" + gLabel + "</span>" +
-                "<span class='badge badge-spec'>추천 " + sz + "mm</span>" +
-              "</div>" +
-              "<div class='boot-name'>" + title + "</div>" +
-              "<div style='font-size:0.84rem;color:var(--text-sub);'>" + (boot.spec_summary || "") + "</div>" +
-              "<div class='boot-tip'>" + reasons + "</div>" +
-              "<div id='market-btns-" + idx + "' class='shop-btn-grid'>" +
-                "<div style='grid-column:1/-1;text-align:center;padding:8px;font-size:0.82rem;color:var(--ice-blue);'>" +
-                "⏳ 5대 쇼핑몰 실시간 재고·최저가 조회 중...</div>" +
-              "</div>" +
+            "<div class='boot-badges' id='boot-badges-" +
+            idx +
+            "'>" +
+            "<span class='badge badge-rocket'>TOP " +
+            (idx + 1) +
+            " · 적합도 " +
+            boot.match_rate_percent +
+            "%</span>" +
+            "<span class='badge badge-spec'>" +
+            gLabel +
+            "</span>" +
+            "<span class='badge badge-spec'>추천 " +
+            sz +
+            "mm</span>" +
+            "</div>" +
+            "<div class='boot-name'>" +
+            title +
+            "</div>" +
+            "<div style='font-size:0.84rem;color:var(--text-sub);'>" +
+            (boot.spec_summary || "") +
+            "</div>" +
+            "<div class='boot-tip'>" +
+            reasons +
+            "</div>" +
+            "<div id='market-btns-" +
+            idx +
+            "' class='shop-btn-grid'>" +
+            "<div style='grid-column:1/-1;text-align:center;" +
+            "padding:8px;font-size:0.82rem;color:var(--ice-blue);'>" +
+            "⏳ 5대 쇼핑몰 실시간 재고·최저가 조회 중...</div>" +
+            "</div>" +
             "</div>"
           );
         })
@@ -868,7 +1160,9 @@
             if (!box) return;
             if (data.in_stock === false) {
               box.innerHTML =
-                "<div style='grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;color:#ff8a8a;background:rgba(255,99,99,0.12);font-size:0.82rem;'>" +
+                "<div style='grid-column:1/-1;text-align:center;" +
+                "padding:8px;border-radius:8px;color:#ff8a8a;" +
+                "background:rgba(255,99,99,0.12);font-size:0.82rem;'>" +
                 "⚠️ 현재 국내 5대 몰 유통 재고 없음 (직접 검색 가능)</div>" +
                 renderMarketButtonsHtml(defMkts, fbKw, {}, {});
               return;
@@ -879,35 +1173,61 @@
             const mDetails = data.market_details || {};
 
             const hasMySize = Object.values(mDetails).some(
-              (info) => Array.isArray(info.available_sizes) && info.available_sizes.includes(targetSz)
+              (info) =>
+                info &&
+                Array.isArray(info.available_sizes) &&
+                info.available_sizes.includes(targetSz)
             );
             if (hasMySize) {
-              const badgeBox = document.getElementById("boot-badges-" + idx);
+              const badgeBox = document.getElementById(
+                "boot-badges-" + idx
+              );
               if (badgeBox) {
                 badgeBox.insertAdjacentHTML(
                   "beforeend",
-                  "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " + targetSz + "mm 재고 확인</span>"
+                  "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " +
+                    targetSz +
+                    "mm 재고 확인</span>"
                 );
               }
             }
-            box.innerHTML = renderMarketButtonsHtml(mkts, bKw, dUrls, mDetails);
+            box.innerHTML = renderMarketButtonsHtml(
+              mkts,
+              bKw,
+              dUrls,
+              mDetails
+            );
           })
           .catch(() => {
             const box = document.getElementById("market-btns-" + idx);
             if (box) {
-              box.innerHTML = renderMarketButtonsHtml(defMkts, fbKw, {}, {});
+              box.innerHTML = renderMarketButtonsHtml(
+                defMkts,
+                fbKw,
+                {},
+                {}
+              );
             }
           });
       });
 
       const moreBtn = document.getElementById("more-boots-btn");
-      if (maxT > visibleCount) {
-        moreBtn.classList.remove("hidden");
-        moreBtn.textContent = "추천 부츠 모델 더보기 (" + visibleCount + "/" + maxT + "개 표시 중) ▾";
-      } else {
-        moreBtn.classList.add("hidden");
+      if (moreBtn) {
+        if (maxT > visibleCount) {
+          moreBtn.classList.remove("hidden");
+          moreBtn.textContent =
+            "추천 부츠 모델 더보기 (" +
+            visibleCount +
+            "/" +
+            maxT +
+            "개 표시 중) ▾";
+        } else {
+          moreBtn.classList.add("hidden");
+        }
       }
     }
+
+
 
     function showMoreBoots() {
       visibleCount = Math.min(visibleCount + 5, 10, allMatchedBoots.length);

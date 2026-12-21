@@ -1,21 +1,13 @@
 {
-  "updated_at": "2026-12-20T15:59:26.807925+00:00",
+  "updated_at": "2026-12-21T11:31:55.557392+00:00",
   "model_used": "gemini-3.1-flash-lite",
-  "total_in_stock_models": 51,
+  "total_in_stock_models": 84,
   "items": {
     "Atomic Hawx Ultra 100": {
-      "in_stock": true,
-      "best_keyword": "Atomic Hawx Ultra 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8519811022",
-          "title": "아토믹 스키부츠 호크스 울트라 2024 ATOMIC HAWX ULTRA - 스키 부츠",
-          "price": 0,
-          "sizes": [],
-          "code": "coupang:B8E1F45BA4"
-        }
-      }
+      "markets": {}
     },
     "Atomic Hawx Ultra 110": {
       "in_stock": true,
@@ -26,6 +18,7 @@
           "url": "https://www.coupang.com/vp/products/8265993382",
           "title": "아토믹 HAWX 울트라 110 S GW 스키 부츠 남성용 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:D9FF2691F8"
         }
@@ -34,12 +27,21 @@
     "Atomic Hawx Ultra 120": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Ultra 120 스키부츠",
-      "min_price": 0,
+      "min_price": 1354700,
       "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762003881",
+          "title": "Atomic Hawx Ultra 120 S GW 스키 부츠 - 남성용 2024/2025",
+          "price": 1354700,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:E762003881"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/9295139522",
           "title": "2025 Atomic Hawx Ultra 120 S GW 스키 부츠 AE5029860 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:1377A09A38"
         }
@@ -58,10 +60,27 @@
       "markets": {}
     },
     "Atomic Hawx Prime 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime 100 스키부츠",
+      "min_price": 501600,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916072",
+          "title": "아토믹 스키부츠 2425 HAWX PRIME 100 GW",
+          "price": 501600,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830916072"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376958",
+          "title": "아토믹 스키부츠 2425 HAWX PRIME 100 GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638376958"
+        }
+      }
     },
     "Atomic Hawx Prime 110": {
       "in_stock": false,
@@ -70,78 +89,171 @@
       "markets": {}
     },
     "Atomic Hawx Prime 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime 120 스키부츠",
+      "min_price": 588000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916021",
+          "title": "2425 아토믹 스키부츠 HAWX PRIME 120 GW",
+          "price": 588000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830916021"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376814",
+          "title": "2425 아토믹 스키부츠 HAWX PRIME 120 GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638376814"
+        }
+      }
     },
     "Atomic Hawx Magna 80": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna 80 스키부츠",
-      "min_price": 1728000,
+      "min_price": 360000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916089",
+          "title": "아토믹 스키장비 부츠 2425 HAWX MAGNA 80 남성 스키부츠",
+          "price": 360000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830916089"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376982",
+          "title": "아토믹 스키장비 부츠 2425 HAWX MAGNA 80 남성 스키부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638376982"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/8608023578",
           "title": "아토믹 ATOMIC 남성 스키 부츠 호크스 마그나 80 HAWX 마그나 80 AE5027020 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:8A7AE95755"
         },
         "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2629752198",
-          "title": "[ 아토믹 ] 아토믹 (ATOMIC) (맨즈) 스키 부츠 22-23 호크스 마그나 80 HAWX MAGNA AE5027020482....",
-          "price": 1728000,
-          "sizes": [],
-          "code": "lotteon:B6CA37ED39"
+          "url": "https://www.lotteon.com/p/product/LO2786913967",
+          "title": "[ 아토믹 ] 아토믹 남성 스키부츠 스키부츠 남성용 블랙 스키 부츠 호크스 마그나 8....",
+          "price": 635100,
+          "available_sizes": [
+            "275"
+          ],
+          "sizes": [
+            "275"
+          ],
+          "code": "lotteon:BB579FB621"
         }
       }
     },
     "Atomic Hawx Magna 90": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna 90 스키부츠",
-      "min_price": 49800,
+      "min_price": 603700,
       "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2830739527",
-          "title": "[ 아토믹 ] 아토믹 26/27 남녀공용 스키부츠 호크스 마그나 HAWX MAGNA 90 그립워크",
-          "price": 49800,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4921951919",
+          "title": "아토믹 26/27 남녀공용 스키부츠 호크스 마그나 HAWX MAGNA 90 그립워크",
+          "price": 603700,
+          "available_sizes": [],
           "sizes": [],
-          "code": "lotteon:4842454723"
+          "code": "gmarket:4921951919"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F730664572",
+          "title": "아토믹 26/27 남녀공용 스키부츠 호크스 마그나 HAWX MAGNA 90 그립워크",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F730664572"
         }
       }
     },
     "Atomic Hawx Magna 100": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna 100 스키부츠",
-      "min_price": 0,
+      "min_price": 502800,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916055",
+          "title": "2425 아토믹 스키부츠 HAWX MAGNA 100",
+          "price": 502800,
+          "available_sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "280",
+            "285"
+          ],
+          "sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "280",
+            "285"
+          ],
+          "code": "gmarket:4830916055"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376887",
+          "title": "2425 아토믹 스키부츠 HAWX MAGNA 100",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638376887"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/9460686457",
           "title": "아토믹 ATOMIC 스키 부츠 25 HAWX MAGNA 100 GW 호크스 마그나 100 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:CD12EBFFF2"
-        },
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880304568",
-          "title": "아토믹 부츠 혹스마그나 2526 ATOMIC HAWX MAGNA PRO 100 GW 25/25.5",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:6A68BC10C4"
         }
       }
     },
     "Atomic Hawx Magna 110": {
       "in_stock": true,
       "best_keyword": "Atomic Hawx Magna 110 스키부츠",
-      "min_price": 0,
+      "min_price": 540000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916124",
+          "title": "2425 아토믹 스키부츠 HAWX MAGNA 110 GW",
+          "price": 540000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830916124"
+        },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880304585",
           "title": "아토믹 부츠 혹스마그나 2526 ATOMIC HAWX MAGNA 110 GW 25/25.5",
           "price": 0,
-          "sizes": [],
+          "available_sizes": [
+            "255"
+          ],
+          "sizes": [
+            "255"
+          ],
           "code": "emart:4D4AFA5744"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638377059",
+          "title": "2425 아토믹 스키부츠 HAWX MAGNA 110 GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638377059"
         }
       }
     },
@@ -158,10 +270,27 @@
       "markets": {}
     },
     "Atomic Redster TI 130": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Redster TI 130 스키부츠",
+      "min_price": 840000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830916008",
+          "title": "2526 아토믹 스키부츠 레드스터 TX 130",
+          "price": 840000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830916008"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376745",
+          "title": "2526 아토믹 스키부츠 레드스터 TX 130",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638376745"
+        }
+      }
     },
     "Atomic Redster TI 140": {
       "in_stock": false,
@@ -190,6 +319,7 @@
           "url": "https://www.coupang.com/vp/products/7686594824",
           "title": "아토믹 HAWX 프라임 XTD 120 CT GW 스키 부츠 남성용 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:2B68B50394"
         }
@@ -232,16 +362,92 @@
       "markets": {}
     },
     "Atomic Hawx Prime W 85": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime W 85 스키부츠",
+      "min_price": 240000,
+      "markets": {
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2397252565",
+          "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임W 2122 ATOMIC HAWX PRIME W",
+          "price": 240000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:5D798BC53E"
+        },
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852732519",
+          "title": "(프로암스키)아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
+          "price": 336000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852732519"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205121",
+          "title": "(프로암스키)아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F660205121"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880306131",
+          "title": "아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:967B8F3E17"
+        }
+      }
     },
     "Atomic Hawx Prime W 95": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Prime W 95 스키부츠",
+      "min_price": 489600,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830953821",
+          "title": "2425 아토믹 HAWX PRIME 95 W GW 스키부츠",
+          "price": 489600,
+          "available_sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245"
+          ],
+          "sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245"
+          ],
+          "code": "gmarket:4830953821"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000628473554",
+          "title": "아토믹 여성 부츠 혹스프라임 2324 ATOMIC HAWX PRIME 95 W GW 23/23.5",
+          "price": 0,
+          "available_sizes": [
+            "235"
+          ],
+          "sizes": [
+            "235"
+          ],
+          "code": "emart:EBBE7F5B08"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400678",
+          "title": "2425 아토믹 HAWX PRIME 95 W GW 스키부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638400678"
+        }
+      }
     },
     "Atomic Hawx Prime W 105": {
       "in_stock": false,
@@ -256,25 +462,10 @@
       "markets": {}
     },
     "Atomic Hawx Magna W 75": {
-      "in_stock": true,
-      "best_keyword": "Atomic Hawx Magna W 75 스키부츠",
-      "min_price": 1728000,
-      "markets": {
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000759715189",
-          "title": "아토믹 여성용 스키 부츠 호크스 마그나 75 HAWX MAGNA 75W AE5027100",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:A5B7676FBD"
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2800195315",
-          "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스마그나 2627 ATOMIC HAWX MAGNA 75 W",
-          "price": 1728000,
-          "sizes": [],
-          "code": "lotteon:84A39B49B1"
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Atomic Hawx Magna W 85": {
       "in_stock": false,
@@ -283,10 +474,35 @@
       "markets": {}
     },
     "Atomic Hawx Magna W 95": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Atomic Hawx Magna W 95 스키부츠",
+      "min_price": 481800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830953879",
+          "title": "아토믹 스키부츠 레드스터 HAWX MAGNA 95 W GW WHT/SILVER",
+          "price": 481800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830953879"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400695",
+          "title": "아토믹 스키부츠 레드스터 HAWX MAGNA 95 W GW WHT/SILVER",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638400695"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000756160501",
+          "title": "[ 아토믹 ] HAWX MAGNA 95 W 6865360",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:EA6384AA24"
+        }
+      }
     },
     "Atomic Redster CS W 90": {
       "in_stock": false,
@@ -349,10 +565,19 @@
       "markets": {}
     },
     "Tecnica Mach1 LV 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 LV 120 스키부츠",
+      "min_price": 1679600,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4908465310",
+          "title": "테크니카 Tecnica Mach1 LV 120 Ski Boots 2026/2027 남성 스키 부츠 117900",
+          "price": 1679600,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4908465310"
+        }
+      }
     },
     "Tecnica Mach1 LV 130": {
       "in_stock": false,
@@ -369,32 +594,81 @@
     "Tecnica Mach1 MV 110": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach1 MV 110 스키부츠",
-      "min_price": 0,
+      "min_price": 676800,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8922153002",
-          "title": "Tecnica 테크니카 MACH SPORT MV 110 남성용 알파인 스키 부츠 레이스 그레이 M295 101940G....",
-          "price": 0,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
+          "title": "2425 테크니카 스키부츠 MACH1 MV 110 TD GW",
+          "price": 676800,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:1F0E3CE0B6"
+          "code": "gmarket:4830935478"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389858",
+          "title": "2425 테크니카 스키부츠 MACH1 MV 110 TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638389858"
         }
       }
     },
     "Tecnica Mach1 MV 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 MV 120 스키부츠",
+      "min_price": 653400,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935576",
+          "title": "테크니카 스키부츠 MACH1 MV 120 TD GW",
+          "price": 653400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830935576"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389930",
+          "title": "테크니카 스키부츠 MACH1 MV 120 TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638389930"
+        }
+      }
     },
     "Tecnica Mach1 MV 130": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach1 MV 130 스키부츠",
-      "min_price": 567000,
+      "min_price": 731250,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935606",
+          "title": "테크니카 스키부츠 MACH1 MV 130 TD GW",
+          "price": 752400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830935606"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825209",
+          "title": "(프로암스키)테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
+          "price": 812500,
+          "available_sizes": [
+            "265",
+            "275"
+          ],
+          "sizes": [
+            "265",
+            "275"
+          ],
+          "code": "auction:F659825209"
+        },
         "lotteon": {
           "url": "https://www.lotteon.com/p/product/LO2598855607",
           "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
-          "price": 567000,
+          "price": 731250,
+          "available_sizes": [],
           "sizes": [],
           "code": "lotteon:226824E594"
         }
@@ -413,41 +687,16 @@
       "markets": {}
     },
     "Tecnica Mach1 HV 120": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV 120 스키부츠",
-      "min_price": 567000,
-      "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2612919764",
-          "title": "[ 테크니카 ] 테크니카 마하1 2425 TECNICA MACH1 HV 120 GW",
-          "price": 567000,
-          "sizes": [],
-          "code": "lotteon:90560472EE"
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Tecnica Mach1 HV 130": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach1 HV 130 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8288296009",
-          "title": "2024 TECNICA MACH1 HV 130 TD GW_울트라오렌지(발볼편한 부츠 ), 275, 1개 - 스키 부츠",
-          "price": 0,
-          "sizes": [
-            "275"
-          ],
-          "code": "coupang:5EDBBDBFB4"
-        },
-        "emart": {
-          "url": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000880032866",
-          "title": "테크니카 마하1 2526 TECNICA MACH1 HV 130 TD GW - 신세계몰",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:71B445301B"
-        }
-      }
+      "markets": {}
     },
     "Tecnica Mach Sport MV 80": {
       "in_stock": false,
@@ -470,16 +719,26 @@
           "url": "https://www.coupang.com/vp/products/8922341514",
           "title": "Tecnica 테크니카 MACH SPORT MV 100 남성용 알파인 스키 부츠 블랙 M295 101941G1100295 - 스....",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:192CD69505"
         }
       }
     },
     "Tecnica Mach Sport MV 110": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach Sport MV 110 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8922153002",
+          "title": "Tecnica 테크니카 MACH SPORT MV 110 남성용 알파인 스키 부츠 레이스 그레이 M295 101940G....",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:1F0E3CE0B6"
+        }
+      }
     },
     "Tecnica Mach Sport HV 70": {
       "in_stock": false,
@@ -488,38 +747,60 @@
       "markets": {}
     },
     "Tecnica Mach Sport HV 80": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach Sport HV 80 스키부츠",
+      "min_price": 357600,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830935147",
+          "title": "테크니카 스키부츠 MACH SPORT HV 80 RT",
+          "price": 357600,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830935147"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638389653",
+          "title": "테크니카 스키부츠 MACH SPORT HV 80 RT",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638389653"
+        }
+      }
     },
     "Tecnica Mach Sport HV 90": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach Sport HV 90 스키부츠",
-      "min_price": 0,
+      "min_price": 2177000,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8503629416",
-          "title": "테크니카 남성 C.A.S 쉘 마하 스포츠 Hv 대용량 90 중급고급 스키 화 - 스키 부츠",
-          "price": 0,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4625389180",
+          "title": "테크니카 마하 스포츠 HV 90 올 마운틴 퍼포먼스 남자 활강 스키 부츠",
+          "price": 2177000,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:21D3C1BBEE"
+          "code": "gmarket:4625389180"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8922082929",
+          "title": "Tecnica 테크니카 마흐 스포츠 HV 90 남성용 알파인 스키 부츠 레이스 그레이 M285 MY....",
+          "price": 0,
+          "available_sizes": [
+            "285"
+          ],
+          "sizes": [
+            "285"
+          ],
+          "code": "coupang:E7EC00E4DC"
         }
       }
     },
     "Tecnica Mach Sport HV 100": {
-      "in_stock": true,
-      "best_keyword": "Tecnica Mach Sport HV 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8922268228",
-          "title": "Tecnica 테크니카 마흐 스포츠 HV 100 남성용 알파인 스키 부츠 레이스 그레이 M295 M....",
-          "price": 0,
-          "sizes": [],
-          "code": "coupang:80AFF277AE"
-        }
-      }
+      "markets": {}
     },
     "Tecnica Mach1 LV W 85": {
       "in_stock": false,
@@ -528,16 +809,66 @@
       "markets": {}
     },
     "Tecnica Mach1 LV W 95": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 LV W 95 스키부츠",
+      "min_price": 534000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852311907",
+          "title": "(프로암스키)테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
+          "price": 534000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852311907"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825269",
+          "title": "(프로암스키)테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F659825269"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2598853807",
+          "title": "[ 테크니카 ] 테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
+          "price": 534000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:2E8640F484"
+        }
+      }
     },
     "Tecnica Mach1 LV W 105": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 LV W 105 스키부츠",
+      "min_price": 630000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852310032",
+          "title": "(프로암스키)테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
+          "price": 630000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852310032"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825178",
+          "title": "(프로암스키)테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F659825178"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2397248514",
+          "title": "[ 테크니카 ] 테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
+          "price": 630000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:0ABA5FE9E9"
+        }
+      }
     },
     "Tecnica Mach1 LV W 115": {
       "in_stock": false,
@@ -552,22 +883,52 @@
       "markets": {}
     },
     "Tecnica Mach1 MV W 95": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 MV W 95 스키부츠",
+      "min_price": 611000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852311704",
+          "title": "(프로암스키)테크니카 여성 2526 TECNICA MACH1 MV 95W TD GW",
+          "price": 611000,
+          "available_sizes": [
+            "260"
+          ],
+          "sizes": [
+            "260"
+          ],
+          "code": "gmarket:4852311704"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825382",
+          "title": "(프로암스키)테크니카 여성 2526 TECNICA MACH1 MV 95W TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F659825382"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880032840",
+          "title": "테크니카 여성 부츠 2324 TECNICA MACH1 MV 95W TD GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:4594F2D483"
+        }
+      }
     },
     "Tecnica Mach1 MV W 105": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach1 MV W 105 스키부츠",
-      "min_price": 0,
+      "min_price": 630000,
       "markets": {
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448481",
-          "title": "2425 테크니카 스키부츠 MACH1 MV 105W TD GW 여성 - 옥션",
-          "price": 0,
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2612919807",
+          "title": "[ 테크니카 ] 테크니카 여성 2425 TECNICA MACH1 MV 105W GW",
+          "price": 630000,
+          "available_sizes": [],
           "sizes": [],
-          "code": "auction:D5F82C01E2"
+          "code": "lotteon:ADD134D719"
         }
       }
     },
@@ -590,10 +951,23 @@
       "markets": {}
     },
     "Tecnica Mach1 HV W 95": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach1 HV W 95 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8922040759",
+          "title": "Tecnica 테크니카 MACH1 HV 95 W 여성용 알파인 스키 부츠 잉크 블루 폭 235 201609G1D34235....",
+          "price": 0,
+          "available_sizes": [
+            "235"
+          ],
+          "sizes": [
+            "235"
+          ],
+          "code": "coupang:60E00DFA5C"
+        }
+      }
     },
     "Tecnica Mach1 HV W 105": {
       "in_stock": false,
@@ -610,14 +984,23 @@
     "Tecnica Mach Sport MV W 75": {
       "in_stock": true,
       "best_keyword": "Tecnica Mach Sport MV W 75 스키부츠",
-      "min_price": 29448,
+      "min_price": 482400,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4831010199",
+          "title": "2425 테크니카 스키부츠 MACH SPORT MV 75 W GW 여성",
+          "price": 482400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4831010199"
+        },
         "auction": {
           "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448427",
-          "title": "2425 테크니카 스키부츠 MACH SPORT MV 75 W GW 여성 - 옥션",
-          "price": 29448,
+          "title": "2425 테크니카 스키부츠 MACH SPORT MV 75 W GW 여성",
+          "price": 0,
+          "available_sizes": [],
           "sizes": [],
-          "code": "auction:9AD4075ABD"
+          "code": "auction:F638448427"
         }
       }
     },
@@ -652,10 +1035,27 @@
       "markets": {}
     },
     "Tecnica Mach Sport HV W 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Tecnica Mach Sport HV W 90 스키부츠",
+      "min_price": 358800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4831010170",
+          "title": "테크니카 여성 스키부츠 MACH SPORT HV RT W GW",
+          "price": 358800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4831010170"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448393",
+          "title": "테크니카 여성 스키부츠 MACH SPORT HV RT W GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638448393"
+        }
+      }
     },
     "Lange Shadow LV 100": {
       "in_stock": false,
@@ -676,10 +1076,19 @@
       "markets": {}
     },
     "Lange Shadow LV 130": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Lange Shadow LV 130 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761982554",
+          "title": "Lange Shadow 130 LV 스키 부츠 - 남성용 2024/2025",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:E761982554"
+        }
+      }
     },
     "Lange Shadow MV 90": {
       "in_stock": false,
@@ -694,10 +1103,41 @@
       "markets": {}
     },
     "Lange Shadow MV 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange Shadow MV 110 스키부츠",
+      "min_price": 856800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948748",
+          "title": "2526 랑게 스키부츠 RS 110 MV 라스트 100",
+          "price": 856800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830948748"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396627",
+          "title": "2526 랑게 스키부츠 RS 110 MV 라스트 100",
+          "price": 856800,
+          "available_sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "270",
+            "275"
+          ],
+          "sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "270",
+            "275"
+          ],
+          "code": "auction:F638396627"
+        }
+      }
     },
     "Lange Shadow MV 120": {
       "in_stock": false,
@@ -760,10 +1200,41 @@
       "markets": {}
     },
     "Lange RS MV 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange RS MV 110 스키부츠",
+      "min_price": 856800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948748",
+          "title": "2526 랑게 스키부츠 RS 110 MV 라스트 100",
+          "price": 856800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830948748"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396627",
+          "title": "2526 랑게 스키부츠 RS 110 MV 라스트 100",
+          "price": 856800,
+          "available_sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "270",
+            "275"
+          ],
+          "sizes": [
+            "240",
+            "245",
+            "250",
+            "255",
+            "270",
+            "275"
+          ],
+          "code": "auction:F638396627"
+        }
+      }
     },
     "Lange RS MV 120": {
       "in_stock": false,
@@ -772,10 +1243,33 @@
       "markets": {}
     },
     "Lange RS MV 130": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange RS MV 130 스키부츠",
+      "min_price": 799000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948770",
+          "title": "랑게 스키부츠 RACE RS 130 MV",
+          "price": 799000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830948770"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396632",
+          "title": "랑게 스키부츠 RACE RS 130 MV",
+          "price": 799000,
+          "available_sizes": [
+            "270",
+            "275"
+          ],
+          "sizes": [
+            "270",
+            "275"
+          ],
+          "code": "auction:F638396632"
+        }
+      }
     },
     "Lange Shadow LV W 85": {
       "in_stock": false,
@@ -804,6 +1298,7 @@
           "url": "https://www.coupang.com/vp/products/8299309507",
           "title": "[관부가세포함] Lange Shadow 115 W LV 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:5E2044F144"
         }
@@ -858,16 +1353,90 @@
       "markets": {}
     },
     "Lange RS SC LV W 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange RS SC LV W 90 스키부츠",
+      "min_price": 598800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830971560",
+          "title": "랑게 스키부츠 RACE RS 90 SC",
+          "price": 598800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830971560"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409518",
+          "title": "2526 랑게 스키부츠 RACE RS 90 SC",
+          "price": 646800,
+          "available_sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255"
+          ],
+          "sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255"
+          ],
+          "code": "auction:F638409518"
+        }
+      }
     },
     "Lange RS SC LV W 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange RS SC LV W 100 스키부츠",
+      "min_price": 697200,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830948691",
+          "title": "2526 랑게 스키부츠 RACE RS 100 SC WIDE",
+          "price": 697200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830948691"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396604",
+          "title": "2526 랑게 스키부츠 RACE RS 100 SC WIDE",
+          "price": 697200,
+          "available_sizes": [
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255",
+            "260",
+            "265",
+            "270",
+            "275"
+          ],
+          "sizes": [
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255",
+            "260",
+            "265",
+            "270",
+            "275"
+          ],
+          "code": "auction:F638396604"
+        }
+      }
     },
     "Lange RS SC LV W 110": {
       "in_stock": false,
@@ -888,16 +1457,60 @@
       "markets": {}
     },
     "Lange Concept HV W 75": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Lange Concept HV W 75 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409522",
+          "title": "2526 랑게 여성 스키부츠 CONCEPT 7.5 W GW (발볼 103mm)",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638409522"
+        }
+      }
     },
     "Lange Concept HV W 85": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Lange Concept HV W 85 스키부츠",
+      "min_price": 672000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830971518",
+          "title": "2526 랑게 여성 스키부츠 CONCEPT 8.5 W GW (발볼 103mm)",
+          "price": 672000,
+          "available_sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255"
+          ],
+          "sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "250",
+            "255"
+          ],
+          "code": "gmarket:4830971518"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409525",
+          "title": "2526 랑게 여성 스키부츠 CONCEPT 8.5 W GW (발볼 103mm)",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638409525"
+        }
+      }
     },
     "Lange Concept HV W 95": {
       "in_stock": false,
@@ -912,44 +1525,23 @@
       "markets": {}
     },
     "Nordica Promachine 110": {
-      "in_stock": true,
-      "best_keyword": "Nordica Promachine 110 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8921988702",
-          "title": "Nordica 노르디카 스피드머신 3 110 남성용 스키 부츠 블랙/그레이/레드 M305 MY25 050G....",
-          "price": 0,
-          "sizes": [],
-          "code": "coupang:F0D012AEA8"
-        }
-      }
+      "markets": {}
     },
     "Nordica Promachine 120": {
       "in_stock": true,
       "best_keyword": "Nordica Promachine 120 스키부츠",
-      "min_price": 512520,
+      "min_price": 0,
       "markets": {
         "coupang": {
           "url": "https://www.coupang.com/vp/products/8186652163",
           "title": "[관부가세포함] Nordica Promachine 120 스키 부츠 - 남성용 2023/2024 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:6ECBAA126A"
-        },
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000527256555",
-          "title": "[ 노르디카 ] 2023 스피드머신 3 120 (GW) 상급 스키부츠 (S9281030)",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:1BBD4B796D"
-        },
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2687582304",
-          "title": "[ 노르디카 ] 2023 스피드머신 3 120 (GW) 상급 스키부츠",
-          "price": 512520,
-          "sizes": [],
-          "code": "lotteon:E8079A91FC"
         }
       }
     },
@@ -968,40 +1560,120 @@
     "Nordica Speedmachine 3 100": {
       "in_stock": true,
       "best_keyword": "Nordica Speedmachine 3 100 스키부츠",
-      "min_price": 0,
+      "min_price": 739200,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8922246710",
-          "title": "Nordica 노르디카 스피드머신 3 100 남성용 스키 부츠 앤트러사이트/블랙/화이트 M2....",
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830901601",
+          "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 100 (GW)",
+          "price": 739200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830901601"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370104",
+          "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 100 (GW)",
           "price": 0,
-          "sizes": [
-            "275"
-          ],
-          "code": "coupang:B6898AFA3F"
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370104"
         }
       }
     },
     "Nordica Speedmachine 3 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Nordica Speedmachine 3 110 스키부츠",
+      "min_price": 840000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830901624",
+          "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 110 (GW)",
+          "price": 840000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830901624"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370108",
+          "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 110 (GW)",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370108"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8503377305",
+          "title": "스키부츠 노르디카 남성 내구성 보온 방수 올 마운틴 스피드 머신 3 110 스키 부....",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:AF3E5F0DB6"
+        }
+      }
     },
     "Nordica Speedmachine 3 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Nordica Speedmachine 3 120 스키부츠",
+      "min_price": 585070,
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E931555321",
+          "title": "노르디카 2023 스피드머신 3 120 (GW) 상급스키부츠 /240",
+          "price": 0,
+          "available_sizes": [
+            "240"
+          ],
+          "sizes": [
+            "240"
+          ],
+          "code": "auction:E931555321"
+        },
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4171493433",
+          "title": "노르디카 2023 스피드머신 3 120 (GW) 상급스키부츠",
+          "price": 585070,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4171493433"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000527256555",
+          "title": "[ 노르디카 ] 2023 스피드머신 3 120 (GW) 상급 스키부츠 (S9281030)",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:1BBD4B796D"
+        }
+      }
     },
     "Nordica Sportmachine 3 80": {
       "in_stock": true,
       "best_keyword": "Nordica Sportmachine 3 80 스키부츠",
-      "min_price": 0,
+      "min_price": 356400,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902323",
+          "title": "노르디카 스키부츠 SPORTMACHINE 3 80",
+          "price": 356400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830902323"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370048",
+          "title": "2526 노르디카 SPORTMACHINE 3 80 스키부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370048"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/8923257213",
           "title": "Nordica 노르디카 스포츠머신 3 80 남성용 스키 부츠 앤트러사이트/블랙/화이트 M25....",
           "price": 0,
+          "available_sizes": [
+            "255"
+          ],
           "sizes": [
             "255"
           ],
@@ -1010,10 +1682,27 @@
       }
     },
     "Nordica Sportmachine 3 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Nordica Sportmachine 3 90 스키부츠",
+      "min_price": 394800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902298",
+          "title": "노르디카 스키부츠 SPORTMACHINE 3 90 ST",
+          "price": 394800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830902298"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370053",
+          "title": "2526 노르디카 SPORTMACHINE 3 90 스키부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370053"
+        }
+      }
     },
     "Nordica Sportmachine 3 100": {
       "in_stock": true,
@@ -1024,28 +1713,81 @@
           "url": "https://www.coupang.com/vp/products/8475388919",
           "title": "노르디카 SPORTMACHINE 3 100 GW 그립워크전용 스키 부츠 (flex 100 last 102), 265mm, 1개 - ....",
           "price": 0,
+          "available_sizes": [
+            "265"
+          ],
           "sizes": [
             "265"
           ],
           "code": "coupang:4718B0D110"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370062",
+          "title": "2526 노르디카 스키부츠 SPORTMACHINE 3 100 GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370062"
         }
       }
     },
     "Nordica Sportmachine 3 110": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Nordica Sportmachine 3 110 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D822702910",
+          "title": "노르디카 23 스포츠머신 3 플렉스 110 중상급자용 /255",
+          "price": 0,
+          "available_sizes": [
+            "255"
+          ],
+          "sizes": [
+            "255"
+          ],
+          "code": "auction:D822702910"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000836678081",
+          "title": "노르디카 23 스포츠머신 3 플렉스 110 중상급자용",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:E10F696824"
+        }
+      }
     },
     "Nordica Dobermann GP 110": {
       "in_stock": true,
       "best_keyword": "Nordica Dobermann GP 110 스키부츠",
-      "min_price": 0,
+      "min_price": 486000,
       "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500320",
+          "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /250",
+          "price": 0,
+          "available_sizes": [
+            "250"
+          ],
+          "sizes": [
+            "250"
+          ],
+          "code": "auction:E867500320"
+        },
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902429",
+          "title": "노르디카 스키부츠 도베르만 GP 110",
+          "price": 486000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830902429"
+        },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000527256541",
           "title": "[ 노르디카 ] 2023 DOBERMANN GP 110 중상급 스키부츠 (S9281020)",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:D99599C713"
         }
@@ -1066,16 +1808,26 @@
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000527256523",
           "title": "[ 노르디카 ] 2023 DOBERMANN GP 130 상급자 스키부츠 (S9281018)",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:5F959DBB03"
         }
       }
     },
     "Nordica Dobermann GP 140": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Nordica Dobermann GP 140 스키부츠",
+      "min_price": 795000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902544",
+          "title": "노르디카 스키부츠 NORDICA DOBERMANN GP 140 (120-140 플렉스)",
+          "price": 795000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830902544"
+        }
+      }
     },
     "Nordica HF 80": {
       "in_stock": false,
@@ -1090,58 +1842,102 @@
       "markets": {}
     },
     "Nordica HF 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
-    },
-    "Nordica HF 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
-    },
-    "Nordica Promachine W 85": {
       "in_stock": true,
-      "best_keyword": "Nordica Promachine W 85 스키부츠",
+      "best_keyword": "Nordica HF 100 스키부츠",
       "min_price": 0,
       "markets": {
         "coupang": {
-          "url": "https://www.coupang.com/vp/products/8922276162",
-          "title": "Nordica 노르디카 프로머신 85W 여성용 스키 부츠 블랙/화이트/그린 W265 MY24 050F5403Q....",
+          "url": "https://www.coupang.com/vp/products/8168197791",
+          "title": "노르디카 남성용 HF 100 내구성 따뜻한 단열 방수 이지엔트리 올 마운틴 투어링 ....",
           "price": 0,
-          "sizes": [
-            "265"
-          ],
-          "code": "coupang:3DAA52EB4A"
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:9EE0E5C36D"
         }
       }
+    },
+    "Nordica HF 110": {
+      "in_stock": true,
+      "best_keyword": "Nordica HF 110 스키부츠",
+      "min_price": 838800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830902071",
+          "title": "2425 노르디카 스키부츠 HF 110",
+          "price": 838800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830902071"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370193",
+          "title": "2526 노르디카 스키부츠 HF 110 GW",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638370193"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/7889204799",
+          "title": "노르디카 남성용 HF 110 내구성 따뜻한 단열 방수 내진입이 쉬운 올마운틴 스텝 ....",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:BE7ADC6787"
+        }
+      }
+    },
+    "Nordica Promachine W 85": {
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Promachine W 95": {
       "in_stock": true,
       "best_keyword": "Nordica Promachine W 95 스키부츠",
-      "min_price": 0,
+      "min_price": 576000,
       "markets": {
         "coupang": {
           "url": "https://www.coupang.com/vp/products/8921998011",
           "title": "Nordica 노르디카 프로머신 95W 여성용 스키 부츠 블랙/앤트러사이트/블루 W235 MY24 ....",
           "price": 0,
+          "available_sizes": [
+            "235"
+          ],
           "sizes": [
             "235"
           ],
           "code": "coupang:4F8FB4601C"
+        },
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852311689",
+          "title": "(프로암스키)노르디카 여성 부츠 2324 프로머쉰 95W PRO MACHINE 95W GW",
+          "price": 576000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852311689"
         }
       }
     },
     "Nordica Promachine W 105": {
       "in_stock": true,
       "best_keyword": "Nordica Promachine W 105 스키부츠",
-      "min_price": 0,
+      "min_price": 702000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852309634",
+          "title": "(프로암스키)노르디카 여성 부츠 2526 프로머쉰 105W PRO MACHINE 105W GW",
+          "price": 702000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852309634"
+        },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029508",
           "title": "노르디카 여성 부츠 2526 프로머쉰 105W PRO MACHINE 105W [GW]",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:1BA8108AA8"
         }
@@ -1162,23 +1958,35 @@
     "Nordica Speedmachine 3 W 85": {
       "in_stock": true,
       "best_keyword": "Nordica Speedmachine 3 W 85 스키부츠",
-      "min_price": 0,
+      "min_price": 350000,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8922286860",
-          "title": "Nordica 노르디카 스피드머신 3 85W 여성용 스키 부츠 화이트/블랙/앤트러사이트 ....",
-          "price": 0,
-          "sizes": [
-            "265"
-          ],
-          "code": "coupang:BA86ED4852"
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852309378",
+          "title": "(프로암스키)노르디카 여성 부츠 2223 스피드머쉰 85W SPEEDMACHINE 3 85W GW",
+          "price": 350000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852309378"
         },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029138",
           "title": "노르디카 여성 부츠 2223 스피드머쉰 85W SPEEDMACHINE 3 85W [GW]",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:33B73DBB81"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8922286860",
+          "title": "Nordica 노르디카 스피드머신 3 85W 여성용 스키 부츠 화이트/블랙/앤트러사이트 ....",
+          "price": 0,
+          "available_sizes": [
+            "265"
+          ],
+          "sizes": [
+            "265"
+          ],
+          "code": "coupang:BA86ED4852"
         }
       }
     },
@@ -1201,18 +2009,10 @@
       "markets": {}
     },
     "Nordica Sportmachine 3 W 75": {
-      "in_stock": true,
-      "best_keyword": "Nordica Sportmachine 3 W 75 스키부츠",
-      "min_price": 336000,
-      "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2551035479",
-          "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-          "price": 336000,
-          "sizes": [],
-          "code": "lotteon:5BA287EBA4"
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Nordica Sportmachine 3 W 85": {
       "in_stock": false,
@@ -1233,18 +2033,10 @@
       "markets": {}
     },
     "Nordica HF W 75": {
-      "in_stock": true,
-      "best_keyword": "Nordica HF W 75 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8475375480",
-          "title": "노르디카 THE CRUISE S W 여성용 스키 부츠 - 스키 부츠",
-          "price": 0,
-          "sizes": [],
-          "code": "coupang:AF590729C7"
-        }
-      }
+      "markets": {}
     },
     "Nordica HF W 85": {
       "in_stock": false,
@@ -1333,14 +2125,39 @@
     "Head Edge LYT HV 80": {
       "in_stock": true,
       "best_keyword": "Head Edge LYT HV 80 스키부츠",
-      "min_price": 0,
+      "min_price": 263200,
       "markets": {
         "coupang": {
-          "url": "https://www.coupang.com/vp/products/7834137051",
-          "title": "헤드 HEAD 남성 스키부츠 엣지 LYT 80 HV 2024모델 - 스키 부츠",
+          "url": "https://www.coupang.com/vp/products/8473943706",
+          "title": "헤드 HEAD 남성 BK YW LYT 스키부츠 엣지 80 275 1개 HV 2024모델 - 스키 부츠",
           "price": 0,
+          "available_sizes": [
+            "275"
+          ],
+          "sizes": [
+            "275"
+          ],
+          "code": "coupang:BFBB905B4F"
+        },
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4914622104",
+          "title": "헤드 26/27 스키부츠에지 80 HV 초중급 와이드핏 남녀공용 605368",
+          "price": 263200,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:FF9B28E732"
+          "code": "gmarket:4914622104"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F752349835",
+          "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 255",
+          "price": 0,
+          "available_sizes": [
+            "255"
+          ],
+          "sizes": [
+            "255"
+          ],
+          "code": "auction:F752349835"
         }
       }
     },
@@ -1356,58 +2173,136 @@
       "min_price": 0,
       "markets": {
         "coupang": {
-          "url": "https://www.coupang.com/vp/products/8428455323",
-          "title": "헤드 HEAD 어른용 Edge LYT 100 스키 부츠 맨즈 스키 화 - 스키 부츠",
+          "url": "https://www.coupang.com/vp/products/8854329486",
+          "title": "헤드 HEAD 스키 부츠 남녀공용 2025모델 EDGE 100 HV - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:84465BF145"
+          "code": "coupang:18DD2F75EA"
         }
       }
     },
     "Head Edge LYT HV 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Head Edge LYT HV 110 스키부츠",
+      "min_price": 3601100,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4892155449",
+          "title": "헤드 남성 전천후 스노보드 신발 EDGE LYT110",
+          "price": 3601100,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4892155449"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F700524505",
+          "title": "헤드 남성 전천후 스노보드 신발 EDGE LYT110",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F700524505"
+        }
+      }
     },
     "Head Raptor WCR 110": {
       "in_stock": true,
       "best_keyword": "Head Raptor WCR 110 스키부츠",
-      "min_price": 11200,
+      "min_price": 555750,
       "markets": {
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880385112",
-          "title": "헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
-          "price": 0,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830970013",
+          "title": "2425 헤드 스키부츠 RAPTOR WCR 110 SC",
+          "price": 684000,
+          "available_sizes": [],
           "sizes": [],
-          "code": "emart:0204852765"
+          "code": "gmarket:4830970013"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408920",
+          "title": "2425 헤드 스키부츠 RAPTOR WCR 110 SC",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638408920"
         },
         "lotteon": {
           "url": "https://www.lotteon.com/p/product/LO2550703115",
           "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
-          "price": 11200,
+          "price": 555750,
+          "available_sizes": [],
           "sizes": [],
           "code": "lotteon:3742478D02"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880385112",
+          "title": "헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:0204852765"
         }
       }
     },
     "Head Raptor WCR 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Head Raptor WCR 120 스키부츠",
+      "min_price": 706320,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830943457",
+          "title": "헤드 랩터 스키부츠 WCR 120",
+          "price": 706320,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830943457"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638393455",
+          "title": "헤드 랩터 스키부츠 WCR 120",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638393455"
+        }
+      }
     },
     "Head Raptor WCR 130": {
       "in_stock": true,
       "best_keyword": "Head Raptor WCR 130 스키부츠",
-      "min_price": 0,
+      "min_price": 833300,
       "markets": {
-        "emart": {
-          "url": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000880385164",
-          "title": "헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 130S",
-          "price": 0,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852823201",
+          "title": "(프로암스키)헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+          "price": 833300,
+          "available_sizes": [],
           "sizes": [],
-          "code": "emart:F8DB2CC5F5"
+          "code": "gmarket:4852823201"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660322565",
+          "title": "(프로암스키)헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F660322565"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2598853904",
+          "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+          "price": 897400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:55A37DDBFE"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384663",
+          "title": "헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:57D7B49EE0"
         }
       }
     },
@@ -1450,12 +2345,33 @@
     "Head Formula LV W 95": {
       "in_stock": true,
       "best_keyword": "Head Formula LV W 95 스키부츠",
-      "min_price": 0,
+      "min_price": 627900,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4852820209",
+          "title": "(프로암스키)헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
+          "price": 627900,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4852820209"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660321947",
+          "title": "(프로암스키)헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
+          "price": 627900,
+          "available_sizes": [
+            "235"
+          ],
+          "sizes": [
+            "235"
+          ],
+          "code": "auction:F660321947"
+        },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384818",
           "title": "헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:090CA53C2E"
         }
@@ -1500,13 +2416,34 @@
     "Head Edge LYT HV W 65": {
       "in_stock": true,
       "best_keyword": "Head Edge LYT HV W 65 스키부츠",
-      "min_price": 0,
+      "min_price": 366000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830970067",
+          "title": "헤드 스키부츠 EDGE LYT 65 W HV 여성",
+          "price": 366000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830970067"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408945",
+          "title": "헤드 스키부츠 EDGE LYT 65 W HV 여성",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638408945"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/9172212405",
           "title": "헤드 엣지 LYT 그레이) 여성 알파인 스키 65W 부츠 (25.5 - 보드 바인딩",
           "price": 0,
-          "sizes": [],
+          "available_sizes": [
+            "255"
+          ],
+          "sizes": [
+            "255"
+          ],
           "code": "coupang:4818EFFCEA"
         }
       }
@@ -1518,18 +2455,10 @@
       "markets": {}
     },
     "Head Edge LYT HV W 85": {
-      "in_stock": true,
-      "best_keyword": "Head Edge LYT HV W 85 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880385096",
-          "title": "헤드 여성 올마운틴 부츠 엣지 2425 HEAD EDGE 85 W HV",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:1AE28CF58F"
-        }
-      }
+      "markets": {}
     },
     "Head Edge LYT HV W 95": {
       "in_stock": false,
@@ -1616,10 +2545,27 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Rossignol Hi-Speed Pro MV 100 스키부츠",
+      "min_price": 468000,
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
+          "title": "(프로암스키)로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F660204609"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2765679628",
+          "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
+          "price": 468000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:3D67EA3E62"
+        }
+      }
     },
     "Rossignol Hi-Speed Pro MV 110": {
       "in_stock": false,
@@ -1628,10 +2574,27 @@
       "markets": {}
     },
     "Rossignol Hi-Speed Pro MV 120": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Rossignol Hi-Speed Pro MV 120 스키부츠",
+      "min_price": 872500,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4913615334",
+          "title": "로시뇰 스키부츠 26/27 비전 4B 120 프로 MV GW RBP7030 그립워크 블루",
+          "price": 872500,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4913615334"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F722207585",
+          "title": "로시뇰 스키부츠 26/27 비전 4B 120 프로 MV GW RBP7030 그립워크 블루",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F722207585"
+        }
+      }
     },
     "Rossignol Hi-Speed Elite HV 90": {
       "in_stock": false,
@@ -1672,10 +2635,21 @@
           "url": "https://www.coupang.com/vp/products/8921821785",
           "title": "Rossignol 로시뇰 비전 4B 프로 100 MV GW 남성용 스키 부츠 M265 MY25 RBN7050265 - 스키 부....",
           "price": 0,
+          "available_sizes": [
+            "265"
+          ],
           "sizes": [
             "265"
           ],
           "code": "coupang:8B72692D46"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762196613",
+          "title": "Rossignol Vizion 4B 100 HV GW 스키 부츠 - 남성용 2024/2025",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:E762196613"
         }
       }
     },
@@ -1686,10 +2660,19 @@
       "markets": {}
     },
     "Rossignol Vizion 4B 120": {
-      "in_stock": false,
-      "best_keyword": "",
+      "in_stock": true,
+      "best_keyword": "Rossignol Vizion 4B 120 스키부츠",
       "min_price": 0,
-      "markets": {}
+      "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762196357",
+          "title": "Rossignol Vizion 4B 120 HV GW 스키 부츠 - 남성용 2024/2025",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:E762196357"
+        }
+      }
     },
     "Rossignol Speed HV 70": {
       "in_stock": false,
@@ -1698,10 +2681,39 @@
       "markets": {}
     },
     "Rossignol Speed HV 80": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Rossignol Speed HV 80 스키부츠",
+      "min_price": 324700,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4913595007",
+          "title": "로시뇰 스키부츠 스피드 80 HV+ RBO8050 발볼넓은 초중급 남녀공용 블랙",
+          "price": 324700,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4913595007"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638374632",
+          "title": "로시놀 스키부츠 SPEED 80 HV +",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638374632"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8923041973",
+          "title": "Rossignol 로시뇰 하이스피드 80 HV 남성용 스키 부츠 블랙/실버 M265 MY24 RBL2150 265 - ....",
+          "price": 0,
+          "available_sizes": [
+            "265"
+          ],
+          "sizes": [
+            "265"
+          ],
+          "code": "coupang:416D5DD906"
+        }
+      }
     },
     "Rossignol Speed HV 90": {
       "in_stock": false,
@@ -1710,10 +2722,35 @@
       "markets": {}
     },
     "Rossignol Speed HV 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Rossignol Speed HV 100 스키부츠",
+      "min_price": 2430200,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4625389719",
+          "title": "로시뇰 스피드 100 HV+ - 남녀용 다운힐 스키 부츠 블랙",
+          "price": 2430200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4625389719"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638374680",
+          "title": "로시놀 스키부츠 SPEED 100 HV +",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638374680"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8922638743",
+          "title": "Rossignol 로시뇰 하이스피드 100 HV 남성용 온트레일 스키 부츠 M295 RBL2130 295 - 스키 ....",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:58DFDCA709"
+        }
+      }
     },
     "Rossignol Hi-Speed Pro LV W 80": {
       "in_stock": false,
@@ -1772,14 +2809,31 @@
     "Rossignol Pure Pro HV W 80": {
       "in_stock": true,
       "best_keyword": "Rossignol Pure Pro HV W 80 스키부츠",
-      "min_price": 181830,
+      "min_price": 396000,
       "markets": {
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F676346709",
+          "title": "(프로암스키)로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F676346709"
+        },
         "lotteon": {
           "url": "https://www.lotteon.com/p/product/LO2217201475",
           "title": "[ 로시뇰 ]로시놀 여성 부츠 2223 ROSSIGNOL PURE PRO 80",
-          "price": 181830,
+          "price": 396000,
+          "available_sizes": [],
           "sizes": [],
           "code": "lotteon:E7F07EC974"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880383988",
+          "title": "로시놀 여성 부츠 2223 ROSSIGNOL PURE PRO 80",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:07149C1C15"
         }
       }
     },
@@ -1790,18 +2844,10 @@
       "markets": {}
     },
     "Rossignol Pure Pro HV W 100": {
-      "in_stock": true,
-      "best_keyword": "Rossignol Pure Pro HV W 100 스키부츠",
-      "min_price": 181830,
-      "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2765704917",
-          "title": "[ 로시뇰 ]로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 100 GW",
-          "price": 181830,
-          "sizes": [],
-          "code": "lotteon:1C02C76D8F"
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Rossignol Vizion 4B W 75": {
       "in_stock": false,
@@ -1830,28 +2876,31 @@
     "Rossignol Pure Comfort W 60": {
       "in_stock": true,
       "best_keyword": "Rossignol Pure Comfort W 60 스키부츠",
-      "min_price": 524800,
+      "min_price": 0,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/8428659248",
-          "title": "스키 부츠 로시뇰 여성용 퓨어 컴포트 60 내구성 경량 올마운틴 피스트 스노우 -....",
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E763780094",
+          "title": "로시뇰 여성용 인레인 스키부츠 PURE COMFORT 60",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:606342DA25"
+          "code": "auction:E763780094"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8427789487",
+          "title": "로시뇰 ROSSIGNOL 스키부츠 PURE COMFORT 60 - 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:2EE150A9FD"
         },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000761075883",
           "title": "로시뇰 ROSSIGNOL 스키 부츠 여성용 2026 퓨어 컴포트 60 RBN8230",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:02AA6CD353"
-        },
-        "auction": {
-          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E763780094",
-          "title": "로시뇰 여성용 인레인 스키부츠 PURE COMFORT 60 - 옥션",
-          "price": 524800,
-          "sizes": [],
-          "code": "auction:45C12761BB"
         }
       }
     },
@@ -1874,10 +2923,35 @@
       "markets": {}
     },
     "Dalbello DRS 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello DRS 110 스키부츠",
+      "min_price": 560700,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830904849",
+          "title": "달벨로 스키부츠 DRS 110",
+          "price": 619200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830904849"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372747",
+          "title": "2526 달벨로 스키부츠 DRS 110",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638372747"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2562036531",
+          "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 110",
+          "price": 560700,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:7F7F51675D"
+        }
+      }
     },
     "Dalbello DRS 120": {
       "in_stock": false,
@@ -1886,10 +2960,35 @@
       "markets": {}
     },
     "Dalbello DRS 130": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello DRS 130 스키부츠",
+      "min_price": 680400,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830904803",
+          "title": "2526 달벨로 스키부츠 DRS 130",
+          "price": 907200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830904803"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372757",
+          "title": "2526 달벨로 스키부츠 DRS 130",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638372757"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2562036569",
+          "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
+          "price": 680400,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:4D4594CA6A"
+        }
+      }
     },
     "Dalbello DRS 140": {
       "in_stock": false,
@@ -1900,29 +2999,96 @@
     "Dalbello Veloce 90": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce 90 스키부츠",
-      "min_price": 0,
+      "min_price": 377000,
       "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4183028647",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
+          "price": 700000,
+          "available_sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "code": "gmarket:4183028647"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692619",
+          "title": "DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
+          "price": 700000,
+          "available_sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "code": "auction:D798692619"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2551033673",
+          "title": "달벨로 올마운틴 부츠 2425 DALBELLO VELOCE 90/100 GW",
+          "price": 377000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:BCBCDF468A"
+        },
         "coupang": {
           "url": "https://www.coupang.com/vp/products/7774000953",
           "title": "DALBELLO 달벨로 VELOCE 90 GW 스키 부츠 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:B19287349F"
-        },
-        "emart": {
-          "url": "https://emart.ssg.com/item/itemDtl.ssg?itemId=1000572797267",
-          "title": "DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:5CEB327C56"
         }
       }
     },
     "Dalbello Veloce 100": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Veloce 100 스키부츠",
+      "min_price": 377000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4269004568",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 100 GW MS 스키 부츠",
+          "price": 820000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4269004568"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692686",
+          "title": "DALBELLO 달벨로 VELOCE 100 GW MS 스키 부츠",
+          "price": 820000,
+          "available_sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "sizes": [
+            "255",
+            "265",
+            "275"
+          ],
+          "code": "auction:D798692686"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2551033673",
+          "title": "달벨로 올마운틴 부츠 2425 DALBELLO VELOCE 90/100 GW",
+          "price": 377000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:BCBCDF468A"
+        }
+      }
     },
     "Dalbello Veloce 110": {
       "in_stock": false,
@@ -1939,21 +3105,39 @@
     "Dalbello Veloce Max 75": {
       "in_stock": true,
       "best_keyword": "Dalbello Veloce Max 75 스키부츠",
-      "min_price": 0,
+      "min_price": 410000,
       "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/7773993509",
-          "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠 - 스키 부츠",
-          "price": 0,
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4183024392",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠",
+          "price": 410000,
+          "available_sizes": [],
           "sizes": [],
-          "code": "coupang:DDA1CBE884"
+          "code": "gmarket:4183024392"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692498",
+          "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:D798692498"
         },
         "emart": {
           "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797243",
           "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "emart:5AD49CA607"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/7773993509",
+          "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠 - 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:DDA1CBE884"
         }
       }
     },
@@ -1976,10 +3160,35 @@
       "markets": {}
     },
     "Dalbello Panterra 90": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Panterra 90 스키부츠",
+      "min_price": 590800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4936406987",
+          "title": "달벨로 스키부츠 카브리오 MV 90 IF 플렉스 90 D2406005",
+          "price": 590800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4936406987"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F744480098",
+          "title": "달벨로 스키부츠 카브리오 MV 90 IF 플렉스 90 D2406005",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F744480098"
+        },
+        "lotteon": {
+          "url": "https://www.lotteon.com/p/product/LO2838912135",
+          "title": "달벨로 스키부츠 카브리오 MV 90 라스트101 IF 25-26 D2406005",
+          "price": 609500,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "lotteon:72B3D3E121"
+        }
+      }
     },
     "Dalbello Panterra 100": {
       "in_stock": false,
@@ -2018,18 +3227,10 @@
       "markets": {}
     },
     "Dalbello Cabrio LV 130": {
-      "in_stock": true,
-      "best_keyword": "Dalbello Cabrio LV 130 스키부츠",
-      "min_price": 756000,
-      "markets": {
-        "lotteon": {
-          "url": "https://www.lotteon.com/p/product/LO2562036569",
-          "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-          "price": 756000,
-          "sizes": [],
-          "code": "lotteon:4D4594CA6A"
-        }
-      }
+      "in_stock": false,
+      "best_keyword": "",
+      "min_price": 0,
+      "markets": {}
     },
     "Dalbello DRS W 85": {
       "in_stock": false,
@@ -2056,16 +3257,92 @@
       "markets": {}
     },
     "Dalbello Veloce W 75": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Veloce W 75 스키부츠",
+      "min_price": 700000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4183029133",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 75 W GW POLAR 스키 부츠",
+          "price": 700000,
+          "available_sizes": [
+            "225",
+            "235",
+            "245",
+            "255"
+          ],
+          "sizes": [
+            "225",
+            "235",
+            "245",
+            "255"
+          ],
+          "code": "gmarket:4183029133"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692558",
+          "title": "DALBELLO 달벨로 VELOCE 75 W GW POLAR 스키 부츠",
+          "price": 700000,
+          "available_sizes": [
+            "225",
+            "235",
+            "245",
+            "255"
+          ],
+          "sizes": [
+            "225",
+            "235",
+            "245",
+            "255"
+          ],
+          "code": "auction:D798692558"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797257",
+          "title": "DALBELLO 달벨로 VELOCE 75 W GW POLAR 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:8D6BFEF43F"
+        }
+      }
     },
     "Dalbello Veloce W 85": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Veloce W 85 스키부츠",
+      "min_price": 820000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4269004581",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
+          "price": 820000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4269004581"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798673072",
+          "title": "DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
+          "price": 820000,
+          "available_sizes": [
+            "235",
+            "245"
+          ],
+          "sizes": [
+            "235",
+            "245"
+          ],
+          "code": "auction:D798673072"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797263",
+          "title": "DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:06142E6084"
+        }
+      }
     },
     "Dalbello Veloce W 95": {
       "in_stock": false,
@@ -2080,10 +3357,35 @@
       "markets": {}
     },
     "Dalbello Veloce Max W 65": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Veloce Max W 65 스키부츠",
+      "min_price": 310800,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830967233",
+          "title": "2526 달벨로 여성 스키부츠 VELOCE MAX 65 W",
+          "price": 310800,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830967233"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406264",
+          "title": "2526 달벨로 여성 스키부츠 VELOCE MAX 65 W",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:F638406264"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/8709869786",
+          "title": "DALBELLO VELOCE MAX 65 W BLACK/BLACK ( 달벨로 올마운틴 스키부츠 ) 이월 스키부츠 - 스키 ....",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:0C3E0B1C93"
+        }
+      }
     },
     "Dalbello Veloce Max W 75": {
       "in_stock": false,
@@ -2134,16 +3436,74 @@
       "markets": {}
     },
     "Dalbello Aspire W 70": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Aspire W 70 스키부츠",
+      "min_price": 480000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=3391873828",
+          "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
+          "price": 480000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:3391873828"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692363",
+          "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:D798692363"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797234",
+          "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:4374497D4C"
+        }
+      }
     },
     "Dalbello Aspire W 80": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Dalbello Aspire W 80 스키부츠",
+      "min_price": 580000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4183029198",
+          "title": "(현대Hmall)DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
+          "price": 580000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4183029198"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798672953",
+          "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:D798672953"
+        },
+        "emart": {
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797237",
+          "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "emart:845D754E0D"
+        },
+        "coupang": {
+          "url": "https://www.coupang.com/vp/products/7773992614",
+          "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠 - 스키 부츠",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "coupang:5108EC6DC6"
+        }
+      }
     },
     "Dalbello Aspire W 90": {
       "in_stock": false,
@@ -2248,10 +3608,27 @@
       "markets": {}
     },
     "K2 Method 70": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "K2 Method 70 스키부츠",
+      "min_price": 550000,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4375168448",
+          "title": "2025시즌 여성 케이투 스키부츠 K2 BOOTS METHOD W 풀틸트 PLUSH 70 1회 이너 아웃셀 부츠 디테일 피팅무료",
+          "price": 550000,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4375168448"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E952970686",
+          "title": "2025시즌 여성 케이투 스키부츠 K2 BOOTS METHOD W 풀틸트 PLUSH 70 1회 이너 아웃셀 부츠 디테일 피팅무료",
+          "price": 0,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "auction:E952970686"
+        }
+      }
     },
     "K2 Method 80": {
       "in_stock": false,
@@ -2376,6 +3753,7 @@
           "url": "https://www.coupang.com/vp/products/7671817331",
           "title": "K2 리볼브 W 여성 스키 부츠 - 스키 부츠",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:6BD217D0DA"
         }
@@ -2394,18 +3772,10 @@
       "markets": {}
     },
     "K2 Revolve W 100": {
-      "in_stock": true,
-      "best_keyword": "K2 Revolve W 100 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "coupang": {
-          "url": "https://www.coupang.com/vp/products/9064969788",
-          "title": "K2 Revolve 남성용 스키 부츠 30.5 - 스키 부츠",
-          "price": 0,
-          "sizes": [],
-          "code": "coupang:8F5AA1898D"
-        }
-      }
+      "markets": {}
     },
     "Fischer RC4 The Curv LV 100": {
       "in_stock": false,
@@ -2480,10 +3850,45 @@
       "markets": {}
     },
     "Fischer RC4 Podium 110": {
-      "in_stock": false,
-      "best_keyword": "",
-      "min_price": 0,
-      "markets": {}
+      "in_stock": true,
+      "best_keyword": "Fischer RC4 Podium 110 스키부츠",
+      "min_price": 691200,
+      "markets": {
+        "gmarket": {
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4830937255",
+          "title": "2425 피셔 스키부츠 RC4 PODIUM LT 110",
+          "price": 691200,
+          "available_sizes": [],
+          "sizes": [],
+          "code": "gmarket:4830937255"
+        },
+        "auction": {
+          "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391150",
+          "title": "2425 피셔 스키부츠 RC4 PODIUM LT 110",
+          "price": 691200,
+          "available_sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "260",
+            "265"
+          ],
+          "sizes": [
+            "220",
+            "225",
+            "230",
+            "235",
+            "240",
+            "245",
+            "260",
+            "265"
+          ],
+          "code": "auction:F638391150"
+        }
+      }
     },
     "Fischer RC4 Podium 120": {
       "in_stock": false,
@@ -2492,18 +3897,10 @@
       "markets": {}
     },
     "Fischer RC4 Podium 130": {
-      "in_stock": true,
-      "best_keyword": "Fischer RC4 Podium 130 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000057417307",
-          "title": "2122 피셔 스키부츠 FISCHER RC4 PODIUM GT130 YELLOW",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:E0A6842136"
-        }
-      }
+      "markets": {}
     },
     "Fischer RC4 Podium 140": {
       "in_stock": false,
@@ -2532,6 +3929,7 @@
           "url": "https://www.coupang.com/vp/products/9294676886",
           "title": "Fischer650 피셔 레인저 120 스키 부츠 29.5 11.5 남성용 Vac7 U17017 검은색 노란색 - 스....",
           "price": 0,
+          "available_sizes": [],
           "sizes": [],
           "code": "coupang:638075DB35"
         }
@@ -2586,18 +3984,10 @@
       "markets": {}
     },
     "Fischer RC4 The Curv MV W 105": {
-      "in_stock": true,
-      "best_keyword": "Fischer RC4 The Curv MV W 105 스키부츠",
+      "in_stock": false,
+      "best_keyword": "",
       "min_price": 0,
-      "markets": {
-        "emart": {
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000707309546",
-          "title": "[ 피셔 ] Fischer RC4 105 MV Ski Boot 3123778",
-          "price": 0,
-          "sizes": [],
-          "code": "emart:75401E2267"
-        }
-      }
+      "markets": {}
     },
     "Fischer RC One HV W 65": {
       "in_stock": false,
