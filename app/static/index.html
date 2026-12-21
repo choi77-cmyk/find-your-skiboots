@@ -800,6 +800,74 @@
       return wrapLinkPrice(market, finalTarget);
     }
 
+    function renderMarketStockBadges(boot, targetSize) {
+      const offers = Array.isArray(boot.stockOffers) ? boot.stockOffers : [];
+      const marketOrder = ["coupang", "gmarket", "auction", "lotteon", "emart"];
+      const marketNames = {
+        coupang: "쿠팡",
+        gmarket: "G마켓",
+        auction: "옥션",
+        lotteon: "롯데온",
+        emart: "이마트몰"
+      };
+
+      // 쇼핑몰별로 보유 사이즈 그룹화
+      const grouped = {};
+      for (const m of marketOrder) {
+        grouped[m] = { sizes: new Set(), url: "" };
+      }
+
+      for (const o of offers) {
+        if (!o || !grouped[o.market]) continue;
+        if (o.size) grouped[o.market].sizes.add(String(o.size).trim());
+        if (!grouped[o.market].url && isValidDirectUrl(o.url)) {
+          grouped[o.market].url = o.url.trim();
+        }
+      }
+
+      const rows = marketOrder.map((m) => {
+        const info = grouped[m];
+        const sizeList = Array.from(info.sizes).sort();
+        const hasExact = targetSize && sizeList.includes(String(targetSize));
+        const kw = translateToKorean(boot.name || boot.model || "스키부츠");
+        const finalUrl = makeMarketAffiliateUrl(
+          m,
+          kw,
+          boot.directUrls,
+          offers
+        );
+
+        let badgeHtml = "";
+        if (sizeList.length > 0) {
+          const tags = sizeList
+            .map((sz) => {
+              const isMatch = String(sz) === String(targetSize);
+              return `<span style="display:inline-block;padding:2px 6px;margin:2px;border-radius:4px;font-size:11px;font-weight:${isMatch ? "700" : "500"};background:${isMatch ? "#dcfce7" : "#f1f5f9"};color:${isMatch ? "#166534" : "#334155"};border:1px solid ${isMatch ? "#86efac" : "#cbd5e1"};">${sz}mm${isMatch ? " ✔" : ""}</span>`;
+            })
+            .join("");
+          badgeHtml = `<div style="margin-top:4px;">${tags}</div>`;
+        } else {
+          badgeHtml = `<span style="font-size:11px;color:#94a3b8;margin-left:6px;">옵션 직접 확인 필요</span>`;
+        }
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid ${hasExact ? "#86efac" : "#e2e8f0"};background:${hasExact ? "#f0fdf4" : "#ffffff"};border-radius:8px;margin-bottom:6px;">
+            <div>
+              <strong style="font-size:13px;color:#0f172a;">${marketNames[m]}</strong>
+              ${hasExact ? '<span style="font-size:11px;color:#15803d;font-weight:700;margin-left:4px;">[내 사이즈 보유]</span>' : ""}
+              ${badgeHtml}
+            </div>
+            <a href="${finalUrl}" target="_blank" rel="noopener noreferrer"
+               style="padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;background:${hasExact ? "#16a34a" : "#2563eb"};color:#fff;white-space:nowrap;">
+              ${sizeList.length > 0 ? "재고 보기 👉" : "검색하기 👉"}
+            </a>
+          </div>
+        `;
+      });
+
+      return `<div class="market-stock-breakdown" style="margin-top:10px;">${rows.join("")}</div>`;
+    }
+
     function selectLevel(level) {
       currentLevel = level;
       document.getElementById("step-select").classList.add("hidden");
@@ -919,58 +987,204 @@
       return num > 0 ? " " + num.toLocaleString("ko-KR") + "원~" : "";
     }
 
+        function normalizeBootSizes(rawSizes) {
+      if (!Array.isArray(rawSizes)) return [];
+      const valid = new Set();
+      for (const item of rawSizes) {
+        const s = String(item || "").trim();
+        // 26.5 -> 265 변환
+        const half = s.match(/^(2[2-9])\.5$/);
+        if (half) {
+          valid.add(half[1] + "5");
+          continue;
+        }
+        // 220~305 사이 5단위 정식 몬도포인트만 허용
+        const m = s.match(/^(2[2-9][05]|30[05])$/);
+        if (m) {
+          valid.add(m[1]);
+        }
+      }
+      return Array.from(valid).sort((a, b) => Number(a) - Number(b));
+    }
+
     function renderMarketButtonsHtml(
       markets,
-      bestKw,
+      kw,
       directUrls,
-      marketDetails
+      mDetails,
+      targetSize
     ) {
-      const details = marketDetails || {};
-      const dUrls = directUrls || {};
-      return (markets || [])
-        .map((m) => {
-          const meta = MARKET_META[m];
-          if (!meta) return "";
-          const info = details[m] || {};
-          const mergedDirect = Object.assign({}, dUrls);
-          if (!mergedDirect[m] && info.url) {
-            mergedDirect[m] = info.url;
-          }
-          const url = makeMarketAffiliateUrl(
-            m,
-            bestKw,
-            mergedDirect,
-            []
-          );
-          const pTxt = formatPriceWon(info.price);
-          const btnText = pTxt
-            ? meta.label.replace(" 최저가 👉", pTxt + " 👉")
-            : meta.label;
+      const targetStr = String(targetSize || "").trim();
+      const detailsMap = mDetails || {};
+      const hasDetails = Object.keys(detailsMap).length > 0;
 
-          if (m === "coupang") {
+      // 필수템(양말·인솔·가방)이거나 재고 상세 데이터가 없는 경우 콤팩트 버튼으로 렌더링
+      if (!targetStr && !hasDetails) {
+        return (markets || [])
+          .map((m) => {
+            const meta = MARKET_META[m] || {
+              label: m + " 최저가 👉",
+              cls: ""
+            };
+            const url = makeMarketAffiliateUrl(
+              m,
+              kw,
+              directUrls,
+              []
+            );
             return (
               "<a href='" +
               url +
-              "' " +
-              "onclick='openCoupangDirect(event, this.href)' " +
-              "rel='noreferrer noopener' " +
+              "' target='_blank' rel='noopener noreferrer' " +
               "class='shop-btn " +
               meta.cls +
               "'>" +
-              btnText +
+              meta.label +
               "</a>"
             );
+          })
+          .join("");
+      }
+
+      const mNames = {
+        gmarket: "G마켓",
+        auction: "옥션",
+        lotteon: "롯데온",
+        emart: "이마트몰",
+        coupang: "쿠팡"
+      };
+
+      const offersArr = Object.entries(detailsMap).map(([m, info]) => ({
+        market: m,
+        url: info && info.url ? info.url : ""
+      }));
+
+      // 정렬 우선순위: 내 사이즈 보유(2) > 다른 사이즈 확인(1) > 실시간 페이지 확인(0)
+      const sortedMarkets = [...(markets || [])].sort((a, b) => {
+        const aSizes = normalizeBootSizes((detailsMap[a] || {}).available_sizes);
+        const bSizes = normalizeBootSizes((detailsMap[b] || {}).available_sizes);
+        const aScore =
+          targetStr && aSizes.includes(targetStr)
+            ? 2
+            : aSizes.length > 0
+            ? 1
+            : 0;
+        const bScore =
+          targetStr && bSizes.includes(targetStr)
+            ? 2
+            : bSizes.length > 0
+            ? 1
+            : 0;
+        return bScore - aScore;
+      });
+
+      return sortedMarkets
+        .map((m) => {
+          const meta = MARKET_META[m] || {
+            label: m + " 최저가 👉",
+            cls: ""
+          };
+          const info = detailsMap[m] || {};
+          const sizes = normalizeBootSizes(info.available_sizes);
+          const hasExact = targetStr && sizes.includes(targetStr);
+          const url = makeMarketAffiliateUrl(
+            m,
+            kw,
+            directUrls,
+            offersArr
+          );
+
+          const itemTitleHtml = info.title
+            ? "<div style='font-size:0.75rem;color:#94a3b8;margin-top:3px;" +
+              "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" +
+              info.title +
+              "</div>"
+            : "";
+
+          let sizeRowHtml = "";
+          if (sizes.length > 0) {
+            const pills = sizes
+              .map((sz) => {
+                const isMine = sz === targetStr;
+                return (
+                  "<span style='display:inline-block;padding:2px 7px;margin:2px 4px 2px 0;" +
+                  "border-radius:5px;font-size:0.75rem;font-weight:" +
+                  (isMine ? "700" : "500") +
+                  ";" +
+                  "background:" +
+                  (isMine ? "rgba(16,185,129,0.25)" : "rgba(255,255,255,0.08)") +
+                  ";" +
+                  "color:" +
+                  (isMine ? "#6ee7b7" : "#cbd5e1") +
+                  ";" +
+                  "border:1px solid " +
+                  (isMine ? "rgba(16,185,129,0.5)" : "rgba(255,255,255,0.12)") +
+                  ";'>" +
+                  sz +
+                  "mm" +
+                  (isMine ? " ✔" : "") +
+                  "</span>"
+                );
+              })
+              .join("");
+            sizeRowHtml = "<div style='margin-top:5px;'>" + pills + "</div>";
+          } else {
+            const emptyHint =
+              m === "auction"
+                ? "옥션 실시간 재고·옵션은 링크에서 바로 확인 가능"
+                : "판매 페이지에서 보유 옵션 직접 확인";
+            sizeRowHtml =
+              "<div style='font-size:0.76rem;color:#94a3b8;margin-top:4px;'>" +
+              emptyHint +
+              "</div>";
           }
+
+          const priceText =
+            info.price && Number(info.price) > 0
+              ? " · " + Number(info.price).toLocaleString() + "원"
+              : "";
+
+          const boxBorder = hasExact
+            ? "1px solid rgba(16,185,129,0.55)"
+            : "1px solid rgba(255,255,255,0.1)";
+          const boxBg = hasExact
+            ? "rgba(16,185,129,0.08)"
+            : "rgba(255,255,255,0.03)";
+
           return (
+            "<div style='grid-column:1/-1;display:flex;flex-direction:column;" +
+            "gap:8px;padding:11px 13px;border-radius:10px;" +
+            "border:" +
+            boxBorder +
+            ";background:" +
+            boxBg +
+            ";'>" +
+            "<div style='width:100%;'>" +
+            "<div style='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;'>" +
+            "<span style='font-size:0.9rem;font-weight:700;color:#f8fafc;'>" +
+            (mNames[m] || m) +
+            priceText +
+            "</span>" +
+            (hasExact
+              ? "<span style='font-size:0.75rem;font-weight:700;color:#6ee7b7;background:rgba(16,185,129,0.18);padding:2px 8px;border-radius:999px;'>✔ " +
+                mNames[m] +
+                " " +
+                targetStr +
+                "mm 보유</span>"
+              : "") +
+            "</div>" +
+            itemTitleHtml +
+            sizeRowHtml +
+            "</div>" +
             "<a href='" +
             url +
-            "' target='_blank' " +
-            "rel='noreferrer noopener' " +
+            "' target='_blank' rel='noopener noreferrer' " +
             "class='shop-btn " +
             meta.cls +
-            "'>" +
-            btnText +
-            "</a>"
+            "' style='width:100%;text-align:center;box-sizing:border-box;'>" +
+            (hasExact ? mNames[m] + "에서 " + targetStr + "mm 구매 👉" : meta.label) +
+            "</a>" +
+            "</div>"
           );
         })
         .join("");
@@ -1144,6 +1358,13 @@
       }
 
       const defMkts = ["gmarket", "auction", "lotteon", "emart", "coupang"];
+      const mNames = {
+        gmarket: "G마켓",
+        auction: "옥션",
+        lotteon: "롯데온",
+        emart: "이마트몰",
+        coupang: "쿠팡"
+      };
 
       container.innerHTML = slice
         .map((boot, idx) => {
@@ -1153,26 +1374,38 @@
           const fbKw = ko + " 스키부츠";
 
           const gRaw = String(boot.gender || "unisex").toLowerCase().trim();
-          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
+          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(
+            String(boot.model || "")
+          );
           const gLabel =
-            gRaw === "female" || isW ? "여성 전용"
-            : gRaw === "male" ? "남성 전용" : "남녀 공용";
+            gRaw === "female" || isW
+              ? "여성 전용"
+              : gRaw === "male"
+              ? "남성 전용"
+              : "남녀 공용";
 
-          const sz = String(boot.recommended_size_mm || mondo);
+          const sz = String(boot.recommended_size_mm || mondo).trim();
           const st = boot.stock_data || {};
           const mDetails = st.market_details || {};
 
-          const hasMySize = Object.values(mDetails).some(
-            (info) =>
-              info &&
-              Array.isArray(info.available_sizes) &&
-              info.available_sizes.includes(sz)
-          );
+          // 내 사이즈를 실제 보유한 쇼핑몰 이름 목록 추출
+          const matchedMarkets = [];
+          for (const [mKey, info] of Object.entries(mDetails)) {
+            if (!info) continue;
+            const cleanSizes = normalizeBootSizes(info.available_sizes);
+            if (cleanSizes.includes(sz)) {
+              matchedMarkets.push(mNames[mKey] || mKey);
+            }
+          }
 
-          const sizeBadge = hasMySize
-            ? "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " +
-              sz + "mm 재고 확인</span>"
-            : "";
+          const sizeBadge =
+            matchedMarkets.length > 0
+              ? "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " +
+                sz +
+                "mm 보유: " +
+                matchedMarkets.join(", ") +
+                "</span>"
+              : "";
 
           let btnAreaHtml = "";
           if (st.in_stock && Array.isArray(st.markets) && st.markets.length > 0) {
@@ -1180,38 +1413,56 @@
               st.markets,
               st.best_keyword || fbKw,
               st.direct_urls || {},
-              mDetails
+              mDetails,
+              sz
             );
           } else {
             btnAreaHtml =
               "<div style='grid-column:1/-1;text-align:center;padding:8px;" +
               "border-radius:8px;color:#ff8a8a;background:rgba(255,99,99,0.12);" +
               "font-size:0.82rem;'>⚠️ 현재 국내 5대 몰 유통 재고 없음 (직접 검색 가능)</div>" +
-              renderMarketButtonsHtml(defMkts, fbKw, {}, {});
+              renderMarketButtonsHtml(defMkts, fbKw, {}, {}, sz);
           }
 
           const reasons = (boot.match_reasons || [])
             .map(
               (r) =>
                 "<div style='margin-top:4px;'>• <strong>" +
-                r.title + ":</strong> " + r.detail + "</div>"
+                r.title +
+                ":</strong> " +
+                r.detail +
+                "</div>"
             )
             .join("");
 
           return (
             "<div class='boot-card'>" +
             "<div class='boot-badges'>" +
-            "<span class='badge badge-rocket'>TOP " + (idx + 1) +
-            " · 적합도 " + boot.match_rate_percent + "%</span>" +
-            "<span class='badge badge-spec'>" + gLabel + "</span>" +
-            "<span class='badge badge-spec'>추천 " + sz + "mm</span>" +
+            "<span class='badge badge-rocket'>TOP " +
+            (idx + 1) +
+            " · 적합도 " +
+            boot.match_rate_percent +
+            "%</span>" +
+            "<span class='badge badge-spec'>" +
+            gLabel +
+            "</span>" +
+            "<span class='badge badge-spec'>추천 " +
+            sz +
+            "mm</span>" +
             sizeBadge +
             "</div>" +
-            "<div class='boot-name'>" + title + "</div>" +
+            "<div class='boot-name'>" +
+            title +
+            "</div>" +
             "<div style='font-size:0.84rem;color:var(--text-sub);'>" +
-            (boot.spec_summary || "") + "</div>" +
-            "<div class='boot-tip'>" + reasons + "</div>" +
-            "<div class='shop-btn-grid'>" + btnAreaHtml + "</div>" +
+            (boot.spec_summary || "") +
+            "</div>" +
+            "<div class='boot-tip'>" +
+            reasons +
+            "</div>" +
+            "<div class='shop-btn-grid'>" +
+            btnAreaHtml +
+            "</div>" +
             "</div>"
           );
         })
@@ -1222,15 +1473,16 @@
         if (maxT > visibleCount) {
           moreBtn.classList.remove("hidden");
           moreBtn.textContent =
-            "추천 부츠 모델 더보기 (" + visibleCount + "/" + maxT + "개 표시 중) ▾";
+            "추천 부츠 모델 더보기 (" +
+            visibleCount +
+            "/" +
+            maxT +
+            "개 표시 중) ▾";
         } else {
           moreBtn.classList.add("hidden");
         }
       }
     }
-
-
-
 
     function showMoreBoots() {
       visibleCount = Math.min(visibleCount + 5, 5, allMatchedBoots.length);
