@@ -9,42 +9,6 @@
     "instep": "low",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "AE5031980 ATOMIC 아토믹 스키 부츠 HAWX ULTRA 100 DUAL BOA BlackAnthracite 25-26 모델 - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460687036",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "AE5031980 ATOMIC 아토믹 스키 부츠 HAWX ULTRA 100 DUAL BOA BlackAnthracite 25-26 모델 - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460685967",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "아토믹 스키부츠 호크스 울트라 2024 ATOMIC HAWX ULTRA - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8519811022",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
         "market": "gmarket",
         "title": "2425 아토믹 어린이 스키부츠 HAWX KID 3",
         "price": 216000,
@@ -59,13 +23,12 @@
       {
         "market": "auction",
         "title": "2425 아토믹 어린이 스키부츠 HAWX KID 3",
-        "price": 216000,
+        "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638450723",
         "sizes": [
-          "220",
-          "225",
-          "230",
-          "235"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 45.0
       }
@@ -87,41 +50,9 @@
         "price": 868000,
         "url": "https://www.lotteon.com/p/product/LO2778310227",
         "sizes": [
-          "280"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "아토믹 HAWX 울트라 110 S GW 스키 부츠 남성용 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8265993382",
-        "sizes": [
           "250",
           "260",
           "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Atomic2026 아토믹 호크스 울트라 110 S 보아 스키 부츠 AE5032040 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9294106591",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Atomic Hawx Ultra 110 S GW 남성용 알파인 스키 부츠 블랙/화이트 M27/275 MY25 AE502880027X -....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922022638",
-        "sizes": [
-          "275"
         ],
         "match_score": 95.0
       }
@@ -150,6 +81,18 @@
         "match_score": 95.0
       },
       {
+        "market": "auction",
+        "title": "Atomic Hawx Ultra 120 S GW 스키 부츠 - 남성용 2024/2025",
+        "price": 1354700,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762003881",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "아토믹 Atomic Hawx Ultra 120 S BOA Ski Boots 2026/2027 남성 스키 부츠 117889",
         "price": 1679600,
@@ -163,33 +106,9 @@
       },
       {
         "market": "auction",
-        "title": "Atomic Hawx Ultra 120 S GW 스키 부츠 - 남성용 2024/2025",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762003881",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "아토믹 26/27 스키부츠 호크 울트라 120 S 보아 그립워크",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F730677675",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2025 Atomic Hawx Ultra 120 S GW 스키 부츠 AE5029860 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9295139522",
         "sizes": [
           "250",
           "260",
@@ -212,12 +131,11 @@
       {
         "market": "auction",
         "title": "(프로암스키)아토믹 혹스마그나 보아 부츠 2627 ATOMIC HAWX MAGNA 120 S BOA",
-        "price": 0,
+        "price": 1040000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305265",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265"
         ],
         "match_score": 60.0
       },
@@ -268,24 +186,24 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "Atomic2026 아토믹 호크스 울트라 XTD 130 보아 스키 부츠 AE5033020 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9294162222",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 아토믹 ] 아토믹 부츠 혹스마그나 2223 ATOMIC HAWX MAGNA 130 S GW",
         "price": 432000,
         "url": "https://www.lotteon.com/p/product/LO2397249541",
         "sizes": [
-          "280"
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 60.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 부츠 혹스마그나 2425 ATOMIC HAWX MAGNA 130 S GW 24/24.5",
+        "price": 497250,
+        "url": "https://www.lotteon.com/p/product/LO2551032579",
+        "sizes": [
+          "245"
         ],
         "match_score": 60.0
       },
@@ -302,33 +220,10 @@
         "match_score": 60.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 부츠 혹스마그나 2425 ATOMIC HAWX MAGNA 130 S GW 24/24.5",
-        "price": 552500,
-        "url": "https://www.lotteon.com/p/product/LO2551032579",
-        "sizes": [
-          "245",
-          "280"
-        ],
-        "match_score": 60.0
-      },
-      {
         "market": "gmarket",
         "title": "2526 아토믹 스키부츠 혹스 마그나 130 S",
         "price": 714000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830915954",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "auction",
-        "title": "아토믹 스키부츠 혹스 마그나 130 S GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638377256",
         "sizes": [
           "250",
           "260",
@@ -349,12 +244,14 @@
         "match_score": 60.0
       },
       {
-        "market": "emart",
-        "title": "아토믹 부츠 혹스마그나 2425 ATOMIC HAWX MAGNA 130 S GW 24/24.5",
+        "market": "auction",
+        "title": "아토믹 스키부츠 혹스 마그나 130 S GW",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880305386",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638377256",
         "sizes": [
-          "245"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 60.0
       },
@@ -367,6 +264,16 @@
           "250",
           "260",
           "270"
+        ],
+        "match_score": 60.0
+      },
+      {
+        "market": "emart",
+        "title": "아토믹 부츠 혹스마그나 2425 ATOMIC HAWX MAGNA 130 S GW 24/24.5",
+        "price": 0,
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880305386",
+        "sizes": [
+          "245"
         ],
         "match_score": 60.0
       }
@@ -406,23 +313,6 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "아토믹 스키부츠 2425 HAWX PRIME 100 GW",
-        "price": 501600,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376958",
-        "sizes": [
-          "240",
-          "245",
-          "250",
-          "255",
-          "260",
-          "265",
-          "280",
-          "285"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "gmarket",
         "title": "아토믹 Atomic Hawx Prime 100 Ski Boots 2026/2027 남성 스키 부츠 117895",
         "price": 959500,
@@ -440,10 +330,9 @@
         "price": 1007200,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761961021",
         "sizes": [
-          "255",
-          "265",
-          "275",
-          "285"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
@@ -460,31 +349,20 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "ATOMIC 아토믹 스키 부츠 2627 호크스 프라임 HAWX PRIME 100 BOA",
-        "price": 1094700,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660463898",
-        "sizes": [
-          "285"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 아토믹 ]ATOMIC 아토믹 스키 부츠 2627 호크스 프라임 HAWX PRIME 100 BOA",
         "price": 1142300,
         "url": "https://www.lotteon.com/p/product/LO2769424086",
         "sizes": [
-          "280",
           "285"
         ],
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "Atomic Hawx Prime 100 BOA GW 스키 부츠 - 남성용 2024/2025 - 스키 부츠",
+        "market": "auction",
+        "title": "아토믹 스키부츠 2425 HAWX PRIME 100 GW",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8335798652",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376958",
         "sizes": [
           "250",
           "260",
@@ -493,12 +371,14 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "Atomic Hawx Prime 100 GW 남성용 알파인 스키 부츠 블랙/레드 M28/285 MY25 AE503006028X - 스....",
+        "market": "auction",
+        "title": "ATOMIC 아토믹 스키 부츠 2627 호크스 프라임 HAWX PRIME 100 BOA",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922093025",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660463898",
         "sizes": [
-          "285"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       }
@@ -520,8 +400,9 @@
         "price": 494000,
         "url": "https://www.lotteon.com/p/product/LO2551032622",
         "sizes": [
-          "245",
-          "280"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
@@ -531,11 +412,9 @@
         "price": 838900,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4921956206",
         "sizes": [
-          "220",
-          "255",
-          "265",
-          "275",
-          "285"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
@@ -588,6 +467,18 @@
     "instep": "normal",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 부츠 혹스프라임 보아 2526 ATOMIC HAWX PRIME 120 S BOA GW",
+        "price": 549900,
+        "url": "https://www.lotteon.com/p/product/LO2612919894",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "2425 아토믹 스키부츠 HAWX PRIME 120 GW",
         "price": 588000,
@@ -605,18 +496,17 @@
         "price": 611000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4852701468",
         "sizes": [
-          "260"
+          "275"
         ],
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 부츠 혹스프라임 보아 2526 ATOMIC HAWX PRIME 120 S BOA GW",
+        "market": "auction",
+        "title": "(프로암스키)아토믹 부츠 혹스프라임 보아 2526 ATOMIC HAWX PRIME 120 S BOA GW",
         "price": 611000,
-        "url": "https://www.lotteon.com/p/product/LO2612919894",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660191776",
         "sizes": [
-          "275",
-          "280"
+          "275"
         ],
         "match_score": 95.0
       },
@@ -635,60 +525,21 @@
       {
         "market": "auction",
         "title": "(프로암스키)아토믹 혹스프라임 보아 부츠 2627 ATOMIC HAWX PRIME 120 S BOA",
-        "price": 0,
+        "price": 840000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305055",
         "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "(프로암스키)아토믹 부츠 혹스프라임 보아 2526 ATOMIC HAWX PRIME 120 S BOA GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660191776",
-        "sizes": [
-          "250",
-          "260",
-          "270"
+          "255"
         ],
         "match_score": 95.0
       },
       {
         "market": "auction",
         "title": "(프로암스키)아토믹 혹스프라임 더블 보아 부츠 2627 ATOMIC HAWX PRIME 120 S DUAL BOA",
-        "price": 0,
+        "price": 960000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F696305268",
         "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "아토믹 HAWX 프라임 XTD 120 CT GW 스키 부츠 남성용 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7686594824",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "emart",
-        "title": "아토믹 혹스프라임 더블 보아 부츠 2627 ATOMIC HAWX PRIME 120 S DUAL BOA",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000893912997",
-        "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265"
         ],
         "match_score": 95.0
       },
@@ -715,6 +566,18 @@
           "270"
         ],
         "match_score": 95.0
+      },
+      {
+        "market": "emart",
+        "title": "아토믹 혹스프라임 더블 보아 부츠 2627 ATOMIC HAWX PRIME 120 S DUAL BOA",
+        "price": 0,
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000893912997",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -735,8 +598,14 @@
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830916089",
         "sizes": [
           "250",
+          "255",
           "260",
-          "270"
+          "265",
+          "270",
+          "275",
+          "280",
+          "285",
+          "290"
         ],
         "match_score": 95.0
       },
@@ -753,28 +622,6 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "아토믹 ATOMIC 남성 스키 부츠 호크스 마그나 80 HAWX 마그나 80 AE5027020 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8608023578",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "아토믹 ATOMIC 스키 부츠 HAWX MAGNA 80 AE5032820블랙28.5Mens - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460685818",
-        "sizes": [
-          "285"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "gmarket",
         "title": "2526 아토믹 혹스 마그나 프로 스키부츠",
         "price": 478800,
@@ -787,30 +634,24 @@
         "match_score": 80.0
       },
       {
-        "market": "auction",
-        "title": "2526 아토믹 혹스 마그나 프로 스키부츠",
-        "price": 478800,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376646",
-        "sizes": [
-          "250",
-          "255",
-          "260",
-          "265",
-          "270",
-          "275",
-          "280",
-          "285"
-        ],
-        "match_score": 80.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 아토믹 ] 아토믹 남성 스키부츠 스키부츠 남성용 블랙 스키 부츠 호크스 마그나 8....",
         "price": 635100,
         "url": "https://www.lotteon.com/p/product/LO2786913967",
         "sizes": [
-          "275",
-          "280"
+          "275"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "auction",
+        "title": "2526 아토믹 혹스 마그나 프로 스키부츠",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376646",
+        "sizes": [
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 80.0
       }
@@ -832,9 +673,10 @@
         "price": 603700,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4921951919",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 95.0
       },
@@ -863,25 +705,10 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "auction",
-        "title": "2425 아토믹 스키부츠 HAWX MAGNA 100",
-        "price": 502800,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376887",
-        "sizes": [
-          "240",
-          "245",
-          "250",
-          "255",
-          "280",
-          "285"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "gmarket",
-        "title": "2425 아토믹 스키부츠 HAWX MAGNA 100",
-        "price": 502800,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830916055",
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 부츠 혹스마그나 프로 2627 ATOMIC HAWX MAGNA PRO",
+        "price": 453600,
+        "url": "https://www.lotteon.com/p/product/LO2800195290",
         "sizes": [
           "250",
           "260",
@@ -890,21 +717,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 부츠 혹스마그나 프로 2627 ATOMIC HAWX MAGNA PRO",
-        "price": 504000,
-        "url": "https://www.lotteon.com/p/product/LO2800195290",
-        "sizes": [
-          "275",
-          "280"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "아토믹 ATOMIC 스키 부츠 25 HAWX MAGNA 100 GW 호크스 마그나 100 - 스키 부츠",
+        "market": "auction",
+        "title": "2425 아토믹 스키부츠 HAWX MAGNA 100",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460686457",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376887",
         "sizes": [
           "250",
           "260",
@@ -940,7 +756,6 @@
         "price": 540000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830916124",
         "sizes": [
-          "220",
           "240",
           "245",
           "250",
@@ -956,10 +771,9 @@
         "price": 1473900,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4908465557",
         "sizes": [
-          "220",
-          "265",
-          "275",
-          "285"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
@@ -1012,7 +826,7 @@
       {
         "market": "lotteon",
         "title": "[ 아토믹 ] 아토믹 레드스터 S9 RS 레보쇼크 S 슬라롬 레이스 스키 ICON RS12 25-26",
-        "price": 0,
+        "price": 2460400,
         "url": "https://www.lotteon.com/p/product/LO2737366552",
         "sizes": [
           "250",
@@ -1023,9 +837,9 @@
       },
       {
         "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 레드스터 회전 2425 ATOMIC REDSTER S9 RVSK S + X 12 GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550703558",
+        "title": "[ 아토믹 ] 아토믹 레드스터 팩 [100리터] 2627 ATOMIC REDSTER PACK 100L RED 100리터 대용량",
+        "price": 246500,
+        "url": "https://www.lotteon.com/p/product/LO2765689300",
         "sizes": [
           "250",
           "260",
@@ -1036,44 +850,8 @@
       {
         "market": "lotteon",
         "title": "[ 아토믹 ] 아토믹 레드스터 트렁크 스키 투어 캐리어 [130리터] 2627 ATOMIC REDSTER TRUNK ....",
-        "price": 0,
+        "price": 382500,
         "url": "https://www.lotteon.com/p/product/LO2777658595",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "emart",
-        "title": "ATOMIC 아토믹 스키 부츠 가방 케이스 백팩 2026 Redster Pack 100L",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000722358292",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "AE5031700 ATOMIC 아토믹 스키 부츠 REDSTER TR F4 Red TensionBlackMagenta 25-26 모델 - 스키 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460686594",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "AE5031800 ATOMIC 아토믹 스키 부츠 REDSTER STR 2 LC Red TensionBlackMagenta 25-26 모델 - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460687090",
         "sizes": [
           "250",
           "260",
@@ -1105,14 +883,25 @@
     "instep": "low",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 부츠 레드스터 2021 ATOMIC REDSTER STI 130 23/23.5",
+        "price": 564000,
+        "url": "https://www.lotteon.com/p/product/LO2551036238",
+        "sizes": [
+          "235"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "2526 아토믹 스키부츠 레드스터 TX 130",
         "price": 840000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830916008",
         "sizes": [
-          "250",
+          "240",
+          "245",
           "260",
-          "270"
+          "265"
         ],
         "match_score": 95.0
       },
@@ -1121,28 +910,6 @@
         "title": "2526 아토믹 스키부츠 레드스터 TX 130",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638376745",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 부츠 레드스터 2021 ATOMIC REDSTER STI 130 23/23.5",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2551036238",
-        "sizes": [
-          "235"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "AE5031840 ATOMIC 아토믹 스키 부츠 REDSTER TX 130 Red TensionBlackMagenta 25-26 모델 - 스키 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9460686822",
         "sizes": [
           "250",
           "260",
@@ -1222,8 +989,9 @@
         "price": 1040000,
         "url": "https://www.lotteon.com/p/product/LO2800195461",
         "sizes": [
-          "255",
-          "280"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 71.7
       },
@@ -1472,16 +1240,16 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "Tecnica 테크니카 마흐 스포츠 HV 100 남성용 알파인 스키 부츠 레이스 그레이 M295 M....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922268228",
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 부츠 마하1 2324 TECNICA MACH1 TEAM TD GW",
+        "price": 308000,
+        "url": "https://www.lotteon.com/p/product/LO2383204149",
         "sizes": [
           "250",
           "260",
           "270"
         ],
-        "match_score": 95.0
+        "match_score": 80.0
       },
       {
         "market": "gmarket",
@@ -1497,21 +1265,9 @@
       },
       {
         "market": "auction",
-        "title": "TECNICA 테크니카 스키부츠 알펜 교환용 마하 MACH 교체용",
+        "title": "(프로암스키)테크니카 부츠 마하1 2324 TECNICA MACH1 TEAM TD GW",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F478214561",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 부츠 마하1 2324 TECNICA MACH1 TEAM TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2383204149",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825380",
         "sizes": [
           "250",
           "260",
@@ -1521,9 +1277,9 @@
       },
       {
         "market": "auction",
-        "title": "(프로암스키)테크니카 부츠 마하1 2324 TECNICA MACH1 TEAM TD GW",
+        "title": "TECNICA 테크니카 스키부츠 알펜 교환용 마하 MACH 교체용",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825380",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F478214561",
         "sizes": [
           "250",
           "260",
@@ -1545,21 +1301,24 @@
     "stock_offers": [
       {
         "market": "gmarket",
-        "title": "2425 테크니카 스키부츠 MACH1 MV 110 TD GW",
+        "title": "2425 테크니카 스키부츠 MACH1 HV 110 TD GW",
         "price": 676800,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4830935431",
         "sizes": [
-          "250",
+          "240",
+          "245",
           "260",
-          "270"
+          "265",
+          "270",
+          "275"
         ],
         "match_score": 95.0
       },
       {
         "market": "gmarket",
-        "title": "2425 테크니카 스키부츠 MACH1 HV 110 TD GW",
+        "title": "2425 테크니카 스키부츠 MACH1 MV 110 TD GW",
         "price": 676800,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830935431",
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4830935478",
         "sizes": [
           "250",
           "260",
@@ -1602,18 +1361,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2024 테크니카 MACH1 HV 110 TD GW_ RACE GREY(발볼넓은 부츠 ) - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8289444772",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -1629,49 +1376,69 @@
     "stock_offers": [
       {
         "market": "gmarket",
-        "title": "테크니카24발편한MACH1 HV 120 TD GW_ INK BLUE+부츠가방 (12902346)",
-        "price": 632900,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4934691414",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "gmarket",
-        "title": "셀러허브 1 테크니카 24발편한MACH1 HV 120 TD GW_ INK BLUE+부츠가방 (12902346)",
-        "price": 632900,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4540909420",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "gmarket",
         "title": "테크니카 스키부츠 MACH1 MV 120 TD GW",
         "price": 653400,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830935576",
         "sizes": [
-          "220",
           "250",
-          "255",
           "260",
-          "265",
-          "270",
-          "275"
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "gmarket",
+        "title": "테크니카 MACH1 HV 120 TD GW_ INK BLUE상급부츠",
+        "price": 686940,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4189777619",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 마하1 2425 TECNICA MACH1 HV 120 GW",
+        "price": 744000,
+        "url": "https://www.lotteon.com/p/product/LO2612919764",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "gmarket",
+        "title": "2425 테크니카 스키부츠 MACH1 HV 120 TD GW",
+        "price": 784800,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4830935510",
+        "sizes": [
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
       {
         "market": "auction",
         "title": "(프로암스키)테크니카 마하 보아 2526 TECNICA MACH BOA MV 120 GW",
-        "price": 0,
+        "price": 838500,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825193",
+        "sizes": [
+          "245",
+          "255",
+          "275"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 마하 보아 2526 TECNICA MACH BOA MV 120 GW",
+        "price": 838500,
+        "url": "https://www.lotteon.com/p/product/LO2598854954",
         "sizes": [
           "250",
           "260",
@@ -1693,57 +1460,9 @@
       },
       {
         "market": "auction",
-        "title": "Tecnica Mach1 MV 120 스키 부츠 - 남성용 2024/2025",
+        "title": "Tecnica Mach1 HV 120 스키 부츠 - 남성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761948277",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 마하1 2425 TECNICA MACH1 HV 120 GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2612919764",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 마하 보아 2526 TECNICA MACH BOA MV 120 GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598854954",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "TECNICA 마하1 HV 120 TD GW 120플렉스 대용량 보온 기능성 편안한 알파인 올 마운틴 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8225397923",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Tecnica Mach1 HV 120 스키 부츠 - 남성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8328445417",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761948631",
         "sizes": [
           "250",
           "260",
@@ -1801,9 +1520,32 @@
       },
       {
         "market": "auction",
-        "title": "테크니카 2324 MACH1 HV 130 TD GW_울트라오렌지",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D935490226",
+        "title": "(프로암스키)테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
+        "price": 812500,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825209",
+        "sizes": [
+          "265",
+          "275"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
+        "price": 812500,
+        "url": "https://www.lotteon.com/p/product/LO2598855607",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 HV 130 TD GW",
+        "price": 812500,
+        "url": "https://www.lotteon.com/p/product/LO2598855645",
         "sizes": [
           "250",
           "260",
@@ -1813,9 +1555,20 @@
       },
       {
         "market": "auction",
-        "title": "(프로암스키)테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825209",
+        "title": "테크니카 2324 MACH1 HV 130 TD GW_울트라오렌지",
+        "price": 819940,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D935490226",
+        "sizes": [
+          "270",
+          "275"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 마하 보아 2526 TECNICA MACH BOA MV 130 GW",
+        "price": 903500,
+        "url": "https://www.lotteon.com/p/product/LO2598854351",
         "sizes": [
           "250",
           "260",
@@ -1828,54 +1581,6 @@
         "title": "(프로암스키)테크니카 마하 보아 2526 TECNICA MACH BOA MV 130 GW",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825442",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 HV 130 TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598855645",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 마하 보아 2526 TECNICA MACH BOA MV 130 GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598854351",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2024 TECNICA MACH1 HV 130 TD GW_울트라오렌지(발볼편한 부츠 ) - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8288296009",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 마하1 2526 TECNICA MACH1 MV 130 TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598855607",
         "sizes": [
           "250",
           "260",
@@ -2026,8 +1731,14 @@
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830935147",
         "sizes": [
           "250",
+          "255",
           "260",
-          "270"
+          "265",
+          "270",
+          "275",
+          "280",
+          "285",
+          "290"
         ],
         "match_score": 95.0
       },
@@ -2057,18 +1768,6 @@
     "stock_offers": [
       {
         "market": "lotteon",
-        "title": "[ 테크니카 ]Conti 테크니카 신발 남성 MACH SPORT HV 90 GW 2026 101962G2900GRIGIO",
-        "price": 495000,
-        "url": "https://www.lotteon.com/p/product/PD71754047",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
         "title": "[ 테크니카 ]Conti TECNICA SCARPONI UOMO MACH SPORT HV 90 GW 2026 101962G2900GRIGIO",
         "price": 0,
         "url": "https://www.lotteon.com/p/product/PD67275955",
@@ -2078,28 +1777,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Tecnica 테크니카 마흐 스포츠 HV 90 남성용 알파인 스키 부츠 레이스 그레이 M285 MY....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922082929",
-        "sizes": [
-          "285"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "coupang",
-        "title": "테크니카 남성 C.A.S 쉘 마하 스포츠 Hv 대용량 90 중급고급 스키 화 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8503629416",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
       }
     ],
     "in_stock": true
@@ -2113,18 +1790,6 @@
     "flex": 100,
     "instep": "normal",
     "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Tecnica 테크니카 MACH SPORT MV 100 남성용 알파인 스키 부츠 블랙 M295 101941G1100295 - 스....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922341514",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
       {
         "market": "gmarket",
         "title": "테크니카 Tecnica Mach BOA HV 100 Ski Boots 2026/2027 남성 스키 부츠 117884",
@@ -2161,18 +1826,6 @@
     "flex": 110,
     "instep": "normal",
     "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Tecnica 테크니카 MACH SPORT MV 110 남성용 알파인 스키 부츠 레이스 그레이 M295 101940G....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922153002",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
       {
         "market": "gmarket",
         "title": "2526 테크니카 MACH BOA HV 110 GW 보아 스키부츠",
@@ -2274,21 +1927,8 @@
     "volume": "LV",
     "flex": 120,
     "instep": "low",
-    "stock_offers": [
-      {
-        "market": "emart",
-        "title": "[랑쥬] SHADOW 120 LV GW 2847078",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700547306",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Lange",
@@ -2302,7 +1942,7 @@
       {
         "market": "auction",
         "title": "Lange Shadow 130 LV 스키 부츠 - 남성용 2024/2025",
-        "price": 0,
+        "price": 1634400,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E761982554",
         "sizes": [
           "250",
@@ -2502,7 +2142,7 @@
       {
         "market": "lotteon",
         "title": "Conti 노르디카 부츠 남성 PROMACHINE 3 120X GW 050D3000GRIGIO",
-        "price": 0,
+        "price": 935000,
         "url": "https://www.lotteon.com/p/product/LO2790359380",
         "sizes": [
           "250",
@@ -2533,21 +2173,8 @@
     "volume": "LV",
     "flex": 120,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "[관부가세포함] Nordica Promachine 120 스키 부츠 - 남성용 2023/2024 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8186652163",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Nordica",
@@ -2604,18 +2231,6 @@
           "270"
         ],
         "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "스키 부츠 커버 보온 부스터 스트랩 노르디카 남성용 내구성 따뜻한 방수 올마....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7635682946",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
       }
     ],
     "in_stock": true
@@ -2643,18 +2258,6 @@
       },
       {
         "market": "auction",
-        "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 100 (GW)",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370104",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 100 BOA (GW)",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370134",
@@ -2666,20 +2269,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "Nordica 노르디카 스피드머신 3 100 남성용 스키 부츠 앤트러사이트/블랙/화이트 M2....",
+        "market": "auction",
+        "title": "2526 노르디카 스키부츠 SPEEDMACHINE 3 100 (GW)",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922246710",
-        "sizes": [
-          "275"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "emart",
-        "title": "[ 노르디카 ] SPEEDMACHINE 3 BOA 100 GW 6677359",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000740164075",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370104",
         "sizes": [
           "250",
           "260",
@@ -2688,10 +2281,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "스키 부츠 부스터 스트랩 방수 조절식 노르디카 남성용 스피드머신 3 100 내구성....",
+        "market": "emart",
+        "title": "[ 노르디카 ] SPEEDMACHINE 3 BOA 100 GW 6677359",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/7685938777",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000740164075",
         "sizes": [
           "250",
           "260",
@@ -2758,42 +2351,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "노르디카 SPEEDMACHINE 3 110 GW 그립워크 전용 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9735922826",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 스피드머신 3 110 남성용 스키 부츠 블랙/그레이/레드 M305 MY25 050G....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8921988702",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "스키부츠 노르디카 남성 내구성 보온 방수 올 마운틴 스피드 머신 3 110 스키 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8503377305",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -2813,19 +2370,9 @@
         "price": 612930,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4262878027",
         "sizes": [
+          "245",
           "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 2023 스피드머신 3 120 (GW) 상급스키부츠 /240",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E931555321",
-        "sizes": [
-          "240"
+          "260"
         ],
         "match_score": 95.0
       },
@@ -2836,6 +2383,16 @@
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E931555376",
         "sizes": [
           "245"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "노르디카 2023 스피드머신 3 120 (GW) 상급스키부츠 /240",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E931555321",
+        "sizes": [
+          "240"
         ],
         "match_score": 95.0
       },
@@ -2920,16 +2477,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 스포츠머신 3 80 남성용 스키 부츠 앤트러사이트/블랙/화이트 M25....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8923257213",
-        "sizes": [
-          "255"
-        ],
-        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -2981,9 +2528,9 @@
       },
       {
         "market": "auction",
-        "title": "노르디카 스키부츠 SPORTMACHINE 3 90 ST",
+        "title": "2000 엔 할인 쿠폰 발행 중 노르디카 스키 부츠 2025-2026 스포츠머신 3 90 스포츠 머신 저희",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370277",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F596221123",
         "sizes": [
           "250",
           "260",
@@ -2993,21 +2540,9 @@
       },
       {
         "market": "auction",
-        "title": "노르디카 스키부츠 SPORTMACHINE 3 90",
+        "title": "노르디카 스키부츠 SPORTMACHINE 3 90 ST",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370270",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "스키 부츠 부스터 스트랩 조절식 보온 노르디카 남성용 스포츠 머신 3 90 내구성....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8502645311",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370277",
         "sizes": [
           "250",
           "260",
@@ -3028,34 +2563,10 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "노르디카 스키부츠 스포츠머신 (2324 NORDICA SPORTMACHINE 3 100) - 스키 부츠",
-        "price": 3000,
-        "url": "https://www.coupang.com/vp/products/8156648388",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "gmarket",
         "title": "2526 노르디카 스키부츠 SPORTMACHINE 3 100 GW",
         "price": 621600,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830901407",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 스포츠머신 3 100 보아 스키부츠 (GW)",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370076",
         "sizes": [
           "250",
           "260",
@@ -3077,9 +2588,9 @@
       },
       {
         "market": "auction",
-        "title": "노르디카 스키부츠 SPORTMACHINE 3 100",
+        "title": "노르디카 스포츠머신 3 100 보아 스키부츠 (GW)",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370259",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370076",
         "sizes": [
           "250",
           "260",
@@ -3088,20 +2599,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "노르디카 SPORTMACHINE 3 100 GW 그립워크전용 스키 부츠 (flex 100 last 102), 265mm, 1개 - ....",
+        "market": "auction",
+        "title": "노르디카 스키부츠 SPORTMACHINE 3 100",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8475388919",
-        "sizes": [
-          "265"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "알파인 스키 장비 세트 노르디카 남성 스포츠 머신 3 100 내구성 따뜻한 단열 방....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7788908290",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370259",
         "sizes": [
           "250",
           "260",
@@ -3135,21 +2636,13 @@
       },
       {
         "market": "auction",
-        "title": "노르디카 23 스포츠머신 3 플렉스 110 중상급자용 /255",
+        "title": "2526 노르디카 스포츠머신 3 110 보아 스키부츠 (GW)",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D822702910",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370082",
         "sizes": [
-          "255"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 23 스포츠머신 3 플렉스 110 중상급자용 /260",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D822703142",
-        "sizes": [
-          "260"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 95.0
       },
@@ -3184,8 +2677,52 @@
         "url": "https://item.gmarket.co.kr/Item?goodscode=4262877804",
         "sizes": [
           "250",
+          "255",
           "260",
-          "270"
+          "270",
+          "275"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /250",
+        "price": 630280,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500320",
+        "sizes": [
+          "220",
+          "250",
+          "255",
+          "260",
+          "270",
+          "275",
+          "280"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /255",
+        "price": 630280,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500359",
+        "sizes": [
+          "220",
+          "250",
+          "255",
+          "260",
+          "270",
+          "275",
+          "280"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /265",
+        "price": 630280,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500441",
+        "sizes": [
+          "280"
         ],
         "match_score": 95.0
       },
@@ -3198,36 +2735,6 @@
           "250",
           "260",
           "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /250",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500320",
-        "sizes": [
-          "250"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /255",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500359",
-        "sizes": [
-          "255"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 2023 DOBERMANN GP 110 중상급스키부츠 /260",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E867500397",
-        "sizes": [
-          "260"
         ],
         "match_score": 95.0
       },
@@ -3254,30 +2761,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "K2 Snow 로스코 남성용 스노보드 부츠 블랙 M10 MY24 B230301001100 - 스키 부츠",
-        "price": 266000,
-        "url": "https://www.coupang.com/vp/products/8923393220",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "노르디카 스키부츠 도베르만 (2425 NORDICA DOBERMANN 5M BOOTS) - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8442515139",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
       }
     ],
     "in_stock": true
@@ -3296,18 +2779,6 @@
         "title": "노르디카 스키부츠 NORDICA DOBERMANN GP 140 (120-140 플렉스)",
         "price": 795000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830902544",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 스키부츠 NORDICA DOBERMANN GP 140 (120-140 플렉스)",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370325",
         "sizes": [
           "250",
           "260",
@@ -3416,18 +2887,6 @@
           "265"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "헤드 HEAD 스키 부츠 23 포뮬러 FORMULA X 스키 화 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8428455389",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
       }
     ],
     "in_stock": true
@@ -3441,18 +2900,6 @@
     "flex": 110,
     "instep": "normal",
     "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "헤드 HEAD 스키 부츠 2025 110 LTD MV GW BK 포뮬러 그립 워크 솔 24-25 스키 화 - 스키 부....",
-        "price": 4000,
-        "url": "https://www.coupang.com/vp/products/8428455666",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
       {
         "market": "gmarket",
         "title": "헤드 스키부츠 FORMULA 110 LTD MV GW BLACK",
@@ -3484,18 +2931,6 @@
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880385152",
         "sizes": [
           "255"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "헤드 HEAD 스키 부츠 맨즈 레이디스 FORMULA 110 MV GW 스키 화 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8428454474",
-        "sizes": [
-          "250",
-          "260",
-          "270"
         ],
         "match_score": 95.0
       }
@@ -3604,46 +3039,15 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "헤드 HEAD 남성 스키부츠 엣지 LYT 80 HV 2024모델 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7834137051",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "스키 부츠 헤드 엣지 LYT 80 HV 블랙 앤 옐로우 올 마운틴 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8458783062",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "헤드 HEAD 남성 BK YW LYT 스키부츠 엣지 80 275 1개 HV 2024모델 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8473943706",
-        "sizes": [
-          "275"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "gmarket",
         "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 265",
         "price": 637800,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4945512504",
         "sizes": [
-          "265"
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 80.0
       },
@@ -3653,51 +3057,62 @@
         "price": 637800,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4945512536",
         "sizes": [
+          "255",
+          "265",
+          "275",
           "285"
         ],
         "match_score": 80.0
       },
       {
         "market": "gmarket",
-        "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 295",
+        "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 255",
         "price": 637800,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4945512539",
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4945512496",
         "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "auction",
-        "title": "헤드 남성 전천후 스노보드 신발 EDGE LYT110",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F700524505",
-        "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 80.0
       },
       {
         "market": "auction",
         "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 255",
-        "price": 0,
+        "price": 637800,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F752349835",
         "sizes": [
-          "255"
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 80.0
       },
       {
         "market": "auction",
         "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 265",
-        "price": 0,
+        "price": 637800,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F752349838",
         "sizes": [
-          "265"
+          "255",
+          "265",
+          "275",
+          "285"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "auction",
+        "title": "헤드 남성 스키부츠 X27EDGE LYT 80HV 606430 - 블랙 275",
+        "price": 637800,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F752349839",
+        "sizes": [
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 80.0
       }
@@ -3725,47 +3140,13 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "헤드 HEAD 어른용 Edge LYT 100 스키 부츠 맨즈 스키 화 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8428455323",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 헤드 ]Conti 헤드 SCARPONI 남성 EDGE 100 BOA GW **** ******NERO",
-        "price": 0,
+        "price": 1015000,
         "url": "https://www.lotteon.com/p/product/LO2796957587",
         "sizes": [
           "250",
           "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "coupang",
-        "title": "헤드 HEAD 스키 부츠 남녀공용 2025모델 EDGE 100 HV - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8854329486",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "coupang",
-        "title": "Tour Edge 투어 엣지 바주카 270cc 티타늄 드라이버 105° 왼손잡이 LH 클럽 헤드 만 - ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8896367906",
-        "sizes": [
           "270"
         ],
         "match_score": 60.0
@@ -3788,7 +3169,14 @@
         "price": 618240,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830943381",
         "sizes": [
-          "240"
+          "250",
+          "255",
+          "260",
+          "265",
+          "270",
+          "275",
+          "280",
+          "285"
         ],
         "match_score": 60.0
       },
@@ -3797,6 +3185,18 @@
         "title": "헤드 26/27 스키부츠 엣지 110 HV GW 보아 그립워크 와이드핏 605320",
         "price": 782900,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4914515821",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 60.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 헤드 ]Conti 헤드 SCARPONI 남성 EDGE 110 HV GW 2027 605323GRIGIO",
+        "price": 988000,
+        "url": "https://www.lotteon.com/p/product/LO2789108886",
         "sizes": [
           "250",
           "260",
@@ -3827,18 +3227,6 @@
           "270"
         ],
         "match_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 헤드 ]Conti 헤드 SCARPONI 남성 EDGE 110 HV GW 2027 605323GRIGIO",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2789108886",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
       }
     ],
     "in_stock": true
@@ -3853,10 +3241,10 @@
     "instep": "low",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "2425 헤드 스키부츠 RAPTOR WCR 110 SC",
-        "price": 684000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830970013",
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
+        "price": 617500,
+        "url": "https://www.lotteon.com/p/product/LO2550703115",
         "sizes": [
           "250",
           "260",
@@ -3877,18 +3265,6 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550703115",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "emart",
         "title": "헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 110 SC (숏커프)",
         "price": 0,
@@ -3899,6 +3275,18 @@
           "270"
         ],
         "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 130S",
+        "price": 668660,
+        "url": "https://www.lotteon.com/p/product/LO2550703754",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
       },
       {
         "market": "gmarket",
@@ -3913,34 +3301,22 @@
         "match_score": 80.0
       },
       {
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
+        "price": 897400,
+        "url": "https://www.lotteon.com/p/product/LO2598853904",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
+      },
+      {
         "market": "auction",
         "title": "(프로암스키)헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660322565",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2425 RAPTOR WCR 130S",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550703754",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 레이싱 부츠 랩터 2526 RAPTOR WCR 130S PV",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598853904",
         "sizes": [
           "250",
           "260",
@@ -4079,10 +3455,10 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "헤드 26/27 스키부츠 칼리버 프로 110 LV GW 보아 그립위크 606250",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F723237214",
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 더블보아 부츠 칼리버 2526 HEAD KALIBER 110 MV GW BOA2",
+        "price": 874300,
+        "url": "https://www.lotteon.com/p/product/LO2612919966",
         "sizes": [
           "250",
           "260",
@@ -4091,10 +3467,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 더블보아 부츠 칼리버 2526 HEAD KALIBER 110 MV GW BOA2",
+        "market": "auction",
+        "title": "헤드 26/27 스키부츠 칼리버 프로 110 LV GW 보아 그립위크 606250",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2612919966",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F723237214",
         "sizes": [
           "250",
           "260",
@@ -4126,6 +3502,18 @@
     "flex": 115,
     "instep": "normal",
     "stock_offers": [
+      {
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 보아 부츠 칼리버 2526 HEAD KALIBER 120 MV GW BOA",
+        "price": 786870,
+        "url": "https://www.lotteon.com/p/product/LO2598853852",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
       {
         "market": "gmarket",
         "title": "(프로암스키)헤드 보아 부츠 칼리버 2526 HEAD KALIBER 120 MV GW BOA",
@@ -4175,18 +3563,6 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 보아 부츠 칼리버 2526 HEAD KALIBER 120 MV GW BOA",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598853852",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "emart",
         "title": "헤드 보아 부츠 칼리버 2526 HEAD KALIBER 120 MV GW BOA",
         "price": 0,
@@ -4222,10 +3598,10 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "auction",
-        "title": "(프로암스키)로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
+        "market": "lotteon",
+        "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
+        "price": 468000,
+        "url": "https://www.lotteon.com/p/product/LO2765679628",
         "sizes": [
           "250",
           "260",
@@ -4234,10 +3610,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
+        "market": "auction",
+        "title": "(프로암스키)로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 100 MV",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2765679628",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660204609",
         "sizes": [
           "250",
           "260",
@@ -4256,19 +3632,8 @@
     "volume": "LV",
     "flex": 110,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "lotteon",
-        "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 110 MV GW 25/25.5",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2765704748",
-        "sizes": [
-          "255"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Rossignol",
@@ -4280,19 +3645,9 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "auction",
-        "title": "(프로암스키)로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 120 MV GW 27/27.5",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205283",
-        "sizes": [
-          "275"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 로시뇰 ]로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 120 MV GW 27/27.5",
-        "price": 0,
+        "price": 549900,
         "url": "https://www.lotteon.com/p/product/LO2765679569",
         "sizes": [
           "275"
@@ -4301,9 +3656,19 @@
       },
       {
         "market": "auction",
-        "title": "(프로암스키)로시놀 하이 스피드 2526 ROSSIGNOL HI-SPEED 120 HV GW 26/26.5",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205290",
+        "title": "(프로암스키)로시놀 하이 스피드 프로 2526 ROSSIGNOL HI-SPEED PRO 120 MV GW 27/27.5",
+        "price": 611000,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205283",
+        "sizes": [
+          "275"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 로시뇰 ]로시놀 하이 스피드 2526 ROSSIGNOL HI-SPEED 120 HV GW 26/26.5",
+        "price": 485550,
+        "url": "https://www.lotteon.com/p/product/LO2765704831",
         "sizes": [
           "265"
         ],
@@ -4311,23 +3676,23 @@
       },
       {
         "market": "auction",
-        "title": "2526 로시놀 스키부츠 SPEED 120 HV + GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638374623",
+        "title": "(프로암스키)로시놀 하이 스피드 2526 ROSSIGNOL HI-SPEED 120 HV GW 26/26.5",
+        "price": 539500,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205290",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "220"
         ],
         "match_score": 60.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 로시뇰 ]로시놀 하이 스피드 2526 ROSSIGNOL HI-SPEED 120 HV GW 26/26.5",
+        "market": "auction",
+        "title": "로시놀 스키부츠 SPEED 120 HV + GW",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2765704831",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638374692",
         "sizes": [
-          "265"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 60.0
       }
@@ -4455,9 +3820,9 @@
     "stock_offers": [
       {
         "market": "auction",
-        "title": "Rossignol Vizion 4B 100 HV GW 스키 부츠 - 남성용 2024/2025",
+        "title": "Rossignol Vizion 4B Pro 100 MV GW 스키 부츠 - 남성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762196613",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762195794",
         "sizes": [
           "250",
           "260",
@@ -4467,9 +3832,9 @@
       },
       {
         "market": "auction",
-        "title": "Rossignol Vizion 4B Pro 100 MV GW 스키 부츠 - 남성용 2024/2025",
+        "title": "Rossignol Vizion 4B 100 HV GW 스키 부츠 - 남성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762195794",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762196613",
         "sizes": [
           "250",
           "260",
@@ -4486,28 +3851,6 @@
           "250",
           "260",
           "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Rossignol Vizion 4B Pro 100 MV GW 스키 부츠 - 남성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8400905954",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Rossignol 로시뇰 비전 4B 프로 100 MV GW 남성용 스키 부츠 M265 MY25 RBN7050265 - 스키 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8921821785",
-        "sizes": [
-          "265"
         ],
         "match_score": 95.0
       }
@@ -4540,9 +3883,16 @@
         "price": 872500,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4913615334",
         "sizes": [
+          "240",
+          "245",
           "250",
+          "255",
           "260",
-          "270"
+          "265",
+          "270",
+          "275",
+          "280",
+          "285"
         ],
         "match_score": 95.0
       },
@@ -4690,6 +4040,18 @@
     "instep": "low",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 110",
+        "price": 560700,
+        "url": "https://www.lotteon.com/p/product/LO2562036531",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "달벨로 스키부츠 DRS 110",
         "price": 619200,
@@ -4730,18 +4092,6 @@
         "title": "달벨로 스키부츠 DRS 110",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372767",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 110",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2562036531",
         "sizes": [
           "250",
           "260",
@@ -4797,6 +4147,18 @@
     "instep": "low",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
+        "price": 756000,
+        "url": "https://www.lotteon.com/p/product/LO2562036569",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "2526 달벨로 스키부츠 DRS 130",
         "price": 907200,
@@ -4813,18 +4175,6 @@
         "title": "2526 달벨로 스키부츠 DRS 130",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372757",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "달벨로 레이싱 부츠 2526 DALBELLO DRS 130",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2562036569",
         "sizes": [
           "250",
           "260",
@@ -4856,10 +4206,10 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "DALBELLO 달벨로 VELOCE MAX GW 90 MS 스키 부츠",
-        "price": 580000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=3391860054",
+        "market": "lotteon",
+        "title": "달벨로 올마운틴 부츠 2425 DALBELLO VELOCE 90/100 GW",
+        "price": 339300,
+        "url": "https://www.lotteon.com/p/product/LO2551033673",
         "sizes": [
           "250",
           "260",
@@ -4881,9 +4231,9 @@
       },
       {
         "market": "gmarket",
-        "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
-        "price": 700000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4183028647",
+        "title": "DALBELLO 달벨로 VELOCE MAX GW 90 MS 스키 부츠",
+        "price": 580000,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=3391860054",
         "sizes": [
           "250",
           "260",
@@ -4894,12 +4244,25 @@
       {
         "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE MAX GW 90 MS 스키 부츠",
-        "price": 0,
+        "price": 580000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798673013",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265",
+          "275",
+          "285"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "gmarket",
+        "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
+        "price": 700000,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4183028647",
+        "sizes": [
+          "255",
+          "265",
+          "275"
         ],
         "match_score": 95.0
       },
@@ -4907,31 +4270,7 @@
         "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE 90 GW 스키 부츠",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692619",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[셀시우스] DALBELLO 달벨로 VELOCE MAX GW 90 MS 스키 부츠",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LI2495533453",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "달벨로 올마운틴 부츠 2425 DALBELLO VELOCE 90/100 GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2551033673",
+        "url": "https://itempage3.auction.co.kr/info/warning.html",
         "sizes": [
           "250",
           "260",
@@ -4952,34 +4291,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "DALBELLO 달벨로 VELOCE 90 GW 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7774000953",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE MAX LTD MS 스키 부츠",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798672910",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "DALBELLO 달벨로 VELOCE MAX LTD MS 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7774000521",
         "sizes": [
           "250",
           "260",
@@ -5052,18 +4367,6 @@
         "title": "DALBELLO 달벨로 VELOCE 100 GW MS 스키 부츠",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692686",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[셀시우스][셀시우스] DALBELLO 달벨로 VELOCE 100 GW MS 스키 부츠",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LI2495533497",
         "sizes": [
           "250",
           "260",
@@ -5169,18 +4472,6 @@
       },
       {
         "market": "auction",
-        "title": "2526 달벨로 싱글 보아 스키 부츠 VELOCE SPACE 120",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372686",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "2526 달벨로 스키부츠 VELOCE SPACE 120 듀얼보아",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372711",
@@ -5196,6 +4487,18 @@
         "title": "달벨로 벨로체 스페이스 120 듀얼 보아 스키부츠",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F712362399",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "2526 달벨로 싱글 보아 스키 부츠 VELOCE SPACE 120",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638372686&__cf_chl_rt_tk=CrAOQDMsruANwdy6HvF5vut-Ia9jHRuvgfI8p7HKcbF3oAxN7If7M1hXSYS_CqDowic5mfBqx0US1iyEScBBRWVtz1jqG_JYsi66CjM6UrwQuSalnDxDP2TtFkp5AL8Zmj6SAhubMEqfaRT0wLryrQbpV-S-l0oo4g",
         "sizes": [
           "250",
           "260",
@@ -5240,45 +4543,21 @@
         "match_score": 95.0
       },
       {
-        "market": "gmarket",
-        "title": "(현대Hmall)DALBELLO 달벨로 VELOCE MAX GW 80 MS 스키 부츠",
-        "price": 480000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4269004583",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "DALBELLO 달벨로 VELOCE MAX GW 80 MS 스키 부츠",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692433",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠",
-        "price": 0,
+        "price": 410000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692498",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "255",
+          "265",
+          "275"
         ],
         "match_score": 95.0
       },
       {
         "market": "lotteon",
         "title": "[셀시우스] DALBELLO 달벨로 VELOCE MAX GW 80 MS 스키 부츠",
-        "price": 0,
+        "price": 451200,
         "url": "https://www.lotteon.com/p/product/LI2495533632",
         "sizes": [
           "250",
@@ -5288,14 +4567,26 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "DALBELLO 달벨로 VELOCE MAX 75 MS 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7773993509",
+        "market": "gmarket",
+        "title": "(현대Hmall)DALBELLO 달벨로 VELOCE MAX GW 80 MS 스키 부츠",
+        "price": 480000,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4269004583",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "265",
+          "275",
+          "285"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "DALBELLO 달벨로 VELOCE MAX GW 80 MS 스키 부츠",
+        "price": 480000,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692433",
+        "sizes": [
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 95.0
       },
@@ -5480,18 +4771,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "마샬 엠버튼 II 휴대용 블루투스 스피커를 위한 허미셸 실리콘 케이스 교체 - 보....",
-        "price": 332000,
-        "url": "https://www.coupang.com/vp/products/8606832812",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
       }
     ],
     "in_stock": true
@@ -5578,18 +4857,6 @@
       },
       {
         "market": "auction",
-        "title": "2425시즌 케이투 보아 스키 부츠 K2 BOOTS RECON 130 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953875442",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "2026시즌 케이투 보아 스키 부츠 K2 BOOTS RECON 130 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F657679506",
@@ -5601,34 +4868,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "2324시즌 케이투 보아 스키 부츠 K2 BOOTS RECON 130 BOA (1회 디테일 부츠 피팅 무료) - ....",
+        "market": "auction",
+        "title": "2425시즌 케이투 보아 스키 부츠 K2 BOOTS RECON 130 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8209823482",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 케이투 보아 스키 부츠 K2 BOOTS RECON 130 BOA 이월 스키부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8699028255",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2324시즌 케이투 스키 부츠 K2 BOOTS RECON 130 MV (1회 디테일 부츠 피팅 무료) - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8211305753",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953875442",
         "sizes": [
           "250",
           "260",
@@ -5717,20 +4960,8 @@
       {
         "market": "auction",
         "title": "K2 BFC 100 BOA 스키 부츠 - 남성용 2024/2025",
-        "price": 0,
+        "price": 1007200,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762201754",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "K2 BFC 100 BOA 스키 부츠 - 남성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8328437298",
         "sizes": [
           "250",
           "260",
@@ -5864,9 +5095,11 @@
         "price": 1080000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4851423390",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "245",
+          "255",
+          "265",
+          "275",
+          "285"
         ],
         "match_score": 95.0
       },
@@ -5874,7 +5107,7 @@
         "market": "auction",
         "title": "K2 Mindbender 120 BOA 스키 부츠 - 남성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762201227",
+        "url": "https://itempage3.auction.co.kr/info/warning.html",
         "sizes": [
           "250",
           "260",
@@ -5887,18 +5120,6 @@
         "title": "2026시즌 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 120 BOA 투어링가능 1회 이너 아웃셀 디테일피팅 무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659043682",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 120 BOA 투어링가능(1회 디테일 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8698890297",
         "sizes": [
           "250",
           "260",
@@ -5934,7 +5155,7 @@
         "market": "auction",
         "title": "K2 Mindbender 130 BOA 스키 부츠 - 남성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200851",
+        "url": "https://itempage3.auction.co.kr/info/warning.html",
         "sizes": [
           "250",
           "260",
@@ -5965,43 +5186,8 @@
     "volume": "HV",
     "flex": 70,
     "instep": "high",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "2324시즌 케이투 스키 세트 K2 DISRUPTION 76X+METHOD SKI SET - 스키 풀세트",
-        "price": 2000000,
-        "url": "https://www.coupang.com/vp/products/8892946569",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "2324시즌 케이투 스키부츠 K2 BOOTS METHOD 풀틸트 KICKER (1회 디테일 부츠 피팅 무료) ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8214686190",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "케이투 K2 Method Mens Ski Boots 27.5 119755 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8505117211",
-        "sizes": [
-          "275"
-        ],
-        "match_score": 80.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "K2",
@@ -6034,18 +5220,6 @@
     "flex": 100,
     "instep": "high",
     "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "2425시즌 케이투 스키부츠 K2 BOOTS METHOD B&amp;E 풀틸트 B&amp;E PRO - 스키 부츠",
-        "price": 3000,
-        "url": "https://www.coupang.com/vp/products/8404850583",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
       {
         "market": "emart",
         "title": "케이투 스키 부츠 2025 K2 METHOD PRO 방법 프로 그립 워크 솔 폭넓",
@@ -6157,21 +5331,8 @@
     "volume": "HV",
     "flex": 80,
     "instep": "high",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "피셔 프라이스 수드 글로우 해마 핑크 - 기타멜로디완구",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8436834408",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Fischer",
@@ -6216,22 +5377,27 @@
     "instep": "low",
     "stock_offers": [
       {
-        "market": "gmarket",
+        "market": "auction",
         "title": "2425 피셔 스키부츠 RC4 PODIUM LT 110",
         "price": 691200,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830937255",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391150",
         "sizes": [
-          "250",
+          "220",
+          "225",
+          "230",
+          "235",
+          "240",
+          "245",
           "260",
-          "270"
+          "265"
         ],
         "match_score": 95.0
       },
       {
-        "market": "auction",
+        "market": "gmarket",
         "title": "2425 피셔 스키부츠 RC4 PODIUM LT 110",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391150",
+        "price": 691200,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4830937255",
         "sizes": [
           "250",
           "260",
@@ -6288,34 +5454,23 @@
     "instep": "low",
     "stock_offers": [
       {
+        "market": "auction",
+        "title": "피셔 스키부츠 RC4 120 HV VAC GW OCEAN",
+        "price": 654000,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391227",
+        "sizes": [
+          "250",
+          "255",
+          "260",
+          "265"
+        ],
+        "match_score": 60.0
+      },
+      {
         "market": "gmarket",
         "title": "피셔 스키부츠 RC4 120 HV VAC GW OCEAN",
         "price": 654000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830937311",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "coupang",
-        "title": "피셔 보아 스키 부츠 (2425 FISCHER RC4 120 MV BOA VAC GW) - 스키 부츠",
-        "price": 1789000,
-        "url": "https://www.coupang.com/vp/products/8415403225",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "auction",
-        "title": "피셔 스키부츠 RC4 120 HV VAC GW OCEAN",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638391227",
         "sizes": [
           "250",
           "260",
@@ -6356,21 +5511,8 @@
     "volume": "MV",
     "flex": 100,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "폴라리스 레인저 900 크루 올 옵션 20142016 ModTRS84433 후륜 허브 키트용 자동차 부....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8459259269",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Fischer",
@@ -6391,21 +5533,8 @@
     "volume": "MV",
     "flex": 120,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Fischer650 피셔 레인저 120 스키 부츠 29.5 11.5 남성용 Vac7 U17017 검은색 노란색 - 스....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9294676886",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Fischer",
@@ -6452,7 +5581,7 @@
       {
         "market": "lotteon",
         "title": "[ 아토믹 ]Conti 아토믹 스키 부츠 HAWX ULTRA 95 S W GW 100146626614000",
-        "price": 0,
+        "price": 903000,
         "url": "https://www.lotteon.com/p/product/PD70728515",
         "sizes": [
           "250",
@@ -6478,18 +5607,6 @@
         "title": "[ 아토믹 ] HAWX ULTRA 115 S W GW 4705898",
         "price": 0,
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700530891",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Atomic2026 아토믹 호크스 울트라 XTD 115 보아 여성용 스키 부츠 AE5033060 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9294171892",
         "sizes": [
           "250",
           "260",
@@ -6534,6 +5651,30 @@
     "instep": "normal",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임W 2122 ATOMIC HAWX PRIME W",
+        "price": 240000,
+        "url": "https://www.lotteon.com/p/product/LO2397252565",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
+        "price": 302400,
+        "url": "https://www.lotteon.com/p/product/LO2562054425",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
+      },
+      {
         "market": "gmarket",
         "title": "(프로암스키)아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
         "price": 336000,
@@ -6546,21 +5687,9 @@
         "match_score": 80.0
       },
       {
-        "market": "auction",
-        "title": "(프로암스키)아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205121",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 아토믹 ]Conti 아토믹 여성 스키 부츠 HAWX PRIME 95X 2026 AE5033240BIANCONERO",
-        "price": 0,
+        "price": 681000,
         "url": "https://www.lotteon.com/p/product/PD72263715",
         "sizes": [
           "250",
@@ -6570,22 +5699,10 @@
         "match_score": 80.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
+        "market": "auction",
+        "title": "(프로암스키)아토믹 여성 부츠 혹스프라임 2021 ATOMIC HAWX PRIME 85W",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2562054425",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임W 2122 ATOMIC HAWX PRIME W",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2397252565",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660205121",
         "sizes": [
           "250",
           "260",
@@ -6618,10 +5735,10 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "아토믹 HAWX 프라임 85 BOA 여성용 스키 부츠",
-        "price": 2751200,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4625416337",
+        "market": "lotteon",
+        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임 2425 ATOMIC HAWX PRIME 85 W GW BLK/STONE",
+        "price": 390000,
+        "url": "https://www.lotteon.com/p/product/LO2551032506",
         "sizes": [
           "250",
           "260",
@@ -6630,10 +5747,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 아토믹 ] 아토믹 여성 부츠 혹스프라임 2425 ATOMIC HAWX PRIME 85 W GW BLK/STONE",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2551032506",
+        "market": "gmarket",
+        "title": "아토믹 HAWX 프라임 85 BOA 여성용 스키 부츠",
+        "price": 2751200,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4625416337",
         "sizes": [
           "250",
           "260",
@@ -6655,33 +5772,9 @@
     "stock_offers": [
       {
         "market": "gmarket",
-        "title": "2425 아토믹 HAWX PRIME 95 W GW 스키부츠",
-        "price": 489600,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830953821",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "gmarket",
         "title": "2526 아토믹 스키부츠 HAWX PRIME 95 W 보아부츠",
         "price": 672000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4830953758",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "2425 아토믹 HAWX PRIME 95 W GW 스키부츠",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400678",
         "sizes": [
           "250",
           "260",
@@ -6702,10 +5795,10 @@
         "match_score": 95.0
       },
       {
-        "market": "emart",
-        "title": "[ 아토믹 ] HAWX PRIME 95 BOA W",
+        "market": "auction",
+        "title": "2425 아토믹 HAWX PRIME 95 W GW 스키부츠",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000750296755",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400678",
         "sizes": [
           "250",
           "260",
@@ -6722,6 +5815,18 @@
           "235"
         ],
         "match_score": 95.0
+      },
+      {
+        "market": "emart",
+        "title": "[ 아토믹 ] HAWX PRIME 95 BOA W",
+        "price": 0,
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000750296755",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -6734,21 +5839,8 @@
     "volume": "MV",
     "flex": 105,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Atomic Hawx Prime 105 S BOA W GW 스키 부츠 - 여성용 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8415977798",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Atomic",
@@ -6841,18 +5933,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "Atomic Hawx Magna 85 W GW 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8335764835",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -6891,22 +5971,10 @@
         "match_score": 95.0
       },
       {
-        "market": "gmarket",
-        "title": "아토믹 스키부츠 레드스터 HAWX MAGNA 95 W GW WHT/SILVER",
-        "price": 481800,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830953879",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "auction",
-        "title": "아토믹 스키부츠 HAWX MAGNA PRO W GW BLK/VAPOR 여성",
+        "title": "아토믹 스키부츠 레드스터 HAWX MAGNA 95 W GW WHT/SILVER",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400687",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400695",
         "sizes": [
           "250",
           "260",
@@ -6928,9 +5996,9 @@
       },
       {
         "market": "auction",
-        "title": "아토믹 스키부츠 레드스터 HAWX MAGNA 95 W GW WHT/SILVER",
+        "title": "아토믹 스키부츠 HAWX MAGNA PRO W GW BLK/VAPOR 여성",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400695",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638400687",
         "sizes": [
           "250",
           "260",
@@ -7271,6 +6339,16 @@
     "instep": "normal",
     "stock_offers": [
       {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 여성 부츠 마하스포츠 2122 MACH SPORT MV 85W BK 225",
+        "price": 272250,
+        "url": "https://www.lotteon.com/p/product/LO2397252430",
+        "sizes": [
+          "225"
+        ],
+        "match_score": 95.0
+      },
+      {
         "market": "gmarket",
         "title": "(프로암스키)테크니카 여성 부츠 마하스포츠 2122 MACH SPORT MV 85W BK 225",
         "price": 302500,
@@ -7293,26 +6371,6 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "(프로암스키)테크니카 여성 부츠 마하스포츠 2122 MACH SPORT MV 85W BK 225",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825401",
-        "sizes": [
-          "225"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 여성 부츠 마하스포츠 2122 MACH SPORT MV 85W BK 225",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2397252430",
-        "sizes": [
-          "225"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "emart",
         "title": "테크니카 여성 부츠 마하스포츠 2122 MACH SPORT MV 85W BK 225",
         "price": 0,
@@ -7328,6 +6386,16 @@
         "price": 534000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4852311907",
         "sizes": [
+          "235"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
+        "price": 534000,
+        "url": "https://www.lotteon.com/p/product/LO2598853807",
+        "sizes": [
           "250",
           "260",
           "270"
@@ -7337,8 +6405,30 @@
       {
         "market": "auction",
         "title": "(프로암스키)테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
-        "price": 0,
+        "price": 630000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825178",
+        "sizes": [
+          "245"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
+        "price": 630000,
+        "url": "https://www.lotteon.com/p/product/LO2397248514",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "auction",
+        "title": "(프로암스키)테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/info/warning.html",
         "sizes": [
           "250",
           "260",
@@ -7350,43 +6440,7 @@
         "market": "auction",
         "title": "(프로암스키)테크니카 여성 2526 TECNICA MACH1 MV 95W TD GW",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825382",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 여성 2425 TECNICA MACH1 LV 95W TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598853807",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 여성 부츠 2425 TECNICA MACH1 LV 105W TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2397248514",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "emart",
-        "title": "테크니카 여성 부츠 2324 TECNICA MACH1 MV 95W TD GW",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880032840",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825382&__cf_chl_rt_tk=Cj3eZsP9xoiyxR_n-xMQlnXIPy0mMPGAvr7veZydKWoSKm7Hb3-vni7RiEsHauZk0TDMkIxxFWC91EXa0NkWbZzCfq_n1z0ToGQai7AXBdO1PQNDo_FywJQ75ef0M7yiiAzOnTI-fTuzCd7H_0FJO6oxV22qjxVTmA",
         "sizes": [
           "250",
           "260",
@@ -7405,6 +6459,18 @@
           "270"
         ],
         "match_score": 80.0
+      },
+      {
+        "market": "emart",
+        "title": "테크니카 여성 부츠 2324 TECNICA MACH1 MV 95W TD GW",
+        "price": 0,
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880032840",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 80.0
       }
     ],
     "in_stock": true
@@ -7417,19 +6483,8 @@
     "volume": "LV",
     "flex": 95,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Tecnica 테크니카 MACH1 HV 95 W 여성용 알파인 스키 부츠 잉크 블루 폭 235 201609G1D34235....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922040759",
-        "sizes": [
-          "235"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Tecnica",
@@ -7551,20 +6606,10 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "(프로암스키)테크니카 여성 보아 2425 TECNICA MACH BOA MV 85W GW",
-        "price": 611000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4852310036",
-        "sizes": [
-          "260"
-        ],
-        "match_score": 45.0
-      },
-      {
-        "market": "auction",
-        "title": "(프로암스키)테크니카 여성 보아 2425 TECNICA MACH BOA MV 85W GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825144",
+        "market": "lotteon",
+        "title": "[ 테크니카 ] 테크니카 여성 부츠 2324 TECNICA MACH 1 MV 95W TD GW",
+        "price": 400950,
+        "url": "https://www.lotteon.com/p/product/LO2383206136",
         "sizes": [
           "250",
           "260",
@@ -7575,7 +6620,7 @@
       {
         "market": "lotteon",
         "title": "[ 테크니카 ] 테크니카 여성 보아 2425 TECNICA MACH BOA MV 85W GW",
-        "price": 0,
+        "price": 564000,
         "url": "https://www.lotteon.com/p/product/LO2584986235",
         "sizes": [
           "250",
@@ -7585,14 +6630,23 @@
         "match_score": 45.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 테크니카 ] 테크니카 여성 부츠 2324 TECNICA MACH 1 MV 95W TD GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2383206136",
+        "market": "auction",
+        "title": "(프로암스키)테크니카 여성 보아 2425 TECNICA MACH BOA MV 85W GW",
+        "price": 611000,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825144",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "235",
+          "245"
+        ],
+        "match_score": 45.0
+      },
+      {
+        "market": "gmarket",
+        "title": "(프로암스키)테크니카 여성 보아 2425 TECNICA MACH BOA MV 85W GW",
+        "price": 611000,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4852310036",
+        "sizes": [
+          "260"
         ],
         "match_score": 45.0
       }
@@ -7626,9 +6680,14 @@
         "price": 482400,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4831010199",
         "sizes": [
+          "220",
+          "225",
+          "230",
+          "235",
+          "240",
+          "245",
           "250",
-          "260",
-          "270"
+          "255"
         ],
         "match_score": 95.0
       },
@@ -7637,18 +6696,6 @@
         "title": "2425 테크니카 스키부츠 MACH SPORT HV 75 W GW 여성",
         "price": 482400,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4831010197",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "테크니카 여성 스키부츠 MACH SPORT HV RT W GW",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448393",
         "sizes": [
           "250",
           "260",
@@ -7679,6 +6726,18 @@
           "270"
         ],
         "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "테크니카 여성 스키부츠 MACH SPORT HV RT W GW",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448393",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -7691,21 +6750,8 @@
     "volume": "MV",
     "flex": 85,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "테크니카 스키부츠 여성용 (TECNICA MACH SPORT HV 85 W) 이월 스키부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9005979514",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Tecnica",
@@ -7742,9 +6788,9 @@
       },
       {
         "market": "auction",
-        "title": "2526 테크니카 여성 스키부츠 MACH BOA HV 95 W GW - 옥션",
+        "title": "2526 테크니카 여성 스키부츠 MACH BOA MV 95 W GW - 옥션",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448404",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448412",
         "sizes": [
           "250",
           "260",
@@ -7754,9 +6800,9 @@
       },
       {
         "market": "auction",
-        "title": "2526 테크니카 여성 스키부츠 MACH BOA MV 95 W GW - 옥션",
+        "title": "2526 테크니카 여성 스키부츠 MACH BOA HV 95 W GW - 옥션",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448412",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638448404",
         "sizes": [
           "250",
           "260",
@@ -7830,21 +6876,8 @@
     "volume": "LV",
     "flex": 95,
     "instep": "low",
-    "stock_offers": [
-      {
-        "market": "emart",
-        "title": "[랑쥬] SHADOW 95 W MV GW 6809770",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000753023312",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Lange",
@@ -7865,21 +6898,8 @@
     "volume": "LV",
     "flex": 115,
     "instep": "low",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "[관부가세포함] Lange Shadow 115 W LV 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8299309507",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Lange",
@@ -8023,6 +7043,23 @@
     "instep": "high",
     "stock_offers": [
       {
+        "market": "auction",
+        "title": "2526 랑게 스키부츠 CONCEPT 9 GW (플렉스90/발볼 103mm)",
+        "price": 613200,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396611",
+        "sizes": [
+          "240",
+          "245",
+          "260",
+          "265",
+          "270",
+          "275",
+          "280",
+          "285"
+        ],
+        "match_score": 80.0
+      },
+      {
         "market": "gmarket",
         "title": "2526 랑게 스키부츠 CONCEPT 9 GW (플렉스90/발볼 103mm)",
         "price": 613200,
@@ -8060,18 +7097,6 @@
       },
       {
         "market": "auction",
-        "title": "2526 랑게 스키부츠 CONCEPT 9 GW (플렉스90/발볼 103mm)",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396611",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "auction",
         "title": "2526 랑게 스키부츠 CONCEPT 12 GW BOA (보아부츠/발볼 103mm)",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638396620",
@@ -8084,9 +7109,9 @@
       },
       {
         "market": "auction",
-        "title": "2526 랑게 여성 스키부츠 CONCEPT 8.5 W GW (발볼 103mm)",
+        "title": "2526 랑게 여성 스키부츠 CONCEPT 7.5 W GW (발볼 103mm)",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409525",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638409522",
         "sizes": [
           "250",
           "260",
@@ -8138,29 +7163,8 @@
     "volume": "LV",
     "flex": 85,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 프로머신 85W 여성용 스키 부츠 블랙/화이트/그린 W265 MY24 050F5403Q....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922276162",
-        "sizes": [
-          "265"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 프로머신 95W 여성용 스키 부츠 블랙/앤트러사이트/블루 W235 MY24 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8921998011",
-        "sizes": [
-          "235"
-        ],
-        "match_score": 80.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Nordica",
@@ -8210,6 +7214,16 @@
         "price": 350000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4852309378",
         "sizes": [
+          "230"
+        ],
+        "match_score": 80.0
+      },
+      {
+        "market": "lotteon",
+        "title": "노르디카 부츠 스피드머쉰 105W 여성 보아 2425 SPEEDMACHINE 3 BOA 105W [GW]",
+        "price": 594000,
+        "url": "https://www.lotteon.com/p/product/LO2550704265",
+        "sizes": [
           "250",
           "260",
           "270"
@@ -8229,32 +7243,10 @@
         "match_score": 80.0
       },
       {
-        "market": "lotteon",
+        "market": "emart",
         "title": "노르디카 부츠 스피드머쉰 105W 여성 보아 2425 SPEEDMACHINE 3 BOA 105W [GW]",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550704265",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 스피드머신 75W 여성용 스키 부츠 블랙/앤트러사이트/퍼플 폭 235....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922934187",
-        "sizes": [
-          "235"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "노르디카 여성용 스피드머신 75W 내구성이 뛰어난 보온 단열 방수 고성능 올마....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8511431644",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029294",
         "sizes": [
           "250",
           "260",
@@ -8267,28 +7259,6 @@
         "title": "노르디카 여성 부츠 2223 스피드머쉰 85W SPEEDMACHINE 3 85W [GW]",
         "price": 0,
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029138",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "Nordica 노르디카 스피드머신 3 85W 여성용 스키 부츠 화이트/블랙/앤트러사이트 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922286860",
-        "sizes": [
-          "265"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "emart",
-        "title": "노르디카 부츠 스피드머쉰 105W 여성 보아 2425 SPEEDMACHINE 3 BOA 105W [GW]",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880029294",
         "sizes": [
           "250",
           "260",
@@ -8310,9 +7280,9 @@
     "stock_offers": [
       {
         "market": "emart",
-        "title": "[ 노르디카 ] SPEEDMACHINE 3 85 W GW 4691746",
+        "title": "[ 노르디카 ] SPEEDMACHINE 3 85 W GW 4691745",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700550680",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700550675",
         "sizes": [
           "250",
           "260",
@@ -8322,9 +7292,9 @@
       },
       {
         "market": "emart",
-        "title": "[ 노르디카 ] SPEEDMACHINE 3 85 W GW 4691745",
+        "title": "[ 노르디카 ] SPEEDMACHINE 3 85 W GW 4691746",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700550675",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000700550680",
         "sizes": [
           "250",
           "260",
@@ -8376,21 +7346,8 @@
     "volume": "HV",
     "flex": 75,
     "instep": "high",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Nordica Sportmachine 3 75 W 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8416059921",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Nordica",
@@ -8468,18 +7425,6 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "Rome 로마 보데가 BOA 여성용 스노보드 부츠 블랙/틸 W75 MY25 RO2535BOD075BK - 스키 부....",
-        "price": 16340,
-        "url": "https://www.coupang.com/vp/products/8927270597",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
         "market": "gmarket",
         "title": "노르디카 스키부츠 THE CRUISE",
         "price": 346800,
@@ -8498,54 +7443,6 @@
         "url": "https://item.gmarket.co.kr/Item?goodscode=4232387825",
         "sizes": [
           "290"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "auction",
-        "title": "노르디카 스키부츠 THE CRUISE",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638370256",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "auction",
-        "title": "NORDICA THE CRUISE S W 여성용 스키 부츠",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E811024411",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "노르디카 THE CRUISE S W 여성용 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8475375480",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "노르디카 스키부츠 THE CRUISE NORDICA - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8444134194",
-        "sizes": [
-          "250",
-          "260",
-          "270"
         ],
         "match_score": 80.0
       }
@@ -8574,21 +7471,9 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "(프로암스키)노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659825056",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "노르디카 여성 부츠 더 크루즈 75W 2425 THE CRUISE 75 W",
-        "price": 0,
+        "price": 336000,
         "url": "https://www.lotteon.com/p/product/LO2551035479",
         "sizes": [
           "250",
@@ -8655,10 +7540,10 @@
     "instep": "normal",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "(프로암스키)헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
-        "price": 627900,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4852820209",
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 여성 하이퍼포먼스 부츠 포뮬라 2425 HEAD FORMULA 95 W MV GW",
+        "price": 575250,
+        "url": "https://www.lotteon.com/p/product/LO2550703673",
         "sizes": [
           "250",
           "260",
@@ -8667,10 +7552,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 여성 하이퍼포먼스 부츠 포뮬라 2425 HEAD FORMULA 95 W MV GW",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550703673",
+        "market": "gmarket",
+        "title": "(프로암스키)헤드 여성 하이퍼포먼스 부츠 포뮬라 2526 HEAD FORMULA 95 W LV GW",
+        "price": 627900,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4852820209",
         "sizes": [
           "250",
           "260",
@@ -8806,21 +7691,9 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "gmarket",
-        "title": "헤드 스키부츠 EDGE LYT 65 W HV 여성",
-        "price": 366000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=4830970067",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "auction",
         "title": "헤드 스키 부츠 엣지 LYT 65 W 여성 알파인 스키화 보온 편안한 착화감",
-        "price": 0,
+        "price": 1327000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F738486672",
         "sizes": [
           "250",
@@ -8866,10 +7739,10 @@
         "match_score": 80.0
       },
       {
-        "market": "auction",
+        "market": "gmarket",
         "title": "2425 헤드 여성 스키부츠 EDGE LYT RX W HV WHITE",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408928",
+        "price": 388800,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=4830970027",
         "sizes": [
           "250",
           "260",
@@ -8878,24 +7751,14 @@
         "match_score": 80.0
       },
       {
-        "market": "coupang",
-        "title": "HEAD Head - 여성용 엣지 LYT 7 W R Hv 그레이 스키 부츠 사이즈 37 - 보드 바인딩",
+        "market": "auction",
+        "title": "헤드 스키부츠 여성 EDGE LYT 70W",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8668716887",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638408955",
         "sizes": [
           "250",
           "260",
           "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "헤드 엣지 LYT 그레이) 여성 알파인 스키 65W 부츠 (25.5 - 보드 바인딩",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/9172212405",
-        "sizes": [
-          "255"
         ],
         "match_score": 80.0
       }
@@ -8935,6 +7798,30 @@
         "match_score": 60.0
       },
       {
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 여성 올마운틴 부츠 엣지 2425 HEAD EDGE 85 W HV",
+        "price": 473200,
+        "url": "https://www.lotteon.com/p/product/LO2550703101",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 60.0
+      },
+      {
+        "market": "lotteon",
+        "title": "[ 헤드 ] 헤드 여성 보아 부츠 엣지 2526 HEAD EDGE 85 W HV BOA",
+        "price": 725900,
+        "url": "https://www.lotteon.com/p/product/LO2598857139",
+        "sizes": [
+          "250",
+          "260",
+          "270"
+        ],
+        "match_score": 60.0
+      },
+      {
         "market": "auction",
         "title": "(프로암스키)헤드 여성 올마운틴 부츠 엣지 2425 HEAD EDGE 85 W HV",
         "price": 0,
@@ -8947,22 +7834,10 @@
         "match_score": 60.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 여성 보아 부츠 엣지 2526 HEAD EDGE 85 W HV BOA",
+        "market": "emart",
+        "title": "헤드 여성 보아 부츠 엣지 2526 HEAD EDGE 85 W HV BOA",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2598857139",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "lotteon",
-        "title": "[ 헤드 ] 헤드 여성 올마운틴 부츠 엣지 2425 HEAD EDGE 85 W HV",
-        "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2550703101",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384801",
         "sizes": [
           "250",
           "260",
@@ -8975,18 +7850,6 @@
         "title": "헤드 여성 올마운틴 부츠 엣지 2425 HEAD EDGE 85 W HV",
         "price": 0,
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880385096",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "emart",
-        "title": "헤드 여성 보아 부츠 엣지 2526 HEAD EDGE 85 W HV BOA",
-        "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000880384801",
         "sizes": [
           "250",
           "260",
@@ -9220,18 +8083,6 @@
       },
       {
         "market": "auction",
-        "title": "(프로암스키)로시놀 여성 부츠 2122 ROSSIGNOL PURE ELITE 70",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660190083",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "auction",
         "title": "2526 로시놀 여성 스키부츠 PURE 70",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638415851",
@@ -9243,12 +8094,14 @@
         "match_score": 60.0
       },
       {
-        "market": "coupang",
-        "title": "Rossignol 로시뇰 퓨어 70 여성용 스키 부츠 메탈 블랙 W225 MY24 RBL2350 225 - 스키 부츠",
+        "market": "auction",
+        "title": "(프로암스키)로시놀 여성 부츠 2122 ROSSIGNOL PURE ELITE 70",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8923043206",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660190083",
         "sizes": [
-          "225"
+          "250",
+          "260",
+          "270"
         ],
         "match_score": 60.0
       }
@@ -9265,21 +8118,9 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "auction",
-        "title": "(프로암스키)로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F676346709",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "lotteon",
         "title": "[ 로시뇰 ]로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
-        "price": 0,
+        "price": 487500,
         "url": "https://www.lotteon.com/p/product/LO2765705209",
         "sizes": [
           "250",
@@ -9289,10 +8130,10 @@
         "match_score": 95.0
       },
       {
-        "market": "lotteon",
-        "title": "[ 로시뇰 ]로시놀 여성 부츠 2223 ROSSIGNOL PURE PRO 80",
+        "market": "auction",
+        "title": "(프로암스키)로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 80",
         "price": 0,
-        "url": "https://www.lotteon.com/p/product/LO2217201475",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F676346709",
         "sizes": [
           "250",
           "260",
@@ -9314,9 +8155,9 @@
       },
       {
         "market": "auction",
-        "title": "로시뇰 골든 루스터 여성용 인레인 스키 부츠 PURE 80",
+        "title": "2526 로시놀 여성 스키부츠 PURE 80",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E764102487",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638415861",
         "sizes": [
           "250",
           "260",
@@ -9326,9 +8167,9 @@
       },
       {
         "market": "auction",
-        "title": "2526 로시놀 여성 스키부츠 PURE 80",
+        "title": "로시뇰 골든 루스터 여성용 인레인 스키 부츠 PURE 80",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638415861",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E764102487",
         "sizes": [
           "250",
           "260",
@@ -9349,22 +8190,25 @@
     "instep": "high",
     "stock_offers": [
       {
-        "market": "coupang",
-        "title": "스키부츠 ROSSIGNOL Golden Rooster 인레인 더블 보드 스키 신발 PURE PRO 90 - 스키 /보드....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8421790997",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
         "market": "gmarket",
         "title": "로시뇰 26/27 여성 스키부츠 퓨어 95 프로 보아 GW RBP2280 그립워크 화이트",
         "price": 795200,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4913625715",
+        "sizes": [
+          "230",
+          "235",
+          "240",
+          "245",
+          "250",
+          "255"
+        ],
+        "match_score": 60.0
+      },
+      {
+        "market": "auction",
+        "title": "로시뇰 26/27 여성 스키부츠 퓨어 95 프로 보아 GW RBP2280 그립워크 화이트",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F722218291",
         "sizes": [
           "250",
           "260",
@@ -9377,18 +8221,6 @@
         "title": "로시놀 스키부츠 PURE ELITE 90 여자",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638416091",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "auction",
-        "title": "로시뇰 26/27 여성 스키부츠 퓨어 95 프로 보아 GW RBP2280 그립워크 화이트",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F722218291",
         "sizes": [
           "250",
           "260",
@@ -9411,7 +8243,7 @@
       {
         "market": "lotteon",
         "title": "[ 로시뇰 ]로시놀 여성 부츠 2526 ROSSIGNOL PURE PRO 100 GW",
-        "price": 0,
+        "price": 578500,
         "url": "https://www.lotteon.com/p/product/LO2765704917",
         "sizes": [
           "250",
@@ -9434,9 +8266,9 @@
     "stock_offers": [
       {
         "market": "auction",
-        "title": "Rossignol Vizion 4B Pro 80 W GW 스키 부츠 - 여성용 2024/2025",
+        "title": "로시놀 스키부츠 VIZION 4B 80 W GW",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762194997",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638415967",
         "sizes": [
           "250",
           "260",
@@ -9446,9 +8278,9 @@
       },
       {
         "market": "auction",
-        "title": "로시놀 스키부츠 VIZION 4B 80 W GW",
+        "title": "Rossignol Vizion 4B Pro 80 W GW 스키 부츠 - 여성용 2024/2025",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638415967",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762194997",
         "sizes": [
           "250",
           "260",
@@ -9474,9 +8306,14 @@
         "price": 749300,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4913753013",
         "sizes": [
+          "220",
+          "225",
+          "230",
+          "235",
+          "240",
+          "245",
           "250",
-          "260",
-          "270"
+          "255"
         ],
         "match_score": 95.0
       },
@@ -9540,18 +8377,6 @@
       },
       {
         "market": "auction",
-        "title": "로시놀 스키부츠 PURE COMFORT 60 WHITE 여성",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638425338",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "로시놀 스키부츠 PURE COMFORT 60 BLACK 여성",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638425280",
@@ -9563,10 +8388,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "로시뇰 ROSSIGNOL 스키부츠 PURE COMFORT 60 - 스키 부츠",
+        "market": "auction",
+        "title": "로시놀 스키부츠 PURE COMFORT 60 WHITE 여성",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8427789487",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638425338",
         "sizes": [
           "250",
           "260",
@@ -9579,18 +8404,6 @@
         "title": "로시뇰 ROSSIGNOL 스키 부츠 여성용 2026 퓨어 컴포트 60 RBN8230",
         "price": 0,
         "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000761075883",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 60.0
-      },
-      {
-        "market": "coupang",
-        "title": "스키 부츠 로시뇰 여성용 퓨어 컴포트 60 내구성 경량 올마운틴 피스트 스노우 -....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8428659248",
         "sizes": [
           "250",
           "260",
@@ -9750,33 +8563,34 @@
       },
       {
         "market": "auction",
+        "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
+        "price": 480000,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798692363",
+        "sizes": [
+          "225",
+          "235",
+          "245",
+          "255"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
-        "price": 0,
+        "price": 580000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798672953",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "235",
+          "245",
+          "255"
         ],
         "match_score": 95.0
       },
       {
         "market": "auction",
-        "title": "2526 달벨로 여성 스키부츠 VELOCE MAX GW 70 W",
+        "title": "DALBELLO 달벨로 VELOCE 75 W GW POLAR 스키 부츠",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406270",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
-        "title": "2526 달벨로 여성 스키부츠 VELOCE MAX GW 80 W",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406274",
+        "url": "https://itempage3.auction.co.kr/info/warning.html",
         "sizes": [
           "250",
           "260",
@@ -9786,21 +8600,9 @@
       },
       {
         "market": "emart",
-        "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
+        "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797237",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7773992614",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797234",
         "sizes": [
           "250",
           "260",
@@ -9822,9 +8624,9 @@
       },
       {
         "market": "emart",
-        "title": "DALBELLO 달벨로 VELOCE MAX 70 W LS 스키 부츠",
+        "title": "DALBELLO 달벨로 VELOCE MAX 80 W LS 스키 부츠",
         "price": 0,
-        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797234",
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000572797237",
         "sizes": [
           "250",
           "260",
@@ -9858,18 +8660,6 @@
       },
       {
         "market": "gmarket",
-        "title": "DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
-        "price": 820000,
-        "url": "https://item.gmarket.co.kr/Item?goodscode=3391860158",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "gmarket",
         "title": "(현대Hmall)DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
         "price": 820000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4269004581",
@@ -9881,10 +8671,10 @@
         "match_score": 95.0
       },
       {
-        "market": "auction",
-        "title": "2526 달벨로 싱글보아 스키부츠 VELOCE SPACE 85 W",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406280",
+        "market": "gmarket",
+        "title": "DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
+        "price": 820000,
+        "url": "https://item.gmarket.co.kr/Item?goodscode=3391860158",
         "sizes": [
           "250",
           "260",
@@ -9895,8 +8685,19 @@
       {
         "market": "auction",
         "title": "DALBELLO 달벨로 VELOCE 85 W GW LS 스키 부츠",
-        "price": 0,
+        "price": 820000,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=D798673072",
+        "sizes": [
+          "235",
+          "245"
+        ],
+        "match_score": 95.0
+      },
+      {
+        "market": "auction",
+        "title": "2526 달벨로 싱글보아 스키부츠 VELOCE SPACE 85 W",
+        "price": 0,
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F638406280",
         "sizes": [
           "250",
           "260",
@@ -10023,18 +8824,6 @@
           "270"
         ],
         "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "DALBELLO VELOCE MAX 65 W BLACK/BLACK ( 달벨로 올마운틴 스키부츠 ) 이월 스키부츠 - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8709869786",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
       }
     ],
     "in_stock": true
@@ -10091,19 +8880,8 @@
     "volume": "MV",
     "flex": 85,
     "instep": "high",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "Dalbello Panterra 85 W LS 여성용 스키 부츠 블랙/오팔 그린 W245 MY24 D230600910245 - 스키 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8922424817",
-        "sizes": [
-          "245"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   },
   {
     "brand": "Dalbello",
@@ -10219,7 +8997,7 @@
       {
         "market": "auction",
         "title": "K2 Anthem 95 BOA 스키 부츠 - 여성용 2024/2025",
-        "price": 0,
+        "price": 1168300,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200089",
         "sizes": [
           "250",
@@ -10255,7 +9033,7 @@
       {
         "market": "auction",
         "title": "K2 Anthem 105 BOA 스키 부츠 - 여성용 2024/2025",
-        "price": 0,
+        "price": 1354700,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762200548",
         "sizes": [
           "250",
@@ -10269,18 +9047,6 @@
         "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 105 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F658351265",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 105 BOA(1회 디테일 부츠 피팅 무....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8699048930",
         "sizes": [
           "250",
           "260",
@@ -10306,9 +9072,8 @@
         "price": 878000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4848010182",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "235",
+          "245"
         ],
         "match_score": 95.0
       },
@@ -10338,9 +9103,9 @@
       },
       {
         "market": "auction",
-        "title": "2425시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 115 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
+        "title": "2025시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 115 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953884549",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F655873725",
         "sizes": [
           "250",
           "260",
@@ -10350,9 +9115,9 @@
       },
       {
         "market": "auction",
-        "title": "2025시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 115 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
+        "title": "2425시즌 여성 케이투 보아 스키 부츠 K2 BOOTS ANTHEM 115 BOA 1회 이너 아웃셀 부츠 디테일 피팅무료",
         "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F655873725",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E953884549",
         "sizes": [
           "250",
           "260",
@@ -10464,7 +9229,7 @@
       {
         "market": "auction",
         "title": "K2 BFC 95 여성 스키 부츠",
-        "price": 0,
+        "price": 837800,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F398353904",
         "sizes": [
           "250",
@@ -10538,9 +9303,8 @@
         "price": 1080000,
         "url": "https://item.gmarket.co.kr/Item?goodscode=4851604616",
         "sizes": [
-          "250",
-          "260",
-          "270"
+          "235",
+          "245"
         ],
         "match_score": 95.0
       },
@@ -10549,18 +9313,6 @@
         "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 105 W BOA 투어링가능 1회 디테일피팅 무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659219931",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 105 W BOA 투어링 가능 이월스....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8698923808",
         "sizes": [
           "250",
           "260",
@@ -10595,7 +9347,7 @@
       {
         "market": "auction",
         "title": "K2 Mindbender 115 BOA 스키 부츠 - 여성용 2024/2025",
-        "price": 0,
+        "price": 1541200,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=E762199697",
         "sizes": [
           "250",
@@ -10609,18 +9361,6 @@
         "title": "2026시즌 여성 케이투 보아 스키 부츠 K2 BOOTS MINDBENDER 115 W BOA 투어링가능 1회 디테일피팅 무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F659218538",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "K2 Mindbender 115 BOA 스키 부츠 - 여성용 2024/2025 - 스키 부츠",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8328352399",
         "sizes": [
           "250",
           "260",
@@ -10681,30 +9421,6 @@
         "title": "2026시즌 케이투 스키 부츠 K2 BOOTS REVOLVE 풀틸트 DROP KICK 1회 이너 아웃셀 디테일피팅 무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660947908",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 케이투 모글 세트 K2 SKI 244 MOGUL+REVOLVE 풀틸트 DROP KICK - 스키 풀세트",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8718327436",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 80.0
-      },
-      {
-        "market": "coupang",
-        "title": "2324시즌 케이투 여성 스키부츠 K2 BOOTS REVOLVER W 풀틸트 DROP KICK W (1회 디테일 부츠 ....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8214642496",
         "sizes": [
           "250",
           "260",
@@ -10772,18 +9488,6 @@
       },
       {
         "market": "auction",
-        "title": "2026시즌 케이투 스키 부츠 K2 BOOTS REVOLVE TW 풀틸트 TOM WALLISCH PRO 1회 이너 아웃셀 디테일피팅 무료",
-        "price": 0,
-        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660775065",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "auction",
         "title": "2026시즌 케이투 스키 부츠 K2 BOOTS REVOLVE PRO 풀틸트 DROP KICK PRO 1회 이너 아웃셀 디테일피팅 무료",
         "price": 0,
         "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660928071",
@@ -10795,34 +9499,10 @@
         "match_score": 95.0
       },
       {
-        "market": "coupang",
-        "title": "23224시즌 케이투 스키부츠 K2 BOOTS REVOLVER PRO 풀틸트 DROP KICK PRO - 스키 부츠",
+        "market": "auction",
+        "title": "2026시즌 케이투 스키 부츠 K2 BOOTS REVOLVE TW 풀틸트 TOM WALLISCH PRO 1회 이너 아웃셀 디테일피팅 무료",
         "price": 0,
-        "url": "https://www.coupang.com/vp/products/8156646357",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2324시즌 케이투 여성 스키부츠 K2 BOOTS REVOLVER PRO W 풀틸트 DROP KICK PRO W (1회 디테....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8211693469",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      },
-      {
-        "market": "coupang",
-        "title": "2425시즌 케이투 모글 세트 K2 SKI 244 MOGUL+REVOLVE PRO 풀틸트 DROP KICK PRO - 스키 풀세....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/8718330401",
+        "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F660775065",
         "sizes": [
           "250",
           "260",
@@ -11063,20 +9743,7 @@
     "volume": "MV",
     "flex": 115,
     "instep": "normal",
-    "stock_offers": [
-      {
-        "market": "coupang",
-        "title": "피셔 여성 레인저 원 115 DYN 그립워크 알파인 투어링 겨울 스포츠 시큐어 핏 진....",
-        "price": 0,
-        "url": "https://www.coupang.com/vp/products/7791196229",
-        "sizes": [
-          "250",
-          "260",
-          "270"
-        ],
-        "match_score": 95.0
-      }
-    ],
-    "in_stock": true
+    "stock_offers": [],
+    "in_stock": false
   }
 ]

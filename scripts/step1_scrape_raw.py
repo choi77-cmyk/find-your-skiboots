@@ -33,7 +33,6 @@ NCP_SEC = (
 NCP_HOST = "naverapihub" + ".apigw.ntruss.com"
 NCP_WEB = "/search/v1/webkr"
 NCP_LAB = "/shopping/v1/categories"
-
 TARGET_SIZES = [
     "220", "225", "230", "235", "240", "245", "250",
     "255", "260", "265", "270", "275", "280", "285",
@@ -51,6 +50,7 @@ BRAND_KO_MAP = {
     "Fischer": "피셔",
     "K2": "케이투",
 }
+
 STRICT_EXCLUDE = (
     "스키폴", "폴대", "헬멧", "고글", "스키양말",
     "장갑", "왁스", "스키판", "플레이트", "주니어",
@@ -130,13 +130,87 @@ def _detect_market(link: str) -> str:
     if "auction.co.kr" in u:
         return "auction"
     return ""
+async def _scroll_deep(page, steps: int = 12):
+    prev_h = 0
+    for i in range(1, steps + 1):
+        cur_h = await page.evaluate(
+            "document.body.scrollHeight"
+        )
+        y = int(cur_h * (i / steps))
+        await page.evaluate(f"window.scrollTo(0, {y})")
+        await page.wait_for_timeout(400)
+        new_h = await page.evaluate(
+            "document.body.scrollHeight"
+        )
+        if i >= 6 and new_h == prev_h and y >= new_h:
+            break
+        prev_h = new_h
+
+
+def _parse_card_item(
+    c: dict,
+    mkt: str,
+    rx: str,
+    bld,
+    seen: set,
+    br_en: str,
+    br_ko: str,
+    score: float,
+) -> dict | None:
+    raw_id = (c.get("ac") or "").strip().upper()
+    if not raw_id:
+        m = re.search(rx, c.get("href", ""), re.I)
+        if m:
+            raw_id = m.group(1).upper()
+    if not raw_id:
+        return None
+
+    code = f"{mkt}:{raw_id}"
+    if code in seen:
+        return None
+
+    lns = [
+        ln.strip()
+        for ln in c.get("text", "").splitlines()
+        if len(ln.strip()) >= 4
+    ]
+    title = c.get("alt", "").strip()
+    if len(title) < 5:
+        for ln in lns:
+            if re.match(r"^[\d,]+원?$", ln):
+                continue
+            bad = ("배송", "쿠폰", "스마일", "%")
+            if any(x in ln for x in bad):
+                continue
+            title = ln
+            break
+
+    title = _clean_html(title)
+    if len(title) < 4:
+        return None
+    if not _is_boot_cand(title, br_en, br_ko):
+        return None
+
+    seen.add(code)
+    full = c.get("text", "")
+    pm = re.search(r"([\d,]{5,9})\s*원", full)
+    pr = int(pm.group(1).replace(",", "")) if pm else 0
+    return {
+        "market": mkt,
+        "code": code,
+        "url": bld(raw_id),
+        "title": title[:140],
+        "snippet": _clean_html(full)[:160],
+        "price": pr,
+        "sizes": _extract_sizes(f"{title} {full}"),
+        "trend_score": round(score, 1),
+    }
 async def _fetch_gm_auc_deep(
     br_en: str, br_ko: str, score: float
 ) -> list[dict]:
     collected = []
     seen = set()
-    q = urllib.parse.quote(f"{br_ko} 스키부츠")
-
+    kws = [f"{br_ko} 스키부츠", f"{br_en} 스키부츠"]
     ua_m = (
         "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -147,20 +221,20 @@ async def _fetch_gm_auc_deep(
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/131.0.0.0 Safari/537.36"
     )
-    js_extract = """() => {
+    js_ext = """() => {
       const out = [];
       const q = 'a[href], [data-montelena-goodscode]';
       document.querySelectorAll(q).forEach(el => {
-        const href = el.getAttribute('href') || el.href || '';
+        const href = el.getAttribute('href') || '';
         const ac = el.getAttribute(
           'data-montelena-goodscode'
         ) || '';
-        const ok = /goodscode=|itemno=|\\/vip|\\/vi\\/product\\//i;
+        const ok = /goodscode=|itemno=|\\/vip|\\/vi\\//i;
         if (!ac && !ok.test(href)) return;
         const card = el.closest(
           'li, div[class*="item"], div[class*="card"]'
         ) || el.parentElement;
-        const text = (card ? card.innerText : el.innerText) || '';
+        const text = (card ? card.innerText : '') || '';
         const img = el.querySelector('img');
         const alt = img ? (img.alt || '') : '';
         out.push({ href, ac, text, alt });
@@ -172,17 +246,14 @@ async def _fetch_gm_auc_deep(
         browser = await p.chromium.launch(
             headless=True,
             args=[
-                "--disable-blink-features=AutomationControlled",
+                "--disable-blink-features="
+                "AutomationControlled",
                 "--no-sandbox",
             ],
         )
 
         async def _run_mkt(
-            mkt: str,
-            urls: list[str],
-            rx: str,
-            bld,
-            is_mob: bool,
+            mkt, urls, rx, bld, is_mob
         ):
             vp = (
                 {"width": 412, "height": 915}
@@ -196,8 +267,8 @@ async def _fetch_gm_auc_deep(
                 is_mobile=is_mob,
             )
             await ctx.add_init_script(
-                "Object.defineProperty("
-                "navigator,'webdriver',{get:()=>undefined})"
+                "Object.defineProperty(navigator,"
+                "'webdriver',{get:()=>undefined})"
             )
             await ctx.route(
                 "**/*",
@@ -209,103 +280,24 @@ async def _fetch_gm_auc_deep(
             page = await ctx.new_page()
             try:
                 for url in urls:
+                    before = len(seen)
                     await page.goto(
                         url,
                         wait_until="domcontentloaded",
                         timeout=15000,
                     )
-                    await page.wait_for_timeout(1600)
-                    for st in (0.2, 0.4, 0.6, 0.8, 1.0):
-                        await page.evaluate(
-                            "window.scrollTo(0,"
-                            f"document.body.scrollHeight*{st})"
-                        )
-                        await page.wait_for_timeout(350)
-
-                    cards = await page.evaluate(js_extract)
+                    await page.wait_for_timeout(1500)
+                    await _scroll_deep(page, steps=12)
+                    cards = await page.evaluate(js_ext)
                     for c in cards:
-                        raw_id = (
-                            (c.get("ac") or "")
-                            .strip()
-                            .upper()
+                        item = _parse_card_item(
+                            c, mkt, rx, bld, seen,
+                            br_en, br_ko, score
                         )
-                        if not raw_id:
-                            m = re.search(
-                                rx,
-                                c.get("href", ""),
-                                re.I,
-                            )
-                            if m:
-                                raw_id = m.group(1).upper()
-                        if not raw_id:
-                            continue
-
-                        code = f"{mkt}:{raw_id}"
-                        if code in seen:
-                            continue
-
-                        lns = [
-                            ln.strip()
-                            for ln in c.get(
-                                "text", ""
-                            ).splitlines()
-                            if len(ln.strip()) >= 4
-                        ]
-                        title = c.get("alt", "").strip()
-                        if len(title) < 5:
-                            for ln in lns:
-                                if re.match(
-                                    r"^[\d,]+원?$", ln
-                                ):
-                                    continue
-                                bad = (
-                                    "배송",
-                                    "쿠폰",
-                                    "스마일",
-                                    "%",
-                                )
-                                if any(
-                                    x in ln for x in bad
-                                ):
-                                    continue
-                                title = ln
-                                break
-                        title = _clean_html(title)
-                        if len(title) < 4:
-                            continue
-                        if not _is_boot_cand(
-                            title, br_en, br_ko
-                        ):
-                            continue
-
-                        seen.add(code)
-                        full = c.get("text", "")
-                        pm = re.search(
-                            r"([\d,]{5,9})\s*원", full
-                        )
-                        pr = (
-                            int(
-                                pm.group(1).replace(
-                                    ",", ""
-                                )
-                            )
-                            if pm
-                            else 0
-                        )
-                        collected.append({
-                            "market": mkt,
-                            "code": code,
-                            "url": bld(raw_id),
-                            "title": title[:140],
-                            "snippet": _clean_html(full)[
-                                :160
-                            ],
-                            "price": pr,
-                            "sizes": _extract_sizes(
-                                f"{title} {full}"
-                            ),
-                            "trend_score": round(score, 1),
-                        })
+                        if item:
+                            collected.append(item)
+                    if len(seen) == before and "p=4" in url:
+                        break
             except Exception:
                 pass
             finally:
@@ -313,23 +305,26 @@ async def _fetch_gm_auc_deep(
                 await ctx.close()
 
         gm_urls = [
-            "https://m."
-            + "gmarket.co.kr"
-            + f"/n/search?keyword={q}&p={pg}"
-            for pg in (1, 2)
+            "https://m." + "gmarket.co.kr"
+            + f"/n/search?keyword={urllib.parse.quote(kw)}"
+            + f"&p={pg}"
+            for kw in kws
+            for pg in range(1, 6)
         ]
         au_urls = [
-            "https://browse."
-            + "auction.co.kr"
-            + f"/search?keyword={q}&p={pg}"
-            for pg in (1, 2)
+            "https://browse." + "auction.co.kr"
+            + f"/search?keyword={urllib.parse.quote(kw)}"
+            + f"&p={pg}"
+            for kw in kws
+            for pg in range(1, 6)
         ]
         try:
             await asyncio.gather(
                 _run_mkt(
                     "gmarket",
                     gm_urls,
-                    r"(?:goodscode=|/vi/product/)(\d{8,14})",
+                    r"(?:goodscode=|/vi/product/)"
+                    r"(\d{8,14})",
                     lambda c: "https://item."
                     + "gmarket.co.kr"
                     + f"/Item?goodscode={c}",
@@ -338,7 +333,8 @@ async def _fetch_gm_auc_deep(
                 _run_mkt(
                     "auction",
                     au_urls,
-                    r"(?:itemno=|/vip/|/vi/product/)([A-Z0-9]{8,14})",
+                    r"(?:itemno=|/vip/|/vi/product/)"
+                    r"([A-Z0-9]{8,14})",
                     lambda c: "https://itempage3."
                     + "auction.co.kr"
                     + f"/DetailView.aspx?itemno={c}",
@@ -353,22 +349,23 @@ def _scrape_ssg_lotteon(
     br_en: str, br_ko: str, score: float
 ) -> list[dict]:
     collected = []
+    seen = set()
     sess = cffi_requests.Session(impersonate="chrome131")
     kws = [f"{br_ko} 스키부츠", f"{br_en} 스키부츠"]
 
     for kw in kws:
         q = urllib.parse.quote(kw)
-        for pg in (1, 2, 3):
+        for pg in range(1, 7):
             ssg_u = (
-                "https://m."
-                + "ssg.com"
-                + f"/search.ssg?target=all&query={q}&page={pg}"
+                "https://m." + "ssg.com"
+                + f"/search.ssg?target=all"
+                + f"&query={q}&page={pg}"
             )
             lot_u = (
-                "https://m."
-                + "lotteon.com"
+                "https://m." + "lotteon.com"
                 + "/search/search/search.ecn"
-                + f"?render=search&platform=m&q={q}&page={pg}"
+                + f"?render=search&platform=m"
+                + f"&q={q}&page={pg}"
             )
             targets = [
                 (
@@ -393,7 +390,6 @@ def _scrape_ssg_lotteon(
                     resp = sess.get(url, timeout=8)
                     if resp.status_code != 200:
                         continue
-                    seen = set()
                     blks = re.findall(
                         r"<a\b[^>]*>.*?</a>",
                         resp.text,
@@ -408,7 +404,8 @@ def _scrape_ssg_lotteon(
                         if code in seen:
                             continue
                         alt_m = re.search(
-                            r'alt=["\']([^"\']{4,150})["\']',
+                            r'alt=["\']'
+                            r'([^"\']{4,150})["\']',
                             blk,
                             re.I,
                         )
@@ -450,6 +447,8 @@ def _scrape_ssg_lotteon(
                 except Exception:
                     continue
     return collected
+
+
 def _call_ncp(
     path: str,
     params: dict | None = None,
@@ -487,8 +486,6 @@ def _call_ncp(
             )
     except Exception:
         return {}
-
-
 def _fetch_ncp_web(
     query: str,
     br_en: str,
@@ -531,7 +528,8 @@ def _fetch_ncp_web(
             raw_id = ""
             if mkt == "gmarket":
                 m = re.search(
-                    r"(?:goodscode=|/vi/product/)(\d{8,14})",
+                    r"(?:goodscode=|/vi/product/)"
+                    r"(\d{8,14})",
                     link,
                     re.I,
                 )
@@ -544,7 +542,8 @@ def _fetch_ncp_web(
                     )
             elif mkt == "auction":
                 m = re.search(
-                    r"(?:itemno=|/vi/product/)([A-Z0-9]{8,14})",
+                    r"(?:itemno=|/vi/product/)"
+                    r"([A-Z0-9]{8,14})",
                     link,
                     re.I,
                 )
@@ -633,8 +632,8 @@ def _extract_series_and_combos(
                 combos.add(f"{w0} {flx.group(1)}")
     ranked = sorted(
         counts.items(), key=lambda x: x[1], reverse=True
-    )[:5]
-    return [s[0] for s in ranked], sorted(combos)[:6]
+    )[:6]
+    return [s[0] for s in ranked], sorted(combos)[:8]
 
 
 def run_step1():
@@ -689,13 +688,14 @@ def run_step1():
             f"{br_ko} 스키부츠",
             f"{br_en} 스키부츠",
             f"{br_ko} 스키부츠 쿠팡",
+            f"site:coupang.com {br_ko} 스키부츠",
             f"site:lotteon.com {br_ko} 스키부츠",
             f"site:ssg.com {br_ko} 스키부츠",
         ]
         for q in deep_queries:
             _push(
                 _fetch_ncp_web(
-                    q, br_en, br_ko, score, max_pages=2
+                    q, br_en, br_ko, score, max_pages=3
                 )
             )
 
@@ -710,7 +710,7 @@ def run_step1():
         for q in sub_queries:
             _push(
                 _fetch_ncp_web(
-                    q, br_en, br_ko, score, max_pages=1
+                    q, br_en, br_ko, score, max_pages=2
                 )
             )
 

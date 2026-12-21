@@ -521,6 +521,7 @@
   <script>
     const LP_AFFILIATE_ID = "A100711742";
     const COUPANG_LPTAG = "AF5086507";
+    const USE_LINKPRICE = true;
 
     let currentLevel = "beginner";
     let allMatchedBoots = [];
@@ -573,11 +574,31 @@
     ];
 
     const MARKET_META = {
-      gmarket: { label: "G마켓 최저가 👉", cls: "btn-gmarket", lpMerchant: "gmarket" },
-      auction: { label: "옥션 최저가 👉", cls: "btn-auction", lpMerchant: "auction" },
-      lotteon: { label: "롯데온 최저가 👉", cls: "btn-lotteon", lpMerchant: "lotteon" },
-      emart: { label: "이마트몰 최저가 👉", cls: "btn-emart", lpMerchant: "emart" },
-      coupang: { label: "쿠팡 최저가 👉", cls: "btn-coupang", lpMerchant: "" }
+      gmarket: {
+        label: "G마켓 최저가 👉",
+        cls: "btn-gmarket",
+        lpMerchant: "gmarket"
+      },
+      auction: {
+        label: "옥션 최저가 👉",
+        cls: "btn-auction",
+        lpMerchant: "auction"
+      },
+      lotteon: {
+        label: "롯데온 최저가 👉",
+        cls: "btn-lotteon",
+        lpMerchant: "lotteon"
+      },
+      emart: {
+        label: "이마트몰 최저가 👉",
+        cls: "btn-emart",
+        lpMerchant: "emart"
+      },
+      coupang: {
+        label: "쿠팡 최저가 👉",
+        cls: "btn-coupang",
+        lpMerchant: ""
+      }
     };
 
     function translateToKorean(enText) {
@@ -590,7 +611,11 @@
 
     function openCoupangDirect(e, url) {
       if (e) e.preventDefault();
-      const win = window.open(url, "_blank", "noopener,noreferrer");
+      const win = window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+      );
       if (!win) {
         const a = document.createElement("a");
         a.href = url;
@@ -606,7 +631,10 @@
     function isValidDirectUrl(u) {
       if (!u || typeof u !== "string") return false;
       const s = u.trim().toLowerCase();
-      if (!s.startsWith("http://") && !s.startsWith("https://")) {
+      if (
+        !s.startsWith("http://") &&
+        !s.startsWith("https://")
+      ) {
         return false;
       }
       if (
@@ -619,15 +647,87 @@
       return true;
     }
 
+    function cleanScheme(u) {
+      let s = String(u || "").trim();
+      while (/^https?:\/\/https?:?\/+/i.test(s)) {
+        s = s.replace(/^https?:\/\/https?:?\/+/i, "https://");
+      }
+      return s;
+    }
+
+    var COUPANG_ACC_LINKS = {
+      "스키 양말": cleanScheme(
+        ["https:/", "https://coupang.com", "a", "jFnVeaxYUm"].join("/")
+      ),
+      "스키 부츠 인솔": cleanScheme(
+        ["https:/", "https://coupang.com", "a", "jFn2m7AsAm"].join("/")
+      ),
+      "스키 가방": cleanScheme(
+        ["https:/", "https://coupang.com", "a", "jFn32t1A4a"].join("/")
+      )
+    };
+
+    function wrapLinkPrice(market, targetUrl) {
+      const meta = MARKET_META[market] || {};
+      const mCode = meta.lpMerchant || "";
+      const isReady =
+        USE_LINKPRICE &&
+        mCode &&
+        typeof LP_AFFILIATE_ID === "string" &&
+        LP_AFFILIATE_ID.startsWith("A100") &&
+        LP_AFFILIATE_ID !== "A100000000";
+
+      const cleanTarget = cleanScheme(targetUrl);
+      if (!isReady) {
+        return cleanTarget;
+      }
+
+      const lpBase = cleanScheme(
+        [
+          "https:/",
+          "click." + "linkprice.com",
+          "click.php"
+        ].join("/")
+      );
+
+      const params = [
+        "m=" + encodeURIComponent(mCode),
+        "a=" + encodeURIComponent(LP_AFFILIATE_ID),
+        "l=9999",
+        "l_cd1=3",
+        "l_cd2=0",
+        "tu=" + encodeURIComponent(cleanTarget)
+      ].join("&");
+
+      return cleanScheme(lpBase + "?" + params);
+    }
+
     function makeMarketAffiliateUrl(
       market,
       kw,
       directUrls,
       stockOffers
     ) {
+      const homeMap = {
+        gmarket: cleanScheme(["https:/", "www.gmarket.co.kr"].join("/")),
+        auction: cleanScheme(["https:/", "www.auction.co.kr"].join("/")),
+        lotteon: cleanScheme(["https:/", "https://lotteon.com"].join("/")),
+        emart: cleanScheme(["https:/", "https://ssg.com"].join("/")),
+        coupang: cleanScheme(
+          ["https:/", "https://coupang.com", "a", "jzVc4FDx4m"].join("/")
+        )
+      };
+
+      if (kw === "__HOME__") {
+        const homeUrl = homeMap[market] || homeMap.coupang;
+        return market === "coupang"
+          ? homeUrl
+          : wrapLinkPrice(market, homeUrl);
+      }
+
       const dMap = directUrls || {};
       let directTarget = isValidDirectUrl(dMap[market])
-        ? dMap[market].trim()
+        ? cleanScheme(dMap[market])
         : "";
 
       if (!directTarget && Array.isArray(stockOffers)) {
@@ -637,7 +737,7 @@
             o.market === market &&
             isValidDirectUrl(o.url)
         );
-        if (found) directTarget = found.url.trim();
+        if (found) directTarget = cleanScheme(found.url);
       }
 
       const safeKw = String(kw || "스키부츠").trim();
@@ -645,86 +745,60 @@
 
       if (market === "coupang") {
         if (directTarget) {
-          const sep = directTarget.includes("?")
-            ? "&"
-            : "?";
-          return (
+          const sep = directTarget.includes("?") ? "&" : "?";
+          return cleanScheme(
             directTarget + sep + "lptag=" + COUPANG_LPTAG
           );
         }
-        return (
-          "https://coupang.com" +
-          "/np/search?component=&q=" +
-          q +
-          "&lptag=" +
-          COUPANG_LPTAG
+        if (COUPANG_ACC_LINKS[safeKw]) {
+          return cleanScheme(COUPANG_ACC_LINKS[safeKw]);
+        }
+        return cleanScheme(
+          [
+            "https:/",
+            "https://coupang.com",
+            "np",
+            "search?component=&q=" + q + "&lptag=" + COUPANG_LPTAG
+          ].join("/")
         );
       }
 
       let target = directTarget;
       if (!target && market === "gmarket") {
-        target =
-          "https://gmarket.co.kr" +
-          "/n/search?keyword=" +
-          q;
+        target = [
+          "https:/",
+          "www.gmarket.co.kr",
+          "n",
+          "search?keyword=" + q
+        ].join("/");
       } else if (!target && market === "auction") {
-        target =
-          "https://auction.co.kr" +
-          "/search?keyword=" +
-          q;
+        target = [
+          "https:/",
+          "www.auction.co.kr",
+          "n",
+          "search?keyword=" + q
+        ].join("/");
       } else if (!target && market === "lotteon") {
-        target =
-          "https://lotteon.com" +
-          "/search/search/search.ecn" +
-          "?render=search&q=" +
-          q;
+        target = [
+          "https:/",
+          "https://lotteon.com",
+          "search",
+          "search",
+          "search.ecn?render=search&platform=pc&q=" + q
+        ].join("/");
       } else if (!target && market === "emart") {
-        target =
-          "https://ssg.com" +
-          "/search.ssg?target=all&query=" +
-          q;
+        target = [
+          "https:/",
+          "https://ssg.com",
+          "search.ssg?target=all&query=" + q
+        ].join("/");
       }
 
-      if (!target) {
-        const homeMap = {
-          gmarket: "https://gmarket.co.kr",
-          auction: "https://auction.co.kr",
-          lotteon: "https://lotteon.com",
-          emart: "https://ssg.com",
-          coupang: "https://coupang.com"
-        };
-        target =
-          homeMap[market] || "https://coupang.com";
-      }
-
-      const USE_LINKPRICE = false;
-      const hasValidLp =
-        USE_LINKPRICE &&
-        typeof LP_AFFILIATE_ID === "string" &&
-        LP_AFFILIATE_ID.startsWith("A100") &&
-        LP_AFFILIATE_ID !== "A100000000";
-
-      if (!hasValidLp) {
-        return target;
-      }
-
-      const lpBase =
-        "https://linkprice.com";
-      const meta = MARKET_META[market] || {};
-      const mCode = meta.lpMerchant || market;
-      const params = [
-        "m=" + mCode,
-        "a=" + LP_AFFILIATE_ID,
-        "l=9999",
-        "l_cd1=3",
-        "l_cd2=0",
-        "tu=" + encodeURIComponent(target)
-      ].join("&");
-
-      return lpBase + "?" + params;
+      const finalTarget = cleanScheme(
+        target || homeMap[market] || homeMap.coupang
+      );
+      return wrapLinkPrice(market, finalTarget);
     }
-
-
 
     function selectLevel(level) {
       currentLevel = level;
@@ -1069,158 +1143,86 @@
         return;
       }
 
-      const defMkts = [
-        "gmarket",
-        "auction",
-        "lotteon",
-        "emart",
-        "coupang"
-      ];
+      const defMkts = ["gmarket", "auction", "lotteon", "emart", "coupang"];
 
       container.innerHTML = slice
         .map((boot, idx) => {
           const en = boot.brand + " " + boot.model;
           const ko = translateToKorean(en);
           const title = ko !== en ? ko + " (" + en + ")" : en;
+          const fbKw = ko + " 스키부츠";
 
-          const gRaw = String(boot.gender || "unisex")
-            .toLowerCase()
-            .trim();
-          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(
-            String(boot.model || "")
-          );
+          const gRaw = String(boot.gender || "unisex").toLowerCase().trim();
+          const isW = /(\bW\b|\bWMN\b|\bWOMENS?\b|여성)/i.test(String(boot.model || ""));
           const gLabel =
-            gRaw === "female" || isW
-              ? "여성 전용"
-              : gRaw === "male"
-              ? "남성 전용"
-              : "남녀 공용";
+            gRaw === "female" || isW ? "여성 전용"
+            : gRaw === "male" ? "남성 전용" : "남녀 공용";
 
-          const sz = boot.recommended_size_mm || mondo;
+          const sz = String(boot.recommended_size_mm || mondo);
+          const st = boot.stock_data || {};
+          const mDetails = st.market_details || {};
+
+          const hasMySize = Object.values(mDetails).some(
+            (info) =>
+              info &&
+              Array.isArray(info.available_sizes) &&
+              info.available_sizes.includes(sz)
+          );
+
+          const sizeBadge = hasMySize
+            ? "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " +
+              sz + "mm 재고 확인</span>"
+            : "";
+
+          let btnAreaHtml = "";
+          if (st.in_stock && Array.isArray(st.markets) && st.markets.length > 0) {
+            btnAreaHtml = renderMarketButtonsHtml(
+              st.markets,
+              st.best_keyword || fbKw,
+              st.direct_urls || {},
+              mDetails
+            );
+          } else {
+            btnAreaHtml =
+              "<div style='grid-column:1/-1;text-align:center;padding:8px;" +
+              "border-radius:8px;color:#ff8a8a;background:rgba(255,99,99,0.12);" +
+              "font-size:0.82rem;'>⚠️ 현재 국내 5대 몰 유통 재고 없음 (직접 검색 가능)</div>" +
+              renderMarketButtonsHtml(defMkts, fbKw, {}, {});
+          }
+
           const reasons = (boot.match_reasons || [])
             .map(
               (r) =>
                 "<div style='margin-top:4px;'>• <strong>" +
-                r.title +
-                ":</strong> " +
-                r.detail +
-                "</div>"
+                r.title + ":</strong> " + r.detail + "</div>"
             )
             .join("");
 
           return (
             "<div class='boot-card'>" +
-            "<div class='boot-badges' id='boot-badges-" +
-            idx +
-            "'>" +
-            "<span class='badge badge-rocket'>TOP " +
-            (idx + 1) +
-            " · 적합도 " +
-            boot.match_rate_percent +
-            "%</span>" +
-            "<span class='badge badge-spec'>" +
-            gLabel +
-            "</span>" +
-            "<span class='badge badge-spec'>추천 " +
-            sz +
-            "mm</span>" +
+            "<div class='boot-badges'>" +
+            "<span class='badge badge-rocket'>TOP " + (idx + 1) +
+            " · 적합도 " + boot.match_rate_percent + "%</span>" +
+            "<span class='badge badge-spec'>" + gLabel + "</span>" +
+            "<span class='badge badge-spec'>추천 " + sz + "mm</span>" +
+            sizeBadge +
             "</div>" +
-            "<div class='boot-name'>" +
-            title +
-            "</div>" +
+            "<div class='boot-name'>" + title + "</div>" +
             "<div style='font-size:0.84rem;color:var(--text-sub);'>" +
-            (boot.spec_summary || "") +
-            "</div>" +
-            "<div class='boot-tip'>" +
-            reasons +
-            "</div>" +
-            "<div id='market-btns-" +
-            idx +
-            "' class='shop-btn-grid'>" +
-            "<div style='grid-column:1/-1;text-align:center;" +
-            "padding:8px;font-size:0.82rem;color:var(--ice-blue);'>" +
-            "⏳ 5대 쇼핑몰 실시간 재고·최저가 조회 중...</div>" +
-            "</div>" +
+            (boot.spec_summary || "") + "</div>" +
+            "<div class='boot-tip'>" + reasons + "</div>" +
+            "<div class='shop-btn-grid'>" + btnAreaHtml + "</div>" +
             "</div>"
           );
         })
         .join("");
-
-      slice.forEach((boot, idx) => {
-        const en = boot.brand + " " + boot.model;
-        const ko = translateToKorean(en);
-        const fbKw = ko + " 스키부츠";
-        const q = encodeURIComponent(en + " 스키부츠");
-        const targetSz = String(boot.recommended_size_mm || mondo);
-
-        fetch("/api/stock?keyword=" + q)
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((data) => {
-            const box = document.getElementById("market-btns-" + idx);
-            if (!box) return;
-            if (data.in_stock === false) {
-              box.innerHTML =
-                "<div style='grid-column:1/-1;text-align:center;" +
-                "padding:8px;border-radius:8px;color:#ff8a8a;" +
-                "background:rgba(255,99,99,0.12);font-size:0.82rem;'>" +
-                "⚠️ 현재 국내 5대 몰 유통 재고 없음 (직접 검색 가능)</div>" +
-                renderMarketButtonsHtml(defMkts, fbKw, {}, {});
-              return;
-            }
-            const mkts = data.markets || defMkts;
-            const bKw = data.best_keyword || fbKw;
-            const dUrls = data.direct_urls || {};
-            const mDetails = data.market_details || {};
-
-            const hasMySize = Object.values(mDetails).some(
-              (info) =>
-                info &&
-                Array.isArray(info.available_sizes) &&
-                info.available_sizes.includes(targetSz)
-            );
-            if (hasMySize) {
-              const badgeBox = document.getElementById(
-                "boot-badges-" + idx
-              );
-              if (badgeBox) {
-                badgeBox.insertAdjacentHTML(
-                  "beforeend",
-                  "<span class='badge' style='background:rgba(16,185,129,0.22);color:#6ee7b7;'>✔ " +
-                    targetSz +
-                    "mm 재고 확인</span>"
-                );
-              }
-            }
-            box.innerHTML = renderMarketButtonsHtml(
-              mkts,
-              bKw,
-              dUrls,
-              mDetails
-            );
-          })
-          .catch(() => {
-            const box = document.getElementById("market-btns-" + idx);
-            if (box) {
-              box.innerHTML = renderMarketButtonsHtml(
-                defMkts,
-                fbKw,
-                {},
-                {}
-              );
-            }
-          });
-      });
 
       const moreBtn = document.getElementById("more-boots-btn");
       if (moreBtn) {
         if (maxT > visibleCount) {
           moreBtn.classList.remove("hidden");
           moreBtn.textContent =
-            "추천 부츠 모델 더보기 (" +
-            visibleCount +
-            "/" +
-            maxT +
-            "개 표시 중) ▾";
+            "추천 부츠 모델 더보기 (" + visibleCount + "/" + maxT + "개 표시 중) ▾";
         } else {
           moreBtn.classList.add("hidden");
         }
@@ -1229,21 +1231,36 @@
 
 
 
+
     function showMoreBoots() {
-      visibleCount = Math.min(visibleCount + 5, 10, allMatchedBoots.length);
+      visibleCount = Math.min(visibleCount + 5, 5, allMatchedBoots.length);
       renderBootCards(document.getElementById("mondo").value);
     }
 
     async function handleRecommend(e) {
       e.preventDefault();
-      const gEl = document.querySelector("input[name='gender']:checked");
+      const gEl = document.querySelector(
+        "input[name='gender']:checked"
+      );
       const gender = gEl ? gEl.value : "male";
       const defW = gender === "female" ? 56 : 72;
-      const weightKg = parseFloat(document.getElementById("weight").value) || defW;
-      const mondo = parseInt(document.getElementById("mondo").value, 10);
-      const tLast = parseInt(document.getElementById("last").value, 10);
-      const tFlex = parseInt(document.getElementById("flex").value, 10);
-      const instepVal = document.getElementById("instep").value;
+      const weightKg =
+        parseFloat(document.getElementById("weight").value) ||
+        defW;
+      const mondo = parseInt(
+        document.getElementById("mondo").value,
+        10
+      );
+      const tLast = parseInt(
+        document.getElementById("last").value,
+        10
+      );
+      const tFlex = parseInt(
+        document.getElementById("flex").value,
+        10
+      );
+      const instepVal =
+        document.getElementById("instep").value;
 
       const iHMap = {
         low: Math.round(mondo * 0.215 * 10) / 10,
@@ -1255,9 +1272,14 @@
       const payload = {
         gender: gender,
         foot_length_mm: mondo,
-        forefoot_width_mm: currentLevel === "beginner" ? null : calcW,
-        instep_height_mm: currentLevel === "advanced" ? iHMap[instepVal] : null,
-        preferred_flex: currentLevel === "advanced" ? tFlex : null,
+        forefoot_width_mm:
+          currentLevel === "beginner" ? null : calcW,
+        instep_height_mm:
+          currentLevel === "advanced"
+            ? iHMap[instepVal]
+            : null,
+        preferred_flex:
+          currentLevel === "advanced" ? tFlex : null,
         skill_level: currentLevel,
         weight_kg: weightKg
       };
@@ -1271,40 +1293,79 @@
         if (!res.ok) throw new Error("서버 오류");
 
         const data = await res.json();
-        allMatchedBoots = (data.top_recommendations || []).slice(0, 10);
+        allMatchedBoots = (
+          data.top_recommendations || []
+        ).slice(0, 5);
         visibleCount = 5;
 
         const sum = data.anatomy_summary || {};
         const recM = sum.recommended_mondopoint || mondo;
         const banners = {
-          beginner: "<strong>⚡ 이번 주 스키장 출발 가이드:</strong> 360개 스펙 분석 결과 <strong>" + recM + "mm</strong>가 가장 잘 맞습니다.",
-          intermediate: "<strong>🏂 렌탈 부츠 졸업 가이드:</strong> <strong>" + recM + "mm / 발볼 " + tLast + "mm / 플렉스 " + tFlex + "</strong> 추천 모델입니다.",
-          advanced: "<strong>⛷️ 정밀 스펙 매칭 결과:</strong> <strong>몬도 " + recM + "mm · 라스트 " + tLast + "mm · 플렉스 " + tFlex + "</strong> 맞춤 라인업입니다."
+          beginner:
+            "<strong>⚡ 이번 주 스키장 출발 가이드:</strong> " +
+            "스펙 분석 결과 <strong>" + recM +
+            "mm</strong>가 가장 잘 맞습니다.",
+          intermediate:
+            "<strong>🏂 렌탈 부츠 졸업 가이드:</strong> " +
+            "<strong>" + recM + "mm / 발볼 " + tLast +
+            "mm / 플렉스 " + tFlex + "</strong> 추천 모델입니다.",
+          advanced:
+            "<strong>⛷️ 정밀 스펙 매칭 결과:</strong> " +
+            "<strong>몬도 " + recM + "mm · 라스트 " +
+            tLast + "mm · 플렉스 " + tFlex +
+            "</strong> 맞춤 라인업입니다."
         };
-        document.getElementById("result-banner").innerHTML = banners[currentLevel];
+        document.getElementById("result-banner").innerHTML =
+          banners[currentLevel];
 
         renderBootCards(recM);
 
         const bundles = [
-          { title: "스키 전용 압박 양말", desc: "발 시림·물집 방지 필수템", keyword: "스키 양말" },
-          { title: "스키 부츠 전용 인솔 · 깔창", desc: "발바닥 통증 및 아치 지지", keyword: "스키 부츠 인솔" },
-          { title: "스키 부츠 백팩 · 장비 가방", desc: "개인 마이부츠 보관·이동 가방", keyword: "스키 부츠 가방" }
+          {
+            title: "스키 전용 압박 양말",
+            desc: "발 시림·물집 방지 필수템",
+            keyword: "스키 양말"
+          },
+          {
+            title: "스키 부츠 전용 인솔 · 깔창",
+            desc: "발바닥 통증 및 아치 지지",
+            keyword: "스키 부츠 인솔"
+          },
+          {
+            title: "스키 가방 · 장비 백팩",
+            desc: "개인 스키 및 장비 보관·이동 가방",
+            keyword: "스키 가방"
+          }
         ];
 
-        const defMkts = ["gmarket", "auction", "lotteon", "emart", "coupang"];
-        document.getElementById("bundle-list").innerHTML = bundles
-          .map(
-            (item) =>
-              "<div class='bundle-item'>" +
-              "<div class='bundle-info'><h4>" + item.title + "</h4><p>" + item.desc + "</p></div>" +
-              "<div class='shop-btn-grid'>" +
-              renderMarketButtonsHtml(defMkts, item.keyword, {}, {}) +
-              "</div></div>"
-          )
-          .join("");
+        const defMkts = [
+          "gmarket", "auction", "lotteon", "emart", "coupang"
+        ];
+        document.getElementById("bundle-list").innerHTML =
+          bundles
+            .map(
+              (item) =>
+                "<div class='bundle-item'>" +
+                "<div class='bundle-info'><h4>" +
+                item.title + "</h4><p>" +
+                item.desc + "</p></div>" +
+                "<div class='shop-btn-grid'>" +
+                renderMarketButtonsHtml(
+                  defMkts,
+                  item.keyword,
+                  {},
+                  []
+                ) +
+                "</div></div>"
+            )
+            .join("");
 
-        document.getElementById("step-form").classList.add("hidden");
-        document.getElementById("step-result").classList.remove("hidden");
+        document
+          .getElementById("step-form")
+          .classList.add("hidden");
+        document
+          .getElementById("step-result")
+          .classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         alert("부츠 추천 분석 중 오류가 발생했습니다.");

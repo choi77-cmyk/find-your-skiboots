@@ -4,7 +4,6 @@ from typing import Any, Dict, List, Optional
 
 from app.reconstruction.anatomical_analyzer import analyze_foot_anatomy
 
-
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 LIVE_STOCK_PATH = ROOT_DIR / "data" / "live_stock.json"
@@ -17,27 +16,70 @@ def load_boots_database() -> List[Dict[str, Any]]:
         return json.load(f)
 
 
-def _load_in_stock_models() -> Dict[str, Dict[str, Any]]:
-    """live_stock.json에서 현재 국내 실재고가 확인된 모델 목록을 불러옵니다."""
-    if not LIVE_STOCK_PATH.exists():
-        return {}
-    try:
-        data = json.loads(LIVE_STOCK_PATH.read_text(encoding="utf-8"))
-        items = data.get("items", {})
-        return {
-            k: v
-            for k, v in items.items()
-            if isinstance(v, dict) and v.get("in_stock")
-        }
-    except Exception:
-        return {}
+def _merge_stock_sources(
+    all_boots: List[Dict[str, Any]]
+) -> Dict[str, Dict[str, Any]]:
+    """live_stock.json과 boots_db.json의 stock_offers를 통합합니다."""
+    merged: Dict[str, Dict[str, Any]] = {}
 
+    if LIVE_STOCK_PATH.exists():
+        try:
+            raw = json.loads(LIVE_STOCK_PATH.read_text(encoding="utf-8"))
+            items = raw.get("items", {})
+            for name, info in items.items():
+                if isinstance(info, dict) and info.get("in_stock"):
+                    merged[name] = {
+                        "in_stock": True,
+                        "best_keyword": info.get("best_keyword", ""),
+                        "min_price": info.get("min_price", 0),
+                        "markets": dict(info.get("markets", {})),
+                    }
+        except Exception:
+            pass
 
+    for boot in all_boots:
+        full_name = f"{boot['brand']} {boot['model']}"
+        offers = boot.get("stock_offers") or []
+        valid_offers = [
+            o for o in offers
+            if isinstance(o, dict) and o.get("url")
+            and float(o.get("match_score", 80)) >= 70.0
+        ]
+        if not valid_offers:
+            continue
+
+        entry = merged.setdefault(
+            full_name,
+            {
+                "in_stock": True,
+                "best_keyword": f"{full_name} 스키부츠",
+                "min_price": 0,
+                "markets": {},
+            },
+        )
+        for off in valid_offers:
+            mkt = off.get("market", "")
+            if not mkt or mkt in entry["markets"]:
+                continue
+            price = int(off.get("price") or 0)
+            sizes = off.get("sizes") or []
+            entry["markets"][mkt] = {
+                "url": off["url"],
+                "title": off.get("title", ""),
+                "price": price,
+                "available_sizes": sizes,
+                "sizes": sizes,
+            }
+            if price > 0 and (
+                entry["min_price"] == 0 or price < entry["min_price"]
+            ):
+                entry["min_price"] = price
+
+    return merged
 def ensure_anatomy_summary(
     anatomy: Dict[str, Any],
     user_tier: str = "beginner",
 ) -> Dict[str, Any]:
-    """이미 분석된 결과가 있으면 그대로 사용하고, 없으면 표준 분석기를 호출합니다."""
     if (
         "equivalent_last_265" in anatomy
         and "recommended_mondopoint" in anatomy
@@ -63,41 +105,26 @@ def ensure_anatomy_summary(
 
 
 def calculate_target_flex(
-    skill: str,
-    gender: str,
-    weight_kg: float,
-    foot_length_mm: float,
+    skill: str, gender: str, weight_kg: float, foot_length_mm: float
 ) -> float:
-    """실력 + 성별 + 체중 + 몬도포인트(지렛대 효과)를 반영한 목표 플렉스 계산."""
     male_base = {
-        "quick": 82.0,
-        "beginner": 82.0,
-        "novice": 92.0,
-        "intermediate": 102.0,
-        "advanced": 118.0,
-        "custom": 118.0,
-        "expert": 130.0,
+        "quick": 82.0, "beginner": 82.0, "novice": 92.0,
+        "intermediate": 102.0, "advanced": 118.0,
+        "custom": 118.0, "expert": 130.0,
     }
     female_base = {
-        "quick": 68.0,
-        "beginner": 68.0,
-        "novice": 76.0,
-        "intermediate": 86.0,
-        "advanced": 98.0,
-        "custom": 98.0,
-        "expert": 115.0,
+        "quick": 68.0, "beginner": 68.0, "novice": 76.0,
+        "intermediate": 86.0, "advanced": 98.0,
+        "custom": 98.0, "expert": 115.0,
     }
-
     if gender == "female":
         base = female_base.get(skill, 86.0)
-        weight_adj = (weight_kg - 56.0) * 0.45
-        leverage_adj = (foot_length_mm - 240.0) * 0.15
-        return round(max(60.0, min(125.0, base + weight_adj + leverage_adj)), 1)
+        adj = (weight_kg - 56.0) * 0.45 + (foot_length_mm - 240.0) * 0.15
+        return round(max(60.0, min(125.0, base + adj)), 1)
 
     base = male_base.get(skill, 102.0)
-    weight_adj = (weight_kg - 72.0) * 0.45
-    leverage_adj = (foot_length_mm - 265.0) * 0.15
-    return round(max(70.0, min(140.0, base + weight_adj + leverage_adj)), 1)
+    adj = (weight_kg - 72.0) * 0.45 + (foot_length_mm - 265.0) * 0.15
+    return round(max(70.0, min(140.0, base + adj)), 1)
 
 
 def recommend_boots(
@@ -106,15 +133,13 @@ def recommend_boots(
     weight_kg: float,
     preferred_flex: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
-    """5가지 피팅 포인트 + 국내 실재고 여부를 반영하여 TOP 10 부츠를 반환합니다."""
     all_boots = load_boots_database()
-    in_stock_map = _load_in_stock_models()
+    in_stock_map = _merge_stock_sources(all_boots)
     norm = ensure_anatomy_summary(anatomy, user_tier=skill_level)
 
     gender = norm["gender"]
     gender_boots = [
-        b
-        for b in all_boots
+        b for b in all_boots
         if b.get("gender") == gender
         and "salomon" not in str(b.get("brand", "")).lower()
     ]
@@ -138,9 +163,9 @@ def recommend_boots(
         boot_vol = boot["volume"]
         boot_instep = boot.get("instep", "normal")
         full_name = f"{boot['brand']} {boot['model']}"
-        has_live_stock = full_name in in_stock_map
+        stock_info = in_stock_map.get(full_name)
+        has_live_stock = bool(stock_info)
 
-        # 1. 발볼 너비 맞춤도 (35점 만점)
         last_diff = abs(boot_last - target_last)
         s_last = max(0.0, 35.0 - (last_diff * 7.5))
         r_last = {
@@ -152,7 +177,6 @@ def recommend_boots(
             ),
         }
 
-        # 2. 부츠 강도(플렉스) 밸런스 (25점 만점)
         flex_diff = abs(boot_flex - target_flex)
         s_flex = max(0.0, 25.0 - (flex_diff * 1.1))
         r_flex = {
@@ -163,76 +187,54 @@ def recommend_boots(
             ),
         }
 
-        # 3. 발등 눌림 방지 (15점 만점)
-        is_exact_instep = (
+        is_exact = (
             ("높음" in user_instep and boot_instep == "high")
             or ("낮음" in user_instep and boot_instep == "low")
             or ("보통" in user_instep and boot_instep == "normal")
         )
-        is_opposite_instep = (
+        is_opp = (
             ("높음" in user_instep and boot_instep == "low")
             or ("낮음" in user_instep and boot_instep == "high")
         )
-
-        if is_exact_instep:
+        if is_exact:
             s_instep = 15.0
-            instep_desc = (
-                f"발등 높이({instep_mm}mm, {user_instep})에 맞춰 설계된 모델이라 "
-                f"버클을 채워도 발등 압박이나 저림을 줄여줍니다."
-            )
-        elif is_opposite_instep:
+            i_desc = f"발등 높이({instep_mm}mm, {user_instep})에 맞춰 설계되어 압박을 줄여줍니다."
+        elif is_opp:
             s_instep = 5.0
-            instep_desc = (
-                f"발등({user_instep})과 부츠 발등 공간에 차이가 있어 "
-                f"이너부츠 패드나 버클 강도 조절을 권장합니다."
-            )
+            i_desc = f"발등({user_instep})과 부츠 공간에 차이가 있어 버클 강도 조절을 권장합니다."
         else:
             s_instep = 11.5
-            instep_desc = (
-                f"발등({user_instep})을 무리 없이 감싸주는 표준 높이 설계라 "
-                f"일상 라이딩에서 답답함 없이 신으실 수 있습니다."
-            )
-        r_instep = {
-            "title": f"발등 압박감 및 여유 공간 ({round(s_instep, 1)}/15점)",
-            "detail": instep_desc,
-        }
+            i_desc = f"발등({user_instep})을 무리 없이 감싸주는 표준 높이 설계입니다."
+        r_instep = {"title": f"발등 압박감 및 여유 공간 ({round(s_instep, 1)}/15점)", "detail": i_desc}
 
-        # 4. 뒤꿈치 고정 및 발목 안정감 (15점 만점)
         if skill_level in ("advanced", "custom", "expert"):
             s_heel = 15.0 if boot_vol == "LV" else (13.0 if boot_vol == "MV" else 10.0)
-            heel_desc = (
-                f"강한 카빙 턴에서도 뒤꿈치가 들리지 않도록 "
-                f"{boot_vol} 쉘이 발목과 뒤꿈치를 단단히 고정합니다."
-            )
+            h_desc = f"강한 카빙 턴에서도 뒤꿈치가 들리지 않도록 {boot_vol} 쉘이 단단히 고정합니다."
         elif skill_level == "intermediate":
             s_heel = 14.5 if boot_vol == "MV" else 12.5
-            heel_desc = (
-                f"중급 슬로프 연속 턴에서 발목 피로를 줄이면서 "
-                f"뒤꿈치를 안정적으로 받쳐주는 {boot_vol} 구조입니다."
-            )
+            h_desc = f"중급 슬로프 연속 턴에서 뒤꿈치를 안정적으로 받쳐주는 {boot_vol} 구조입니다."
         else:
             s_heel = 14.5 if boot_vol in ("MV", "HV") else 11.0
-            heel_desc = (
-                f"입문·초급 단계에서도 발목이 뻐근하지 않도록 "
-                f"부드럽게 감싸주는 {boot_vol} 핏 설계입니다."
-            )
-        r_heel = {
-            "title": f"뒤꿈치 고정 및 발목 안정감 ({round(s_heel, 1)}/15점)",
-            "detail": heel_desc,
-        }
+            h_desc = f"입문·초급 단계에서도 발목이 뻐근하지 않도록 감싸주는 {boot_vol} 핏입니다."
+        r_heel = {"title": f"뒤꿈치 고정 및 발목 안정감 ({round(s_heel, 1)}/15점)", "detail": h_desc}
 
-        # 5. 열성형(발 맞춤) 여유도 (10점 만점)
         s_energy = 9.5 if last_diff <= 1.5 and flex_diff <= 10 else 7.8
         r_energy = {
             "title": f"추후 발 맞춤(열성형) 여유도 ({round(s_energy, 1)}/10점)",
-            "detail": (
-                f"기본 핏이 잘 맞아 그대로 신으셔도 좋으며, 필요시 "
-                f"{boot['brand']} 전용 열성형으로 미세 피팅하기 좋은 모델입니다."
-            ),
+            "detail": f"필요시 {boot['brand']} 전용 열성형으로 미세 피팅하기 좋은 모델입니다.",
         }
 
-        raw_total = s_last + s_flex + s_instep + s_heel + s_energy
-        total_score = round(min(99.5, max(60.0, raw_total)), 1)
+        total_score = round(min(99.5, max(60.0, s_last + s_flex + s_instep + s_heel + s_energy)), 1)
+
+        mkt_dict = (stock_info or {}).get("markets", {})
+        direct_urls = {m: v["url"] for m, v in mkt_dict.items() if v.get("url")}
+        market_details = {
+            m: {
+                "price": v.get("price", 0),
+                "available_sizes": v.get("available_sizes") or v.get("sizes") or [],
+            }
+            for m, v in mkt_dict.items()
+        }
 
         scored_list.append({
             "brand": boot["brand"],
@@ -244,16 +246,23 @@ def recommend_boots(
             "target_flex": target_flex,
             "match_rate_percent": total_score,
             "has_live_stock": has_live_stock,
+            "stock_data": {
+                "in_stock": has_live_stock,
+                "best_keyword": (stock_info or {}).get("best_keyword", f"{full_name} 스키부츠"),
+                "markets": list(mkt_dict.keys()),
+                "direct_urls": direct_urls,
+                "market_details": market_details,
+            },
             "spec_summary": f"발볼 {boot_last}mm ({boot_vol}) | 강도 Flex {boot_flex}",
             "match_reasons": [r_last, r_flex, r_instep, r_heel, r_energy],
         })
 
-    # 스펙 적합도 75점 이상 모델 중 국내 실재고가 확인된 부츠를 최우선 노출
     scored_list.sort(
         key=lambda x: (
-            x["match_rate_percent"]
-            + (12.0 if x["has_live_stock"] and x["match_rate_percent"] >= 75.0 else 0.0)
+            1 if x["has_live_stock"] else 0,
+            x["match_rate_percent"],
         ),
         reverse=True,
     )
-    return scored_list[:10]
+    return scored_list[:5]
+

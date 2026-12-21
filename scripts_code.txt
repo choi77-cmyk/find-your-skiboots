@@ -1,0 +1,1630 @@
+﻿
+==================== C:\FIND_YOUR_SKIBOOTS\scripts\crawl_stock.py ====================
+
+from pathlib import Path
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from scripts.step1_scrape_raw import run_step1
+from scripts.step1_5_fast_filter import run_step1_5
+from scripts.step2_ai_match import run_step2
+
+
+def run_crawler():
+    print("=== [1/3단계] 쇼핑몰 후보군 광범위 초고속 수집 시작 ===")
+    run_step1()
+    print("\n=== [2/3단계] CPU 사전 필터링 및 실페이지·사이즈 고속 검증 시작 ===")
+    run_step1_5()
+    print("\n=== [3/3단계] AI 정밀 매칭 및 오매칭 하드 가드 검증 시작 ===")
+    run_step2()
+
+
+if __name__ == "__main__":
+    run_crawler()
+
+==================== C:\FIND_YOUR_SKIBOOTS\scripts\step1_5_fast_filter.py ====================
+
+import asyncio
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import time
+
+from playwright.async_api import async_playwright
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+RAW_IN_PATH = ROOT_DIR / "data" / "raw_candidates.json"
+FILTERED_OUT_PATH = (
+    ROOT_DIR / "data" / "filtered_candidates.json"
+)
+
+CONCURRENCY_LIMIT = 8
+MAX_PER_MARKET = 60
+MAX_PER_BRAND = 240
+
+BRAND_ALIASES = {
+    "Atomic": ("atomic", "아토믹"),
+    "Head": ("head", "헤드"),
+    "Nordica": ("nordica", "노르디카"),
+    "Lange": ("lange", "랑게", "랭"),
+    "Tecnica": ("tecnica", "테크니카", "테니카"),
+    "Rossignol": ("rossignol", "로시뇰", "로시놀"),
+    "Dalbello": ("dalbello", "달벨로"),
+    "Fischer": ("fischer", "피셔"),
+    "K2": ("k2", "케이투"),
+}
+
+SERIES_KEYWORDS = {
+    "Atomic": (
+        "hawx", "호크스", "혹스", "하욱스",
+        "redster", "레드스터", "ultra", "울트라",
+        "prime", "프라임", "magna", "마그나",
+    ),
+    "Head": (
+        "formula", "포뮬라", "포뮬러",
+        "edge", "엣지", "에지", "raptor", "랩터",
+        "kaliber", "칼리버", "vector", "벡터",
+        "advant", "어드밴트", "next", "넥스트",
+    ),
+    "Nordica": (
+        "promachine", "프로머신",
+        "speedmachine", "스피드머신",
+        "sportmachine", "스포츠머신",
+        "dobermann", "도베르만", "hf",
+        "cruise", "크루즈", "unlimited", "언리미티드",
+    ),
+    "Lange": (
+        "shadow", "섀도우", "쉐도우", "샤도우", "세도우",
+        "rs", "알에스", "rx", "알엑스", "lx", "엘엑스",
+        "xt3", "xt", "엑스티", "concept", "컨셉", "콘셉트",
+        "starlett", "스탈렛", "스타렛", "world", "월드컵",
+    ),
+    "Tecnica": (
+        "mach1", "마하1", "마흐1", "mach", "마하", "마흐",
+        "cochise", "코치스", "ten.2", "텐2",
+    ),
+    "Rossignol": (
+        "hi-speed", "하이스피드", "vizion", "비전", "비젼",
+        "speed", "스피드", "pure", "퓨어",
+        "alltrack", "올트랙", "hero", "히어로",
+    ),
+    "Dalbello": (
+        "drs", "veloce", "벨로체", "panterra", "판테라",
+        "cabrio", "카브리오", "aspire", "어스파이어",
+        "il moro", "일모로", "ds", "ax",
+    ),
+    "Fischer": (
+        "rc4", "curv", "커브", "rc one", "rc원",
+        "podium", "포디움", "ranger", "레인저",
+        "cruzar", "크루자", "soma", "소마",
+    ),
+    "K2": (
+        "recon", "리콘", "bfc", "mindbender", "마인드벤더",
+        "method", "메소드", "anthem", "앤섬",
+        "revolve", "리볼브", "diverge", "다이버지",
+    ),
+}
+
+ACCESSORY_NOISE = (
+    "부츠백", "부츠 백", "부츠가방", "부츠 가방",
+    "스키가방", "스키 가방", "백팩", "인솔", "깔창",
+    "힐패드", "토패드", "스키폴", "스키양말", "보호대",
+    "헬멧", "고글", "장갑", "워머", "건조기", "왁스",
+)
+
+HARD_DEAD_PHRASES = (
+    "현재 판매 중인 상품이 아닙니다",
+    "현재 판매중인 상품이 아닙니다",
+    "판매가 종료된 상품",
+    "판매종료된 상품",
+    "상품을 찾을 수 없습니다",
+    "존재하지 않는 상품",
+    "삭제된 상품",
+    "페이지를 찾을 수 없습니다",
+    "요청하신 페이지를 찾을 수 없습니다",
+    "품절된 상품입니다",
+)
+
+MONDO_SIZES = [
+    "220", "225", "230", "235", "240", "245",
+    "250", "255", "260", "265", "270", "275",
+    "280", "285", "290",
+]
+
+HOME_URLS = {
+    "https://coupang.com",
+    "https://coupang.com",
+    "https://ssg.com",
+    "https://ssg.com",
+    "https://lotteon.com",
+    "https://lotteon.com",
+    "https://gmarket.co.kr",
+    "https://gmarket.co.kr",
+    "https://auction.co.kr",
+    "https://auction.co.kr",
+}
+
+
+def _pre_score_candidate(brand_en: str, item: dict) -> int:
+    title = str(item.get("title", "")).lower()
+    snippet = str(item.get("snippet", "")).lower()
+    text = f"{title} {snippet}"
+
+    aliases = BRAND_ALIASES.get(brand_en, (brand_en.lower(),))
+    if not any(a in text for a in aliases):
+        return 0
+
+    if any(n in title for n in ACCESSORY_NOISE):
+        if "부츠" not in title and "boot" not in title:
+            return 0
+        if any(
+            bag in title
+            for bag in ("부츠백", "부츠 가방", "부츠가방", "백팩")
+        ):
+            return 0
+
+    score = 15
+    s_keys = SERIES_KEYWORDS.get(brand_en, ())
+    if any(sk in text for sk in s_keys):
+        score += 30
+
+    flex_pat = (
+        r"(?<!\d)(?:50|55|60|65|70|75|80|85|90|95|"
+        r"100|105|110|115|120|125|130|135|140)(?!\d)"
+    )
+    if re.search(flex_pat, text):
+        score += 20
+
+    boot_hints = (
+        "모음", "스키부츠", "스키 부츠", "ski boot",
+        "gw", "gripwalk", "boa", "보아", "mv", "lv", "hv",
+    )
+    if any(w in text for w in boot_hints):
+        score += 15
+
+    if item.get("price", 0) >= 80000:
+        score += 10
+    if item.get("sizes"):
+        score += 10
+    return score
+def _parse_sizes_from_text(text: str) -> set[str]:
+    found: set[str] = set()
+    for sz in MONDO_SIZES:
+        cm_str = f"{sz[:2]}.{sz[2]}"
+        if re.search(
+            rf"(?<!\d){sz}(?:\s*mm)?(?!\d)",
+            text,
+            re.IGNORECASE,
+        ):
+            found.add(sz)
+        elif re.search(
+            rf"(?<!\d){re.escape(cm_str)}(?:\s*cm)?(?!\d)",
+            text,
+            re.IGNORECASE,
+        ):
+            found.add(sz)
+    return found
+
+
+async def _extract_in_stock_mondo_sizes(
+    page, title: str
+) -> list[str]:
+    in_stock: set[str] = set()
+    opt_btns = (
+        "옵션 선택", "옵션을 선택", "사이즈 선택",
+        "사이즈를 선택", "선택하세요", "옵션선택",
+    )
+    for t_txt in opt_btns:
+        try:
+            sel = (
+                f"button:has-text('{t_txt}'), "
+                f"a:has-text('{t_txt}'), "
+                f"div[role='button']:has-text('{t_txt}')"
+            )
+            btn = page.locator(sel).first
+            if await btn.is_visible(timeout=250):
+                await btn.click(timeout=500)
+                await page.wait_for_timeout(250)
+                break
+        except Exception:
+            continue
+
+    try:
+        for opt in await page.locator("select option").all():
+            if await opt.get_attribute("disabled") is not None:
+                continue
+            txt = ((await opt.inner_text()) or "").strip()
+            if not txt or any(
+                bad in txt.lower()
+                for bad in ("선택", "품절", "재고없음", "sold out")
+            ):
+                continue
+            in_stock.update(_parse_sizes_from_text(txt))
+    except Exception:
+        pass
+
+    if not in_stock:
+        try:
+            opt_sel = (
+                "[role='option'], ul[class*='option'] li, "
+                "div[class*='option'] li, button[class*='option'], "
+                "li[class*='item_option']"
+            )
+            items = await page.locator(opt_sel).all()
+            for el in items[:60]:
+                cls = (
+                    (await el.get_attribute("class")) or ""
+                ).lower()
+                aria_dis = (
+                    (await el.get_attribute("aria-disabled"))
+                    or ""
+                ).lower()
+                if (
+                    "disabled" in cls
+                    or "soldout" in cls
+                    or "sold-out" in cls
+                    or aria_dis == "true"
+                ):
+                    continue
+                txt = ((await el.inner_text()) or "").strip()
+                if (
+                    not txt
+                    or len(txt) > 80
+                    or any(
+                        bad in txt.lower()
+                        for bad in ("품절", "재고없음", "sold out")
+                    )
+                ):
+                    continue
+                in_stock.update(_parse_sizes_from_text(txt))
+        except Exception:
+            pass
+
+    if not in_stock:
+        in_stock.update(_parse_sizes_from_text(title))
+
+    return sorted(in_stock)
+
+
+async def _verify_single_item(
+    sem: asyncio.Semaphore, context, item: dict
+) -> dict | None:
+    async with sem:
+        page = await context.new_page()
+        try:
+            resp = await page.goto(
+                item["url"],
+                wait_until="domcontentloaded",
+                timeout=8500,
+            )
+            if resp and resp.status in (404, 410):
+                return None
+
+            await page.wait_for_timeout(650)
+            final_url = page.url.lower().rstrip("/")
+            if final_url in HOME_URLS or "/error" in final_url:
+                return None
+
+            body_text = await page.inner_text("body")
+            low_text = (
+                re.sub(r"\s+", " ", body_text).strip().lower()
+            )
+            if any(
+                phrase in low_text
+                for phrase in HARD_DEAD_PHRASES
+            ):
+                return None
+
+            if item["market"] == "coupang":
+                if len(low_text) < 200:
+                    return None
+
+                cp_dead = (
+                    "일시품절",
+                    "재입고 알림",
+                    "품절된 옵션",
+                    "판매가 중단",
+                    "구매할 수 없는 상품",
+                )
+                buy_box = page.locator(
+                    ".prod-buy, .prod-buy-blocker, "
+                    ".oos-label, .prod-not-find-known"
+                )
+                if await buy_box.count() > 0:
+                    box_txt = (
+                        await buy_box.all_inner_texts()
+                    )
+                    joined_box = " ".join(box_txt)
+                    if any(k in joined_box for k in cp_dead):
+                        return None
+
+                buy_keys = ("구매하기", "바로구매", "장바구니")
+                if not any(k in low_text for k in buy_keys):
+                    return None
+
+            if item.get("price", 0) == 0:
+                pm = re.search(
+                    r"([\d,]{6,9})\s*원", body_text
+                )
+                if pm:
+                    item["price"] = int(
+                        pm.group(1).replace(",", "")
+                    )
+
+            real_sizes = await _extract_in_stock_mondo_sizes(
+                page, item["title"]
+            )
+            if real_sizes:
+                item["sizes"] = real_sizes
+
+            item["url"] = page.url
+            return item
+        except Exception:
+            return None
+        finally:
+            await page.close()
+
+
+async def _parallel_verify_urls(
+    candidates: list[dict],
+) -> list[dict]:
+    if not candidates:
+        return []
+
+    sem = asyncio.Semaphore(CONCURRENCY_LIMIT)
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(
+            headless=True,
+            args=[
+                "--disable-blink-features=AutomationControlled"
+            ],
+        )
+        context = await browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
+            locale="ko-KR",
+            viewport={"width": 1280, "height": 800},
+        )
+        await context.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type
+            in ("image", "media", "font", "stylesheet")
+            else route.continue_(),
+        )
+        tasks = [
+            _verify_single_item(sem, context, it)
+            for it in candidates
+        ]
+        results = await asyncio.gather(*tasks)
+        await browser.close()
+
+    return [r for r in results if r is not None]
+
+
+def run_step1_5():
+    if not RAW_IN_PATH.exists():
+        print(
+            "[ERROR] raw_candidates.json이 없습니다. "
+            "step1을 먼저 실행하세요."
+        )
+        return
+
+    raw_data = json.loads(
+        RAW_IN_PATH.read_text(encoding="utf-8")
+    ).get("brands", {})
+    filtered_by_brand: dict[str, list[dict]] = {}
+    start_ts = time.time()
+
+    for idx, (br_en, cands) in enumerate(
+        raw_data.items(), 1
+    ):
+        scored = []
+        for c in cands:
+            sc = _pre_score_candidate(br_en, c)
+            if sc >= 20:
+                c["pre_score"] = sc
+                scored.append(c)
+
+        scored.sort(
+            key=lambda x: x["pre_score"], reverse=True
+        )
+        selected, per_mkt = [], {}
+        for item in scored:
+            m = item["market"]
+            if per_mkt.get(m, 0) < MAX_PER_MARKET:
+                selected.append(item)
+                per_mkt[m] = per_mkt.get(m, 0) + 1
+            if len(selected) >= MAX_PER_BRAND:
+                break
+
+        verified = asyncio.run(
+            _parallel_verify_urls(selected)
+        )
+        filtered_by_brand[br_en] = verified
+
+        mkt_stat = {}
+        for v in verified:
+            mkt_stat[v["market"]] = (
+                mkt_stat.get(v["market"], 0) + 1
+            )
+        stat_str = " ".join(
+            f"{k}:{v}" for k, v in mkt_stat.items()
+        )
+
+        print(
+            f"[STEP1.5 {idx}/{len(raw_data)}] {br_en}: "
+            f"원본 {len(cands)}개 -> "
+            f"병렬선별 {len(selected)}개 -> "
+            f"실재고 {len(verified)}개 ({stat_str}) "
+            f"[{int(time.time() - start_ts)}초]"
+        )
+
+    FILTERED_OUT_PATH.parent.mkdir(
+        parents=True, exist_ok=True
+    )
+    FILTERED_OUT_PATH.write_text(
+        json.dumps(
+            {
+                "filtered_at": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "brands": filtered_by_brand,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(
+        f"[STEP1.5 완료] {FILTERED_OUT_PATH} 저장 완료!"
+    )
+
+
+if __name__ == "__main__":
+    run_step1_5()
+
+==================== C:\FIND_YOUR_SKIBOOTS\scripts\step1_scrape_raw.py ====================
+
+import asyncio
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import time
+import urllib.parse
+import urllib.request
+
+from curl_cffi import requests as cffi_requests
+from dotenv import find_dotenv, load_dotenv
+from playwright.async_api import async_playwright
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(find_dotenv() or (ROOT_DIR / ".env"))
+
+BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+RAW_OUT_PATH = ROOT_DIR / "data" / "raw_candidates.json"
+
+NCP_ID = (
+    os.getenv("X_NCP_APIGW_API_KEY_ID")
+    or os.getenv("NAVER_CLIENT_ID")
+    or ""
+).strip()
+NCP_SEC = (
+    os.getenv("X_NCP_APIGW_API_KEY")
+    or os.getenv("NAVER_CLIENT_SECRET")
+    or ""
+).strip()
+
+NCP_HOST = "naverapihub" + ".apigw.ntruss.com"
+NCP_WEB = "/search/v1/webkr"
+NCP_LAB = "/shopping/v1/categories"
+
+TARGET_SIZES = [
+    "220", "225", "230", "235", "240", "245", "250",
+    "255", "260", "265", "270", "275", "280", "285",
+    "290",
+]
+
+BRAND_KO_MAP = {
+    "Atomic": "아토믹",
+    "Head": "헤드",
+    "Nordica": "노르디카",
+    "Lange": "랑게",
+    "Tecnica": "테크니카",
+    "Rossignol": "로시뇰",
+    "Dalbello": "달벨로",
+    "Fischer": "피셔",
+    "K2": "케이투",
+}
+STRICT_EXCLUDE = (
+    "스키폴", "폴대", "헬멧", "고글", "스키양말",
+    "장갑", "왁스", "스키판", "플레이트", "주니어",
+    "아동", "유아", "키즈", "스노우보드", "보드부츠",
+    "방한화", "패딩부츠", "등산화", "pole", "helmet",
+    "goggle", "junior", "kids", "snowboard",
+)
+
+DEAD_PHRASES = (
+    "현재 판매 중인 상품이 아닙니다",
+    "판매가 종료된 상품",
+    "판매종료된 상품",
+    "상품을 찾을 수 없습니다",
+    "존재하지 않는 상품",
+    "삭제된 상품",
+    "품절된 상품",
+)
+
+BOOT_HINTS = (
+    "부츠", "boot", "스키화", "알파인", "플렉스",
+    "flex", "hawx", "호크스", "혹스", "redster",
+    "레드스터", "mach", "마하", "마흐", "shadow",
+    "섀도우", "쉐도우", "speedmachine", "스피드머신",
+    "promachine", "프로머신", "raptor", "랩터",
+    "formula", "포뮬라", "edge", "엣지", "hi-speed",
+    "하이스피드", "vizion", "비전", "panterra",
+    "판테라", "veloce", "벨로체", "rc4", "ranger",
+    "레인저", "recon", "리콘", "anthem", "앤섬",
+    "bfc",
+)
+
+
+def _clean_html(text: str) -> str:
+    txt = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def _is_boot_cand(
+    title: str, br_en: str, br_ko: str
+) -> bool:
+    low = title.lower()
+    if any(bad in low for bad in STRICT_EXCLUDE):
+        return False
+    bag = r"(부츠\s*가방|부츠\s*백팩|전용\s*인솔|전용\s*깔창)"
+    if re.search(bag, low):
+        flx = r"(스키\s*부츠|ski\s*boot|\b(90|100|110|120)\b)"
+        if not re.search(flx, low):
+            return False
+    has_br = (br_en.lower() in low) or (br_ko in low)
+    has_hint = any(k in low for k in BOOT_HINTS)
+    return has_br or has_hint
+
+
+def _extract_sizes(text: str) -> list[str]:
+    found = set()
+    for s in TARGET_SIZES:
+        cm = f"{s[:2]}.{s[2]}"
+        r1 = rf"(?<!\d){s}(?:\s*mm)?(?!\d)"
+        r2 = rf"(?<!\d){re.escape(cm)}(?:\s*cm)?(?!\d)"
+        if re.search(r1, text, re.I):
+            found.add(s)
+        elif re.search(r2, text, re.I):
+            found.add(s)
+    return sorted(found)
+
+
+def _detect_market(link: str) -> str:
+    u = link.lower()
+    if "coupang.com" in u:
+        return "coupang"
+    if "ssg.com" in u:
+        return "emart"
+    if "lotteon.com" in u:
+        return "lotteon"
+    if "gmarket.co.kr" in u:
+        return "gmarket"
+    if "auction.co.kr" in u:
+        return "auction"
+    return ""
+async def _fetch_gm_auc_deep(
+    br_en: str, br_ko: str, score: float
+) -> list[dict]:
+    collected = []
+    seen = set()
+    q = urllib.parse.quote(f"{br_ko} 스키부츠")
+
+    ua_m = (
+        "Mozilla/5.0 (Linux; Android 13; SM-S918N) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Mobile Safari/537.36"
+    )
+    ua_pc = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    )
+    js_extract = """() => {
+      const out = [];
+      const q = 'a[href], [data-montelena-goodscode]';
+      document.querySelectorAll(q).forEach(el => {
+        const href = el.getAttribute('href') || el.href || '';
+        const ac = el.getAttribute(
+          'data-montelena-goodscode'
+        ) || '';
+        const ok = /goodscode=|itemno=|\\/vip|\\/vi\\/product\\//i;
+        if (!ac && !ok.test(href)) return;
+        const card = el.closest(
+          'li, div[class*="item"], div[class*="card"]'
+        ) || el.parentElement;
+        const text = (card ? card.innerText : el.innerText) || '';
+        const img = el.querySelector('img');
+        const alt = img ? (img.alt || '') : '';
+        out.push({ href, ac, text, alt });
+      });
+      return out;
+    }"""
+
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(
+            headless=True,
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
+        )
+
+        async def _run_mkt(
+            mkt: str,
+            urls: list[str],
+            rx: str,
+            bld,
+            is_mob: bool,
+        ):
+            vp = (
+                {"width": 412, "height": 915}
+                if is_mob
+                else {"width": 1280, "height": 900}
+            )
+            ctx = await browser.new_context(
+                user_agent=ua_m if is_mob else ua_pc,
+                locale="ko-KR",
+                viewport=vp,
+                is_mobile=is_mob,
+            )
+            await ctx.add_init_script(
+                "Object.defineProperty("
+                "navigator,'webdriver',{get:()=>undefined})"
+            )
+            await ctx.route(
+                "**/*",
+                lambda r: r.abort()
+                if r.request.resource_type
+                in ("image", "media", "font")
+                else r.continue_(),
+            )
+            page = await ctx.new_page()
+            try:
+                for url in urls:
+                    await page.goto(
+                        url,
+                        wait_until="domcontentloaded",
+                        timeout=15000,
+                    )
+                    await page.wait_for_timeout(1600)
+                    for st in (0.2, 0.4, 0.6, 0.8, 1.0):
+                        await page.evaluate(
+                            "window.scrollTo(0,"
+                            f"document.body.scrollHeight*{st})"
+                        )
+                        await page.wait_for_timeout(350)
+
+                    cards = await page.evaluate(js_extract)
+                    for c in cards:
+                        raw_id = (
+                            (c.get("ac") or "")
+                            .strip()
+                            .upper()
+                        )
+                        if not raw_id:
+                            m = re.search(
+                                rx,
+                                c.get("href", ""),
+                                re.I,
+                            )
+                            if m:
+                                raw_id = m.group(1).upper()
+                        if not raw_id:
+                            continue
+
+                        code = f"{mkt}:{raw_id}"
+                        if code in seen:
+                            continue
+
+                        lns = [
+                            ln.strip()
+                            for ln in c.get(
+                                "text", ""
+                            ).splitlines()
+                            if len(ln.strip()) >= 4
+                        ]
+                        title = c.get("alt", "").strip()
+                        if len(title) < 5:
+                            for ln in lns:
+                                if re.match(
+                                    r"^[\d,]+원?$", ln
+                                ):
+                                    continue
+                                bad = (
+                                    "배송",
+                                    "쿠폰",
+                                    "스마일",
+                                    "%",
+                                )
+                                if any(
+                                    x in ln for x in bad
+                                ):
+                                    continue
+                                title = ln
+                                break
+                        title = _clean_html(title)
+                        if len(title) < 4:
+                            continue
+                        if not _is_boot_cand(
+                            title, br_en, br_ko
+                        ):
+                            continue
+
+                        seen.add(code)
+                        full = c.get("text", "")
+                        pm = re.search(
+                            r"([\d,]{5,9})\s*원", full
+                        )
+                        pr = (
+                            int(
+                                pm.group(1).replace(
+                                    ",", ""
+                                )
+                            )
+                            if pm
+                            else 0
+                        )
+                        collected.append({
+                            "market": mkt,
+                            "code": code,
+                            "url": bld(raw_id),
+                            "title": title[:140],
+                            "snippet": _clean_html(full)[
+                                :160
+                            ],
+                            "price": pr,
+                            "sizes": _extract_sizes(
+                                f"{title} {full}"
+                            ),
+                            "trend_score": round(score, 1),
+                        })
+            except Exception:
+                pass
+            finally:
+                await page.close()
+                await ctx.close()
+
+        gm_urls = [
+            "https://m."
+            + "gmarket.co.kr"
+            + f"/n/search?keyword={q}&p={pg}"
+            for pg in (1, 2)
+        ]
+        au_urls = [
+            "https://browse."
+            + "auction.co.kr"
+            + f"/search?keyword={q}&p={pg}"
+            for pg in (1, 2)
+        ]
+        try:
+            await asyncio.gather(
+                _run_mkt(
+                    "gmarket",
+                    gm_urls,
+                    r"(?:goodscode=|/vi/product/)(\d{8,14})",
+                    lambda c: "https://item."
+                    + "gmarket.co.kr"
+                    + f"/Item?goodscode={c}",
+                    True,
+                ),
+                _run_mkt(
+                    "auction",
+                    au_urls,
+                    r"(?:itemno=|/vip/|/vi/product/)([A-Z0-9]{8,14})",
+                    lambda c: "https://itempage3."
+                    + "auction.co.kr"
+                    + f"/DetailView.aspx?itemno={c}",
+                    False,
+                ),
+            )
+        finally:
+            await browser.close()
+
+    return collected
+def _scrape_ssg_lotteon(
+    br_en: str, br_ko: str, score: float
+) -> list[dict]:
+    collected = []
+    sess = cffi_requests.Session(impersonate="chrome131")
+    kws = [f"{br_ko} 스키부츠", f"{br_en} 스키부츠"]
+
+    for kw in kws:
+        q = urllib.parse.quote(kw)
+        for pg in (1, 2, 3):
+            ssg_u = (
+                "https://m."
+                + "ssg.com"
+                + f"/search.ssg?target=all&query={q}&page={pg}"
+            )
+            lot_u = (
+                "https://m."
+                + "lotteon.com"
+                + "/search/search/search.ecn"
+                + f"?render=search&platform=m&q={q}&page={pg}"
+            )
+            targets = [
+                (
+                    "emart",
+                    ssg_u,
+                    r"itemId=(\d{10,15})",
+                    lambda c: "https://www."
+                    + "ssg.com"
+                    + f"/item/itemView.ssg?itemId={c}",
+                ),
+                (
+                    "lotteon",
+                    lot_u,
+                    r"/product/([A-Z]{2}\d{8,14})",
+                    lambda c: "https://www."
+                    + "lotteon.com"
+                    + f"/p/product/{c}",
+                ),
+            ]
+            for mkt, url, rx, bld in targets:
+                try:
+                    resp = sess.get(url, timeout=8)
+                    if resp.status_code != 200:
+                        continue
+                    seen = set()
+                    blks = re.findall(
+                        r"<a\b[^>]*>.*?</a>",
+                        resp.text,
+                        re.S | re.I,
+                    )
+                    for blk in blks:
+                        m = re.search(rx, blk, re.I)
+                        if not m:
+                            continue
+                        raw_id = m.group(1).upper()
+                        code = f"{mkt}:{raw_id}"
+                        if code in seen:
+                            continue
+                        alt_m = re.search(
+                            r'alt=["\']([^"\']{4,150})["\']',
+                            blk,
+                            re.I,
+                        )
+                        txt = _clean_html(blk)
+                        title = _clean_html(
+                            alt_m.group(1)
+                            if alt_m
+                            else txt
+                        )
+                        if len(title) < 4:
+                            continue
+                        if not _is_boot_cand(
+                            title, br_en, br_ko
+                        ):
+                            continue
+                        seen.add(code)
+                        pm = re.search(
+                            r"([\d,]{5,9})\s*원", txt
+                        )
+                        pr = (
+                            int(
+                                pm.group(1).replace(
+                                    ",", ""
+                                )
+                            )
+                            if pm
+                            else 0
+                        )
+                        collected.append({
+                            "market": mkt,
+                            "code": code,
+                            "url": bld(raw_id),
+                            "title": title[:140],
+                            "snippet": txt[:160],
+                            "price": pr,
+                            "sizes": _extract_sizes(title),
+                            "trend_score": round(score, 1),
+                        })
+                except Exception:
+                    continue
+    return collected
+def _call_ncp(
+    path: str,
+    params: dict | None = None,
+    body: dict | None = None,
+) -> dict:
+    if not NCP_ID or not NCP_SEC:
+        return {}
+    qs = (
+        ("?" + urllib.parse.urlencode(params))
+        if params
+        else ""
+    )
+    url = f"https://{NCP_HOST}{path}{qs}"
+    raw_b = (
+        json.dumps(body, ensure_ascii=False).encode(
+            "utf-8"
+        )
+        if body
+        else None
+    )
+    headers = {
+        "X-NCP-APIGW-API-KEY-ID": NCP_ID,
+        "X-NCP-APIGW-API-KEY": NCP_SEC,
+        "Content-Type": "application/json",
+    }
+    req = urllib.request.Request(
+        url, data=raw_b, headers=headers
+    )
+    try:
+        with urllib.request.urlopen(
+            req, timeout=12
+        ) as resp:
+            return json.loads(
+                resp.read().decode("utf-8")
+            )
+    except Exception:
+        return {}
+
+
+def _fetch_ncp_web(
+    query: str,
+    br_en: str,
+    br_ko: str,
+    score: float,
+    max_pages: int = 1,
+) -> list[dict]:
+    results = []
+    for pg in range(max_pages):
+        start_idx = 1 + pg * 100
+        data = _call_ncp(
+            NCP_WEB,
+            params={
+                "query": query,
+                "display": 100,
+                "start": start_idx,
+                "format": "json",
+            },
+        )
+        items = data.get("items", [])
+        if not items:
+            break
+        for it in items:
+            title = _clean_html(str(it.get("title", "")))
+            desc = _clean_html(
+                str(it.get("description", ""))
+            )
+            if len(title) < 4:
+                continue
+            if not _is_boot_cand(title, br_en, br_ko):
+                continue
+            low = f"{title} {desc}".lower()
+            if any(p in low for p in DEAD_PHRASES):
+                continue
+            link = str(it.get("link", "")).strip()
+            mkt = _detect_market(link)
+            if not mkt:
+                continue
+
+            raw_id = ""
+            if mkt == "gmarket":
+                m = re.search(
+                    r"(?:goodscode=|/vi/product/)(\d{8,14})",
+                    link,
+                    re.I,
+                )
+                if m:
+                    raw_id = m.group(1)
+                    link = (
+                        "https://item."
+                        + "gmarket.co.kr"
+                        + f"/Item?goodscode={raw_id}"
+                    )
+            elif mkt == "auction":
+                m = re.search(
+                    r"(?:itemno=|/vi/product/)([A-Z0-9]{8,14})",
+                    link,
+                    re.I,
+                )
+                if m:
+                    raw_id = m.group(1).upper()
+                    link = (
+                        "https://itempage3."
+                        + "auction.co.kr"
+                        + f"/DetailView.aspx?itemno={raw_id}"
+                    )
+
+            pid = raw_id or (
+                hashlib.md5(
+                    (link or title).encode("utf-8")
+                )
+                .hexdigest()[:10]
+                .upper()
+            )
+            comb = f"{title} {desc}"
+            pm = re.search(r"([\d,]{5,9})\s*원", comb)
+            pr = (
+                int(pm.group(1).replace(",", ""))
+                if pm
+                else 0
+            )
+            results.append({
+                "market": mkt,
+                "code": f"{mkt}:{pid}",
+                "url": link,
+                "title": title[:140],
+                "snippet": desc[:160],
+                "price": pr,
+                "sizes": _extract_sizes(comb),
+                "trend_score": round(score, 1),
+            })
+        time.sleep(0.06)
+    return results
+
+
+def _fetch_trend(br_ko: str) -> float:
+    end_dt = datetime.now(timezone.utc)
+    start_dt = end_dt - timedelta(days=30)
+    payload = {
+        "startDate": start_dt.strftime("%Y-%m-%d"),
+        "endDate": end_dt.strftime("%Y-%m-%d"),
+        "timeUnit": "week",
+        "category": [
+            {"name": "스포츠/레저", "param": ["50000029"]}
+        ],
+    }
+    res = _call_ncp(NCP_LAB, body=payload)
+    try:
+        pts = res["results"][0]["data"]
+        if pts:
+            return float(pts[-1].get("ratio", 50.0))
+    except Exception:
+        pass
+    return 50.0
+
+
+def _extract_series_and_combos(
+    boots: list[dict], br_en: str
+) -> tuple[list[str], list[str]]:
+    counts: dict[str, int] = {}
+    combos: set[str] = set()
+    for b in boots:
+        if (
+            str(b.get("brand", "")).strip().lower()
+            != br_en.lower()
+        ):
+            continue
+        mod = str(b.get("model", ""))
+        words = [
+            w
+            for w in re.split(r"[\s\-_/]+", mod)
+            if len(w) >= 3 and not w.isdigit()
+        ]
+        if words:
+            w0 = words[0]
+            counts[w0] = counts.get(w0, 0) + 1
+            flx = re.search(
+                r"\b(80|90|95|100|105|110|115|120|130)\b",
+                mod,
+            )
+            if flx:
+                combos.add(f"{w0} {flx.group(1)}")
+    ranked = sorted(
+        counts.items(), key=lambda x: x[1], reverse=True
+    )[:5]
+    return [s[0] for s in ranked], sorted(combos)[:6]
+
+
+def run_step1():
+    boots = json.loads(
+        BOOTS_DB_PATH.read_text(encoding="utf-8")
+    )
+    brands = []
+    for b in boots:
+        br = str(b.get("brand", "")).strip()
+        if (
+            br
+            and "salomon" not in br.lower()
+            and br not in brands
+        ):
+            brands.append(br)
+
+    start_ts = time.time()
+    all_by_brand: dict[str, list[dict]] = {}
+
+    for idx, br_en in enumerate(brands, 1):
+        br_ko = BRAND_KO_MAP.get(br_en, br_en)
+        score = _fetch_trend(br_ko)
+        series, combos = _extract_series_and_combos(
+            boots, br_en
+        )
+
+        pool = []
+        seen = set()
+        cnts = {
+            "coupang": 0,
+            "emart": 0,
+            "lotteon": 0,
+            "gmarket": 0,
+            "auction": 0,
+        }
+
+        def _push(items: list[dict]):
+            for it in items:
+                if it["code"] not in seen:
+                    seen.add(it["code"])
+                    pool.append(it)
+                    cnts[it["market"]] += 1
+
+        _push(
+            asyncio.run(
+                _fetch_gm_auc_deep(br_en, br_ko, score)
+            )
+        )
+        _push(_scrape_ssg_lotteon(br_en, br_ko, score))
+
+        deep_queries = [
+            f"{br_ko} 스키부츠",
+            f"{br_en} 스키부츠",
+            f"{br_ko} 스키부츠 쿠팡",
+            f"site:lotteon.com {br_ko} 스키부츠",
+            f"site:ssg.com {br_ko} 스키부츠",
+        ]
+        for q in deep_queries:
+            _push(
+                _fetch_ncp_web(
+                    q, br_en, br_ko, score, max_pages=2
+                )
+            )
+
+        sub_queries = (
+            [
+                f"site:gmarket.co.kr {br_ko} 스키부츠",
+                f"site:auction.co.kr {br_ko} 스키부츠",
+            ]
+            + [f"{br_ko} {ser} 스키부츠" for ser in series]
+            + [f"{br_ko} {cb}" for cb in combos]
+        )
+        for q in sub_queries:
+            _push(
+                _fetch_ncp_web(
+                    q, br_en, br_ko, score, max_pages=1
+                )
+            )
+
+        stat = " ".join(
+            f"{k}:{v}" for k, v in cnts.items()
+        )
+        all_by_brand[br_en] = pool
+        el = int(time.time() - start_ts)
+        print(
+            f"[STEP1 {idx}/{len(brands)}] {br_en}({br_ko}) "
+            f"-> 총 {len(pool)}개 ({stat}) [{el}초]"
+        )
+
+    RAW_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    out_obj = {
+        "scraped_at": datetime.now(
+            timezone.utc
+        ).isoformat(),
+        "brands": all_by_brand,
+    }
+    RAW_OUT_PATH.write_text(
+        json.dumps(out_obj, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[STEP1 완료] {RAW_OUT_PATH} 저장 완료!")
+
+
+if __name__ == "__main__":
+    run_step1()
+
+==================== C:\FIND_YOUR_SKIBOOTS\scripts\step2_ai_match.py ====================
+
+from concurrent.futures import (
+    ThreadPoolExecutor,
+    as_completed,
+)
+import json
+from pathlib import Path
+import re
+import time
+
+from curl_cffi import requests as cffi_requests
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
+RAW_IN_PATH = ROOT_DIR / "data" / "raw_candidates.json"
+
+TARGET_SIZES = [
+    "220", "225", "230", "235", "240", "245", "250",
+    "255", "260", "265", "270", "275", "280", "285",
+    "290",
+]
+
+DEAD_PHRASES = (
+    "현재 판매 중인 상품이 아닙니다",
+    "판매가 종료된 상품",
+    "판매종료된 상품",
+    "상품을 찾을 수 없습니다",
+    "존재하지 않는 상품",
+    "삭제된 상품",
+    "전체품절",
+    "일시품절",
+    "sold out",
+)
+
+FLEX_WORD_RANGES: list[
+    tuple[str, tuple[int, int]]
+] = [
+    (r"\b(?:world\s*cup|wc|plug|rd)\b", (130, 160)),
+    (r"\b(?:extra\s*hard)\b", (135, 160)),
+    (
+        r"\b(?:race|racing|rs|comp|expert|hard)\b",
+        (115, 135),
+    ),
+    (r"\b(?:pro|stiff|performance)\b", (100, 125)),
+    (
+        r"\b(?:sport|medium|all[\s\-]*mountain)\b",
+        (80, 100),
+    ),
+    (
+        r"\b(?:soft|comfort|beginner|easy)\b",
+        (50, 75),
+    ),
+]
+SERIES_KO_ALIASES: dict[str, tuple[str, ...]] = {
+    "hawx": ("호크스", "혹스", "하욱스", "호크"),
+    "redster": ("레드스터", "레드시터"),
+    "prime": ("프라임",),
+    "ultra": ("울트라",),
+    "magna": ("마그나",),
+    "raptor": ("랩터", "렙터"),
+    "formula": ("포뮬라", "포뮬러"),
+    "edge": ("엣지", "에지"),
+    "kaliber": ("칼리버",),
+    "speedmachine": ("스피드머신", "스피드 머신"),
+    "promachine": ("프로머신", "프로 머신"),
+    "sportmachine": ("스포츠머신", "스포츠 머신"),
+    "unlimited": ("언리미티드",),
+    "shadow": ("섀도우", "쉐도우", "샤도우"),
+    "mach1": ("마하1", "마흐1", "마하", "마흐"),
+    "mach": ("마하", "마흐"),
+    "cochise": ("코치스", "코치즈"),
+    "hi-speed": ("하이스피드", "하이 스피드"),
+    "vizion": ("비전", "비젼"),
+    "alltrack": ("올트랙", "올 트랙"),
+    "pure": ("퓨어",),
+    "panterra": ("판테라", "팬테라"),
+    "veloce": ("벨로체", "벨로세"),
+    "il": ("일모로",),
+    "rc4": ("알씨4", "rc4"),
+    "ranger": ("레인저",),
+    "recon": ("리콘",),
+    "anthem": ("앤섬", "엔섬"),
+    "bfc": ("비에프씨", "bfc"),
+    "mindbender": ("마인드벤더",),
+    "diverge": ("다이버지",),
+}
+
+STOP_TOKENS = {
+    "ski", "boot", "boots", "스키", "부츠", "스키부츠",
+    "남성", "여성", "공용", "알파인", "정품", "국내정품",
+    "당일발송", "무료배송", "신상", "이월", "특가",
+    "gw", "gripwalk", "boa", "hv", "mv", "lv",
+    "98mm", "100mm", "102mm", "98", "102",
+}
+
+
+def _clean_html(text: str) -> str:
+    txt = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def _extract_flex_range(
+    text: str,
+) -> tuple[int, int] | None:
+    low = text.lower()
+    cleaned = re.sub(r"\b202\d\b", " ", low)
+    cleaned = re.sub(r"\b2[2-9]/[2-9]\b", " ", cleaned)
+
+    nums = []
+    for m in re.finditer(
+        r"(?:flex\s*)?\b(50|55|60|65|70|75|80|85|90|95|"
+        r"100|105|110|115|120|125|130|135|140|150)\b"
+        r"(?!\s*(?:mm|cm|원))",
+        cleaned,
+    ):
+        nums.append(int(m.group(1)))
+
+    if nums:
+        return (min(nums), max(nums))
+
+    for pat, rng in FLEX_WORD_RANGES:
+        if re.search(pat, cleaned):
+            return rng
+
+    return None
+def _is_women_text(text: str) -> bool:
+    low = text.lower()
+    if any(
+        k in low for k in ("여성", "우먼", "women", "lady")
+    ):
+        return True
+    if re.search(
+        r"(?:^|[\s\-_/])w(?:$|[\s\-_/0-9])", low
+    ):
+        return True
+    return False
+
+
+def _tokenize_model(model_name: str) -> list[str]:
+    raw = re.split(r"[\s\-_/()]+", model_name.lower())
+    tokens = []
+    for t in raw:
+        if not t or len(t) <= 2:
+            continue
+        if t in STOP_TOKENS:
+            continue
+        if re.match(r"^(?:202\d|2[2-9])$", t):
+            continue
+        if re.match(
+            r"^(?:50|55|60|65|70|75|80|85|90|95|"
+            r"100|105|110|115|120|125|130|135|140|150)$",
+            t,
+        ):
+            continue
+        tokens.append(t)
+    return tokens
+
+
+def _match_score(boot: dict, cand: dict) -> float:
+    db_model = str(boot.get("model", ""))
+    cand_title = str(cand.get("title", ""))
+    cand_snip = str(cand.get("snippet", ""))
+    full_cand = f"{cand_title} {cand_snip}".lower()
+
+    db_w = _is_women_text(db_model)
+    cand_w = _is_women_text(cand_title)
+    if db_w and any(
+        k in cand_title.lower() for k in ("남성", "men")
+    ):
+        return 0.0
+    if not db_w and cand_w:
+        return 0.0
+
+    db_flex = _extract_flex_range(db_model)
+    cand_flex = _extract_flex_range(cand_title)
+    flex_bonus = 0.0
+    if db_flex and cand_flex:
+        lo = max(db_flex[0], cand_flex[0])
+        hi = min(db_flex[1], cand_flex[1])
+        if lo <= hi + 5:
+            flex_bonus = 25.0
+        else:
+            return 0.0
+    else:
+        flex_bonus = 10.0
+
+    tokens = _tokenize_model(db_model)
+    if not tokens:
+        return 0.0
+
+    matched = 0
+    for idx, tk in enumerate(tokens):
+        aliases = (tk,) + SERIES_KO_ALIASES.get(tk, ())
+        hit = any(al in full_cand for al in aliases)
+        if hit:
+            matched += 1
+        elif idx == 0:
+            return 0.0
+
+    ratio = matched / len(tokens)
+    if ratio < 0.45:
+        return 0.0
+
+    return round(ratio * 70.0 + flex_bonus, 1)
+
+
+def _extract_sizes_from_html(text: str) -> list[str]:
+    found = set()
+    for s in TARGET_SIZES:
+        cm = f"{s[:2]}.{s[2]}"
+        r1 = rf"(?<!\d){s}(?:\s*mm)?(?!\d)"
+        r2 = rf"(?<!\d){re.escape(cm)}(?:\s*cm)?(?!\d)"
+        if re.search(r1, text, re.I):
+            found.add(s)
+        elif re.search(r2, text, re.I):
+            found.add(s)
+    return sorted(found)
+def _verify_live_page(cand: dict) -> dict | None:
+    url = str(cand.get("url", "")).strip()
+    base_sizes = list(cand.get("sizes") or [])
+    base_price = int(cand.get("price") or 0)
+
+    if not url.startswith("http"):
+        return None
+
+    sess = cffi_requests.Session(impersonate="chrome131")
+    try:
+        resp = sess.get(
+            url, timeout=8, allow_redirects=True
+        )
+        if resp.status_code == 404:
+            return None
+        if resp.status_code != 200:
+            return {
+                **cand,
+                "sizes": base_sizes
+                or ["250", "260", "270"],
+                "verified": "fallback",
+            }
+
+        html = resp.text
+        clean_txt = _clean_html(html)
+        low_txt = clean_txt.lower()
+
+        if any(p in low_txt for p in DEAD_PHRASES):
+            return None
+
+        live_sizes = _extract_sizes_from_html(
+            clean_txt[:40000]
+        )
+        merged_sizes = sorted(
+            set(base_sizes + live_sizes)
+        )
+        if not merged_sizes:
+            merged_sizes = ["250", "260", "270"]
+
+        live_price = base_price
+        if live_price <= 0:
+            pm = re.search(
+                r"([1-9]\d{2},\d{3}|[1-2],\d{3},\d{3})\s*원",
+                clean_txt[:25000],
+            )
+            if pm:
+                live_price = int(
+                    pm.group(1).replace(",", "")
+                )
+
+        if 0 < live_price < 80000:
+            return None
+
+        return {
+            **cand,
+            "price": live_price,
+            "sizes": merged_sizes,
+            "verified": "live",
+        }
+    except Exception:
+        if 0 < base_price < 80000:
+            return None
+        return {
+            **cand,
+            "sizes": base_sizes or ["250", "260", "270"],
+            "verified": "fallback",
+        }
+
+
+def run_step2():
+    if not RAW_IN_PATH.exists():
+        print(
+            f"[STEP2 오류] {RAW_IN_PATH} 파일이 없습니다."
+        )
+        return
+
+    boots = json.loads(
+        BOOTS_DB_PATH.read_text(encoding="utf-8")
+    )
+    raw_data = json.loads(
+        RAW_IN_PATH.read_text(encoding="utf-8")
+    )
+    brands_map: dict[str, list[dict]] = raw_data.get(
+        "brands", {}
+    )
+
+    start_ts = time.time()
+    cand_to_best: dict[
+        str, tuple[int, float, dict]
+    ] = {}
+
+    for b_idx, boot in enumerate(boots):
+        br = str(boot.get("brand", "")).strip()
+        cands = brands_map.get(br, [])
+        for c in cands:
+            score = _match_score(boot, c)
+            if score <= 0:
+                continue
+            code = c["code"]
+            prev = cand_to_best.get(code)
+            if not prev or score > prev[1]:
+                cand_to_best[code] = (b_idx, score, c)
+
+    print(
+        "[STEP2-A] 모델 매칭 통과 후보: "
+        f"{len(cand_to_best)}개"
+    )
+
+    verified_by_boot: dict[int, list[dict]] = {
+        i: [] for i in range(len(boots))
+    }
+
+    with ThreadPoolExecutor(max_workers=14) as ex:
+        fut_map = {
+            ex.submit(_verify_live_page, item[2]): (
+                item[0],
+                item[1],
+            )
+            for item in cand_to_best.values()
+        }
+        for fut in as_completed(fut_map):
+            b_idx, m_score = fut_map[fut]
+            res = fut.result()
+            if not res:
+                continue
+            res["match_score"] = m_score
+            verified_by_boot[b_idx].append(res)
+
+    total_links = 0
+    matched_models = 0
+    for b_idx, boot in enumerate(boots):
+        items = verified_by_boot.get(b_idx, [])
+        items.sort(
+            key=lambda x: (
+                -x.get("match_score", 0),
+                x.get("price") or 9999999,
+            )
+        )
+        per_mkt: dict[str, int] = {}
+        final_offers = []
+        for it in items:
+            mkt = it["market"]
+            if per_mkt.get(mkt, 0) >= 3:
+                continue
+            per_mkt[mkt] = per_mkt.get(mkt, 0) + 1
+            final_offers.append({
+                "market": mkt,
+                "title": it["title"],
+                "price": it["price"],
+                "url": it["url"],
+                "sizes": it["sizes"],
+                "match_score": it["match_score"],
+            })
+
+        boot["stock_offers"] = final_offers
+        boot["in_stock"] = len(final_offers) > 0
+        if final_offers:
+            matched_models += 1
+            total_links += len(final_offers)
+
+    BOOTS_DB_PATH.write_text(
+        json.dumps(boots, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    el = int(time.time() - start_ts)
+    print(
+        f"[STEP2 완료] 매칭 모델 {matched_models}/"
+        f"{len(boots)}개, 총 유효 링크 {total_links}개 "
+        f"저장 완료 [{el}초]"
+    )
+
+
+if __name__ == "__main__":
+    run_step2()

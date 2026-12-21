@@ -2,6 +2,7 @@ from concurrent.futures import (
     ThreadPoolExecutor,
     as_completed,
 )
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,10 @@ from curl_cffi import requests as cffi_requests
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BOOTS_DB_PATH = ROOT_DIR / "data" / "boots_db.json"
 RAW_IN_PATH = ROOT_DIR / "data" / "raw_candidates.json"
+FILTERED_IN_PATH = (
+    ROOT_DIR / "data" / "filtered_candidates.json"
+)
+LIVE_STOCK_PATH = ROOT_DIR / "data" / "live_stock.json"
 
 TARGET_SIZES = [
     "220", "225", "230", "235", "240", "245", "250",
@@ -91,8 +96,6 @@ STOP_TOKENS = {
     "gw", "gripwalk", "boa", "hv", "mv", "lv",
     "98mm", "100mm", "102mm", "98", "102",
 }
-
-
 def _clean_html(text: str) -> str:
     txt = re.sub(r"<[^>]+>", " ", text or "")
     return re.sub(r"\s+", " ", txt).strip()
@@ -104,7 +107,6 @@ def _extract_flex_range(
     low = text.lower()
     cleaned = re.sub(r"\b202\d\b", " ", low)
     cleaned = re.sub(r"\b2[2-9]/[2-9]\b", " ", cleaned)
-
     nums = []
     for m in re.finditer(
         r"(?:flex\s*)?\b(50|55|60|65|70|75|80|85|90|95|"
@@ -113,15 +115,14 @@ def _extract_flex_range(
         cleaned,
     ):
         nums.append(int(m.group(1)))
-
     if nums:
         return (min(nums), max(nums))
-
     for pat, rng in FLEX_WORD_RANGES:
         if re.search(pat, cleaned):
             return rng
-
     return None
+
+
 def _is_women_text(text: str) -> bool:
     low = text.lower()
     if any(
@@ -139,9 +140,7 @@ def _tokenize_model(model_name: str) -> list[str]:
     raw = re.split(r"[\s\-_/()]+", model_name.lower())
     tokens = []
     for t in raw:
-        if not t or len(t) <= 2:
-            continue
-        if t in STOP_TOKENS:
+        if not t or len(t) <= 2 or t in STOP_TOKENS:
             continue
         if re.match(r"^(?:202\d|2[2-9])$", t):
             continue
@@ -172,7 +171,7 @@ def _match_score(boot: dict, cand: dict) -> float:
 
     db_flex = _extract_flex_range(db_model)
     cand_flex = _extract_flex_range(cand_title)
-    flex_bonus = 0.0
+    flex_bonus = 10.0
     if db_flex and cand_flex:
         lo = max(db_flex[0], cand_flex[0])
         hi = min(db_flex[1], cand_flex[1])
@@ -180,8 +179,6 @@ def _match_score(boot: dict, cand: dict) -> float:
             flex_bonus = 25.0
         else:
             return 0.0
-    else:
-        flex_bonus = 10.0
 
     tokens = _tokenize_model(db_model)
     if not tokens:
@@ -190,8 +187,7 @@ def _match_score(boot: dict, cand: dict) -> float:
     matched = 0
     for idx, tk in enumerate(tokens):
         aliases = (tk,) + SERIES_KO_ALIASES.get(tk, ())
-        hit = any(al in full_cand for al in aliases)
-        if hit:
+        if any(al in full_cand for al in aliases):
             matched += 1
         elif idx == 0:
             return 0.0
@@ -199,7 +195,6 @@ def _match_score(boot: dict, cand: dict) -> float:
     ratio = matched / len(tokens)
     if ratio < 0.45:
         return 0.0
-
     return round(ratio * 70.0 + flex_bonus, 1)
 
 
@@ -214,11 +209,12 @@ def _extract_sizes_from_html(text: str) -> list[str]:
         elif re.search(r2, text, re.I):
             found.add(s)
     return sorted(found)
+
+
 def _verify_live_page(cand: dict) -> dict | None:
     url = str(cand.get("url", "")).strip()
     base_sizes = list(cand.get("sizes") or [])
     base_price = int(cand.get("price") or 0)
-
     if not url.startswith("http"):
         return None
 
@@ -237,21 +233,17 @@ def _verify_live_page(cand: dict) -> dict | None:
                 "verified": "fallback",
             }
 
-        html = resp.text
-        clean_txt = _clean_html(html)
+        clean_txt = _clean_html(resp.text)
         low_txt = clean_txt.lower()
-
         if any(p in low_txt for p in DEAD_PHRASES):
             return None
 
         live_sizes = _extract_sizes_from_html(
             clean_txt[:40000]
         )
-        merged_sizes = sorted(
-            set(base_sizes + live_sizes)
-        )
-        if not merged_sizes:
-            merged_sizes = ["250", "260", "270"]
+        merged = sorted(set(base_sizes + live_sizes))
+        if not merged:
+            merged = ["250", "260", "270"]
 
         live_price = base_price
         if live_price <= 0:
@@ -270,7 +262,7 @@ def _verify_live_page(cand: dict) -> dict | None:
         return {
             **cand,
             "price": live_price,
-            "sizes": merged_sizes,
+            "sizes": merged,
             "verified": "live",
         }
     except Exception:
@@ -281,20 +273,21 @@ def _verify_live_page(cand: dict) -> dict | None:
             "sizes": base_sizes or ["250", "260", "270"],
             "verified": "fallback",
         }
-
-
 def run_step2():
-    if not RAW_IN_PATH.exists():
-        print(
-            f"[STEP2 오류] {RAW_IN_PATH} 파일이 없습니다."
-        )
+    src_path = (
+        FILTERED_IN_PATH
+        if FILTERED_IN_PATH.exists()
+        else RAW_IN_PATH
+    )
+    if not src_path.exists():
+        print(f"[STEP2 오류] {src_path} 파일이 없습니다.")
         return
 
     boots = json.loads(
         BOOTS_DB_PATH.read_text(encoding="utf-8")
     )
     raw_data = json.loads(
-        RAW_IN_PATH.read_text(encoding="utf-8")
+        src_path.read_text(encoding="utf-8")
     )
     brands_map: dict[str, list[dict]] = raw_data.get(
         "brands", {}
@@ -307,8 +300,7 @@ def run_step2():
 
     for b_idx, boot in enumerate(boots):
         br = str(boot.get("brand", "")).strip()
-        cands = brands_map.get(br, [])
-        for c in cands:
+        for c in brands_map.get(br, []):
             score = _match_score(boot, c)
             if score <= 0:
                 continue
@@ -344,6 +336,8 @@ def run_step2():
 
     total_links = 0
     matched_models = 0
+    live_items: dict[str, dict] = {}
+
     for b_idx, boot in enumerate(boots):
         items = verified_by_boot.get(b_idx, [])
         items.sort(
@@ -354,6 +348,9 @@ def run_step2():
         )
         per_mkt: dict[str, int] = {}
         final_offers = []
+        markets_dict = {}
+        min_price = 0
+
         for it in items:
             mkt = it["market"]
             if per_mkt.get(mkt, 0) >= 3:
@@ -367,9 +364,29 @@ def run_step2():
                 "sizes": it["sizes"],
                 "match_score": it["match_score"],
             })
+            if mkt not in markets_dict:
+                markets_dict[mkt] = {
+                    "url": it["url"],
+                    "title": it["title"],
+                    "price": it["price"],
+                    "available_sizes": it["sizes"],
+                    "sizes": it["sizes"],
+                }
+            if it["price"] > 0 and (
+                min_price == 0 or it["price"] < min_price
+            ):
+                min_price = it["price"]
 
         boot["stock_offers"] = final_offers
         boot["in_stock"] = len(final_offers) > 0
+        full_name = f"{boot['brand']} {boot['model']}"
+        live_items[full_name] = {
+            "in_stock": len(final_offers) > 0,
+            "best_keyword": f"{full_name} 스키부츠",
+            "min_price": min_price,
+            "markets": markets_dict,
+        }
+
         if final_offers:
             matched_models += 1
             total_links += len(final_offers)
@@ -378,11 +395,24 @@ def run_step2():
         json.dumps(boots, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    LIVE_STOCK_PATH.write_text(
+        json.dumps(
+            {
+                "updated_at": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "items": live_items,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     el = int(time.time() - start_ts)
     print(
         f"[STEP2 완료] 매칭 모델 {matched_models}/"
         f"{len(boots)}개, 총 유효 링크 {total_links}개 "
-        f"저장 완료 [{el}초]"
+        f"(boots_db + live_stock 동기화 완료) [{el}초]"
     )
 
 
