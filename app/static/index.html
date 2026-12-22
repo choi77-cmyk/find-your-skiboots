@@ -697,8 +697,8 @@
         const cpPath = ["", "np", "search"].join("/");
         return "https://" + cpHost + cpPath + "?component=&q=" + q + "&lptag=" + COUPANG_LPTAG;
       }
-      let target = directTarget;
 
+      let target = directTarget;
       if (market === "emart") {
         target = "https://" + ["emart", "ssg", "com"].join(".") + "/";
       } else if (!target) {
