@@ -590,7 +590,7 @@
         lpMerchant: "lotteon"
       },
       emart: {
-        label: "이마트몰 최저가 👉",
+        label: "이마트몰 바로가기 👉",
         cls: "btn-emart",
         lpMerchant: "emart"
       },
@@ -600,6 +600,7 @@
         lpMerchant: ""
       }
     };
+
     function translateToKorean(enText) {
       let res = String(enText || "");
       for (const [en, ko] of EN_TO_KO_MAP) {
@@ -621,9 +622,9 @@
     }
 
     const COUPANG_ACC_LINKS = {
-      "스키 양말": new URL("/a/jFnVeaxYUm", "https://link.coupang.com").href,
-      "스키 부츠 인솔": new URL("/a/jFn2m7AsAm", "https://link.coupang.com").href,
-      "스키 가방": new URL("/a/jFn32t1A4a", "https://link.coupang.com").href
+      "스키 양말": ["https:/", "link.coupang.com", "a", "jFnVeaxYUm"].join("/"),
+      "스키 부츠 인솔": ["https:/", "link.coupang.com", "a", "jFn2m7AsAm"].join("/"),
+      "스키 가방": ["https:/", "link.coupang.com", "a", "jFn32t1A4a"].join("/")
     };
 
     function wrapLinkPrice(market, targetUrl) {
@@ -653,22 +654,13 @@
       const queryStr = [
         "m=" + encodeURIComponent(mCode),
         "a=" + encodeURIComponent(LP_AFFILIATE_ID),
-        "l=0000",
+        "l=9999",
+        "l_cd1=3",
+        "l_cd2=0",
         "tu=" + encodeURIComponent(targetUrl)
       ].join("&");
 
       return "https://" + lpHost + "/click.php?" + queryStr;
-    }
-
-    function buildSearchUrl(origin, pathname, paramKey, kw, extraParams) {
-      const u = new URL(pathname, origin);
-      u.searchParams.set(paramKey, kw);
-      if (extraParams) {
-        for (const [k, v] of Object.entries(extraParams)) {
-          u.searchParams.set(k, v);
-        }
-      }
-      return u.href;
     }
 
     function makeMarketAffiliateUrl(market, kw, directUrls, stockOffers) {
