@@ -639,18 +639,25 @@
         return targetUrl;
       }
 
-      const lpHost = ["click", "linkprice", "com"].join(".");
-      const lpEndpoint = "https://" + lpHost + "/click.php";
+      if (market === "emart") {
+        const emHost = ["lase", "kr"].join(".");
+        return (
+          "https://" + emHost + "/click.php" +
+          "?m=" + encodeURIComponent(mCode) +
+          "&a=" + encodeURIComponent(LP_AFFILIATE_ID) +
+          "&l=0000"
+        );
+      }
+
+      const lpHost = ["lpweb", "kr"].join(".");
       const queryStr = [
         "m=" + encodeURIComponent(mCode),
         "a=" + encodeURIComponent(LP_AFFILIATE_ID),
-        "l=9999",
-        "l_cd1=3",
-        "l_cd2=0",
+        "l=0000",
         "tu=" + encodeURIComponent(targetUrl)
       ].join("&");
 
-      return lpEndpoint + "?" + queryStr;
+      return "https://" + lpHost + "/click.php?" + queryStr;
     }
 
     function buildSearchUrl(origin, pathname, paramKey, kw, extraParams) {
